@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Cost today",
+    "nl": "Kosten vandaag",
+    "sv": "Kostnad idag",
+    "de": "Kosten heute",
+    "da": "Omkostninger i dag",
+    "no": "Kostnad i dag"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "decimals": 2,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}

@@ -32,6 +32,7 @@ class HeatPumpStatistics {
       time: now,
       watt,
       heatWatt,
+      price: this.electricityPrice,
       modes: Object.keys(MODE_STATS).filter((mode) => this.getCapabilityValue(MODE_STATS[mode].capability) === true),
     };
     if (watt === null) return;
@@ -52,6 +53,7 @@ class HeatPumpStatistics {
       ? (((previous.heatWatt + heatWatt) / 2) * hours) / 1000
       : 0;
     this.energyEstimates[day] = (this.energyEstimates[day] || 0) + kWh;
+    this.addPricedEnergy(day, kWh, previous.price);
     this.heatEstimates = { [day]: (this.heatEstimates[day] || 0) + heat };
 
     // Modes as they were at the start of the interval.
@@ -78,6 +80,7 @@ class HeatPumpStatistics {
 
     await this.updateMeter();
     await this.updateModeStats(day);
+    await this.updateCost(day);
   }
 
   /**
@@ -397,9 +400,15 @@ class HeatPumpStatistics {
       if (day === yesterday && (items.length === 0 || isEstimated(items))) break;
 
       base += sum(items, 'Total');
+      if (items.length) this.finalizeCostDay(day, sum(items, 'Total'));
       countedThrough = day;
       delete this.energyEstimates[day];
       if (day === yesterday) yesterdayItems = items;
+      // Final only after another midnight: it was still an estimate while it was
+      // yesterday, so it hasn't been compared or reported yet.
+      if (day === shiftDate(yesterday, -1) && items.length && !isEstimated(items)) {
+        await this.onFinalYesterday(day, items);
+      }
     }
 
     // The day's full state history is a large response, so it is only fetched when
@@ -420,6 +429,7 @@ class HeatPumpStatistics {
     await this.setStoreValue('energyCountedThrough', countedThrough);
     await this.persistStats();
     await this.updateMeter();
+    await this.updateCost(today);
 
     await this.updateYesterdayStats(yesterday, yesterdayItems);
     // Yesterday is final once updateYesterdayStats has stored MelPump's final figures.
@@ -525,6 +535,11 @@ class HeatPumpStatistics {
     if (this.getStoreValue('energyStatsDay') === statsKey && !statsMissing && !this.forceYesterdayStats) return;
     this.forceYesterdayStats = false;
 
+    // The first day the app fetches for this heat pump (see reportYesterdayStatistics).
+    if (!this.getStoreValue('energyStatsDay') && !this.getStoreValue('statsFirstDay')) {
+      await this.setStoreValue('statsFirstDay', yesterday).catch(this.error);
+    }
+
     const data = items || await this.api.getDailyEnergy(this.deviceId, yesterday, yesterday);
     if (!data.length) return;
 
@@ -544,7 +559,9 @@ class HeatPumpStatistics {
       melpump_outdoor_avg_yesterday: outdoor === null ? null : round(outdoor, 1),
     });
     // An estimate is shown, but fetched again every hour until MelPump has the final figures.
-    if (!isEstimated(data)) await this.setStoreValue('energyStatsDay', statsKey);
+    if (isEstimated(data)) return;
+    await this.setStoreValue('energyStatsDay', statsKey);
+    await this.onFinalYesterday(yesterday, data);
   }
 
   /**
@@ -579,6 +596,7 @@ class HeatPumpStatistics {
       heatEstimates: this.heatEstimates,
       modeStats: this.modeStats,
       runStats: this.runStats,
+      costDays: this.costDays,
     };
     for (const [key, value] of Object.entries(stats)) {
       const json = JSON.stringify(value);

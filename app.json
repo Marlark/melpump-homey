@@ -1792,6 +1792,393 @@
             "filter": "driver_id=heatpump"
           }
         ]
+      },
+      {
+        "id": "yesterday_statistics",
+        "title": {
+          "en": "Yesterday's statistics are ready",
+          "nl": "Statistieken van gisteren zijn klaar",
+          "sv": "Gårdagens statistik är klar",
+          "de": "Statistik von gestern ist fertig",
+          "da": "Gårsdagens statistik er klar",
+          "no": "Gårsdagens statistikk er klar"
+        },
+        "hint": {
+          "en": "Once a day, when MelPump has published yesterday's final figures. COP is 0 when no energy was used. Compressor starts and hours are -1 when the app wasn't running yesterday. Outdoor temperature and cost are -999 when unknown (cost needs an electricity price, set with the \"Set the electricity price\" card).",
+          "nl": "Eén keer per dag, wanneer MelPump de definitieve cijfers van gisteren heeft gepubliceerd. COP is 0 wanneer er geen energie is gebruikt. Compressorstarts en -uren zijn -1 wanneer de app gisteren niet actief was. Buitentemperatuur en kosten zijn -999 wanneer ze onbekend zijn (kosten vragen om een elektriciteitsprijs, in te stellen met de kaart \"Stel de elektriciteitsprijs in\").",
+          "sv": "En gång per dygn, när MelPump har publicerat gårdagens slutliga siffror. COP är 0 när ingen energi användes. Kompressorstarter och timmar är -1 när appen inte kördes igår. Utetemperatur och kostnad är -999 när de är okända (kostnaden kräver ett elpris, som ställs in med kortet \"Ställ in elpriset\").",
+          "de": "Einmal am Tag, wenn MelPump die endgültigen Werte von gestern veröffentlicht hat. Der COP ist 0, wenn keine Energie verbraucht wurde. Verdichterstarts und -stunden sind -1, wenn die App gestern nicht lief. Außentemperatur und Kosten sind -999, wenn sie unbekannt sind (die Kosten brauchen einen Strompreis, der mit der Karte \"Strompreis festlegen\" eingestellt wird).",
+          "da": "Én gang om dagen, når MelPump har offentliggjort gårsdagens endelige tal. COP er 0, når der ikke er brugt energi. Kompressorstarter og -timer er -1, når appen ikke kørte i går. Udetemperatur og omkostninger er -999, når de er ukendte (omkostninger kræver en elpris, som indstilles med kortet \"Indstil elprisen\").",
+          "no": "Én gang per døgn, når MelPump har publisert gårsdagens endelige tall. COP er 0 når det ikke er brukt energi. Kompressorstarter og -timer er -1 når appen ikke kjørte i går. Utetemperatur og kostnad er -999 når de er ukjente (kostnad krever en strømpris, som settes med kortet \"Sett strømprisen\")."
+        },
+        "tokens": [
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date",
+              "nl": "Datum",
+              "sv": "Datum",
+              "de": "Datum",
+              "da": "Dato",
+              "no": "Dato"
+            },
+            "example": "2026-01-15"
+          },
+          {
+            "name": "energy",
+            "type": "number",
+            "title": {
+              "en": "Energy used (kWh)",
+              "nl": "Gebruikte energie (kWh)",
+              "sv": "Använd energi (kWh)",
+              "de": "Verbrauchte Energie (kWh)",
+              "da": "Brugt energi (kWh)",
+              "no": "Brukt energi (kWh)"
+            },
+            "example": 24.3
+          },
+          {
+            "name": "heat",
+            "type": "number",
+            "title": {
+              "en": "Heat produced (kWh)",
+              "nl": "Geproduceerde warmte (kWh)",
+              "sv": "Producerad värme (kWh)",
+              "de": "Erzeugte Wärme (kWh)",
+              "da": "Produceret varme (kWh)",
+              "no": "Produsert varme (kWh)"
+            },
+            "example": 81.2
+          },
+          {
+            "name": "cop",
+            "type": "number",
+            "title": {
+              "en": "COP",
+              "nl": "COP",
+              "sv": "COP",
+              "de": "COP",
+              "da": "COP",
+              "no": "COP"
+            },
+            "example": 3.34
+          },
+          {
+            "name": "compressor_starts",
+            "type": "number",
+            "title": {
+              "en": "Compressor starts",
+              "nl": "Compressorstarts",
+              "sv": "Kompressorstarter",
+              "de": "Verdichterstarts",
+              "da": "Kompressorstarter",
+              "no": "Kompressorstarter"
+            },
+            "example": 12
+          },
+          {
+            "name": "compressor_hours",
+            "type": "number",
+            "title": {
+              "en": "Compressor hours",
+              "nl": "Compressoruren",
+              "sv": "Kompressortimmar",
+              "de": "Verdichterstunden",
+              "da": "Kompressortimer",
+              "no": "Kompressortimer"
+            },
+            "example": 9.5
+          },
+          {
+            "name": "outdoor",
+            "type": "number",
+            "title": {
+              "en": "Average outdoor temperature",
+              "nl": "Gemiddelde buitentemperatuur",
+              "sv": "Medeltemperatur ute",
+              "de": "Mittlere Außentemperatur",
+              "da": "Gennemsnitlig udetemperatur",
+              "no": "Gjennomsnittlig utetemperatur"
+            },
+            "example": -2.5
+          },
+          {
+            "name": "cost",
+            "type": "number",
+            "title": {
+              "en": "Cost",
+              "nl": "Kosten",
+              "sv": "Kostnad",
+              "de": "Kosten",
+              "da": "Omkostninger",
+              "no": "Kostnad"
+            },
+            "example": 36.4
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          }
+        ]
+      },
+      {
+        "id": "cop_below_normal",
+        "title": {
+          "en": "Heating COP was lower than normal",
+          "nl": "COP voor verwarmen was lager dan normaal",
+          "sv": "Värme-COP var lägre än normalt",
+          "de": "Heiz-COP war niedriger als normal",
+          "da": "Varme-COP var lavere end normalt",
+          "no": "Varme-COP var lavere enn normalt"
+        },
+        "titleFormatted": {
+          "en": "Heating COP was at least [[percent]] % lower than normal",
+          "nl": "COP voor verwarmen was minstens [[percent]] % lager dan normaal",
+          "sv": "Värme-COP var minst [[percent]] % lägre än normalt",
+          "de": "Heiz-COP war mindestens [[percent]] % niedriger als normal",
+          "da": "Varme-COP var mindst [[percent]] % lavere end normalt",
+          "no": "Varme-COP var minst [[percent]] % lavere enn normalt"
+        },
+        "hint": {
+          "en": "Checked once a day: yesterday's heating COP is compared with what this heat pump usually reaches at about the same outdoor temperature (steps of 2 °C). The app needs at least 7 earlier days at that temperature, with at least 2 kWh used for heating, before it can compare. A low COP can point to a clogged filter, a refrigerant leak or a wrong heat curve.",
+          "nl": "Wordt één keer per dag gecontroleerd: de COP voor verwarmen van gisteren wordt vergeleken met wat deze warmtepomp gewoonlijk haalt bij ongeveer dezelfde buitentemperatuur (stappen van 2 °C). De app heeft minstens 7 eerdere dagen bij die temperatuur nodig, met minstens 2 kWh verwarmingsenergie, voordat hij kan vergelijken. Een lage COP kan wijzen op een verstopt filter, een koudemiddellek of een verkeerde stooklijn.",
+          "sv": "Kontrolleras en gång per dygn: gårdagens värme-COP jämförs med vad den här värmepumpen brukar nå vid ungefär samma utetemperatur (steg om 2 °C). Appen behöver minst 7 tidigare dagar vid den temperaturen, med minst 2 kWh använd energi för uppvärmning, innan den kan jämföra. En låg COP kan tyda på ett igensatt filter, ett köldmedieläckage eller fel värmekurva.",
+          "de": "Wird einmal täglich geprüft: Der Heiz-COP von gestern wird mit dem verglichen, was diese Wärmepumpe bei etwa derselben Außentemperatur üblicherweise erreicht (Schritte von 2 °C). Die App braucht mindestens 7 frühere Tage bei dieser Temperatur, mit mindestens 2 kWh Heizenergie, bevor sie vergleichen kann. Ein niedriger COP kann auf einen verstopften Filter, ein Kältemittelleck oder eine falsche Heizkurve hinweisen.",
+          "da": "Kontrolleres én gang om dagen: Gårsdagens varme-COP sammenlignes med det, denne varmepumpe normalt opnår ved cirka samme udetemperatur (trin på 2 °C). Appen skal have mindst 7 tidligere dage ved den temperatur, med mindst 2 kWh brugt til varme, før den kan sammenligne. En lav COP kan pege på et tilstoppet filter, en kølemiddellækage eller en forkert varmekurve.",
+          "no": "Sjekkes én gang per døgn: COP for oppvarming i går sammenlignes med det denne varmepumpen vanligvis oppnår ved omtrent samme utetemperatur (trinn på 2 °C). Appen trenger minst 7 tidligere dager ved den temperaturen, med minst 2 kWh brukt til oppvarming, før den kan sammenligne. Lav COP kan tyde på et tettet filter, en kjølemiddellekkasje eller feil varmekurve."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "percent",
+            "title": {
+              "en": "Percent below normal",
+              "nl": "Procent lager dan normaal",
+              "sv": "Procent lägre än normalt",
+              "de": "Prozent unter normal",
+              "da": "Procent lavere end normalt",
+              "no": "Prosent lavere enn normalt"
+            },
+            "min": 5,
+            "max": 50,
+            "step": 1,
+            "placeholder": {
+              "en": "15",
+              "nl": "15",
+              "sv": "15",
+              "de": "15",
+              "da": "15",
+              "no": "15"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "cop",
+            "type": "number",
+            "title": {
+              "en": "COP yesterday",
+              "nl": "COP gisteren",
+              "sv": "COP igår",
+              "de": "COP gestern",
+              "da": "COP i går",
+              "no": "COP i går"
+            },
+            "example": 2.6
+          },
+          {
+            "name": "normal_cop",
+            "type": "number",
+            "title": {
+              "en": "Normal COP",
+              "nl": "Normale COP",
+              "sv": "Normal COP",
+              "de": "Normaler COP",
+              "da": "Normal COP",
+              "no": "Normal COP"
+            },
+            "example": 3.3
+          },
+          {
+            "name": "percent",
+            "type": "number",
+            "title": {
+              "en": "Percent below normal",
+              "nl": "Procent lager dan normaal",
+              "sv": "Procent lägre än normalt",
+              "de": "Prozent unter normal",
+              "da": "Procent lavere end normalt",
+              "no": "Prosent lavere enn normalt"
+            },
+            "example": 21
+          },
+          {
+            "name": "outdoor",
+            "type": "number",
+            "title": {
+              "en": "Outdoor temperature",
+              "nl": "Buitentemperatuur",
+              "sv": "Utetemperatur",
+              "de": "Außentemperatur",
+              "da": "Udetemperatur",
+              "no": "Utetemperatur"
+            },
+            "example": -2.5
+          }
+        ]
+      },
+      {
+        "id": "connection_lost",
+        "title": {
+          "en": "The heat pump lost its connection",
+          "nl": "De warmtepomp heeft de verbinding verloren",
+          "sv": "Värmepumpen tappade anslutningen",
+          "de": "Die Wärmepumpe hat die Verbindung verloren",
+          "da": "Varmepumpen mistede forbindelsen",
+          "no": "Varmepumpen mistet forbindelsen"
+        },
+        "titleFormatted": {
+          "en": "The heat pump has been offline for [[minutes]] minutes",
+          "nl": "De warmtepomp is [[minutes]] minuten offline",
+          "sv": "Värmepumpen har varit offline i [[minutes]] minuter",
+          "de": "Die Wärmepumpe ist seit [[minutes]] Minuten offline",
+          "da": "Varmepumpen har været offline i [[minutes]] minutter",
+          "no": "Varmepumpen har vært frakoblet i [[minutes]] minutter"
+        },
+        "hint": {
+          "en": "When MelPump reports the heat pump (or its cloud integration) offline for at least this long, counted from the last data. The status is checked every 5 minutes. It doesn't fire when Homey can't reach melpump.com.",
+          "nl": "Wordt geactiveerd wanneer MelPump meldt dat de warmtepomp (of de cloudkoppeling ervan) minstens zo lang offline is, geteld vanaf de laatste gegevens. De status wordt elke 5 minuten gecontroleerd. Dit gaat niet af wanneer Homey melpump.com niet kan bereiken.",
+          "sv": "Triggas när MelPump rapporterar att värmepumpen (eller dess molnkoppling) har varit offline minst så länge, räknat från de senaste data. Status kontrolleras var 5:e minut. Den triggas inte när Homey inte kan nå melpump.com.",
+          "de": "Wird ausgelöst, wenn MelPump meldet, dass die Wärmepumpe (oder ihre Cloud-Anbindung) mindestens so lange offline ist, gezählt ab den letzten Daten. Der Status wird alle 5 Minuten geprüft. Es wird nicht ausgelöst, wenn Homey melpump.com nicht erreichen kann.",
+          "da": "Udløses, når MelPump melder, at varmepumpen (eller dens cloudforbindelse) har været offline mindst så længe, talt fra de seneste data. Status kontrolleres hvert 5. minut. Den udløses ikke, når Homey ikke kan nå melpump.com.",
+          "no": "Utløses når MelPump melder at varmepumpen (eller skytilkoblingen) har vært frakoblet minst så lenge, regnet fra de siste dataene. Statusen sjekkes hvert 5. minutt. Den utløses ikke når Homey ikke kan nå melpump.com."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes offline",
+              "nl": "Minuten offline",
+              "sv": "Minuter offline",
+              "de": "Minuten offline",
+              "da": "Minutter offline",
+              "no": "Minutter offline"
+            },
+            "min": 5,
+            "max": 1440,
+            "step": 5,
+            "placeholder": {
+              "en": "30",
+              "nl": "30",
+              "sv": "30",
+              "de": "30",
+              "da": "30",
+              "no": "30"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Minutes offline",
+              "nl": "Minuten offline",
+              "sv": "Minuter offline",
+              "de": "Minuten offline",
+              "da": "Minutter offline",
+              "no": "Minutter offline"
+            },
+            "example": 30
+          }
+        ]
+      },
+      {
+        "id": "connection_restored",
+        "title": {
+          "en": "The heat pump is online again",
+          "nl": "De warmtepomp is weer online",
+          "sv": "Värmepumpen är online igen",
+          "de": "Die Wärmepumpe ist wieder online",
+          "da": "Varmepumpen er online igen",
+          "no": "Varmepumpen er online igjen"
+        },
+        "titleFormatted": {
+          "en": "The heat pump is online again after at least [[minutes]] minutes offline",
+          "nl": "De warmtepomp is weer online na minstens [[minutes]] minuten offline",
+          "sv": "Värmepumpen är online igen efter minst [[minutes]] minuter offline",
+          "de": "Die Wärmepumpe ist wieder online nach mindestens [[minutes]] Minuten offline",
+          "da": "Varmepumpen er online igen efter mindst [[minutes]] minutter offline",
+          "no": "Varmepumpen er online igjen etter minst [[minutes]] minutter frakoblet"
+        },
+        "hint": {
+          "en": "Fires when the connection returns after an outage for which \"The heat pump has been offline\" with the same number of minutes would have fired.",
+          "nl": "Gaat af wanneer de verbinding terugkeert na een storing waarvoor \"De warmtepomp is offline\" met hetzelfde aantal minuten zou zijn afgegaan.",
+          "sv": "Triggas när anslutningen återkommer efter ett avbrott för vilket \"Värmepumpen har varit offline\" med samma antal minuter hade triggats.",
+          "de": "Wird ausgelöst, wenn die Verbindung nach einem Ausfall zurückkehrt, bei dem \"Die Wärmepumpe ist offline\" mit derselben Anzahl Minuten ausgelöst worden wäre.",
+          "da": "Udløses, når forbindelsen vender tilbage efter et udfald, som \"Varmepumpen har været offline\" med det samme antal minutter ville have udløst.",
+          "no": "Utløses når tilkoblingen kommer tilbake etter et avbrudd som \"Varmepumpen har vært frakoblet\" med samme antall minutter ville ha utløst."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes offline",
+              "nl": "Minuten offline",
+              "sv": "Minuter offline",
+              "de": "Minuten offline",
+              "da": "Minutter offline",
+              "no": "Minutter offline"
+            },
+            "min": 5,
+            "max": 1440,
+            "step": 5,
+            "placeholder": {
+              "en": "30",
+              "nl": "30",
+              "sv": "30",
+              "de": "30",
+              "da": "30",
+              "no": "30"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Minutes offline",
+              "nl": "Minuten offline",
+              "sv": "Minuter offline",
+              "de": "Minuten offline",
+              "da": "Minutter offline",
+              "no": "Minutter offline"
+            },
+            "example": 45
+          }
+        ]
       }
     ],
     "conditions": [
@@ -3822,6 +4209,179 @@
             }
           }
         ]
+      },
+      {
+        "id": "set_electricity_price",
+        "title": {
+          "en": "Set the electricity price",
+          "nl": "Stel de elektriciteitsprijs in",
+          "sv": "Ställ in elpriset",
+          "de": "Strompreis festlegen",
+          "da": "Indstil elprisen",
+          "no": "Sett strømprisen"
+        },
+        "titleFormatted": {
+          "en": "Set the electricity price to [[price]] per kWh",
+          "nl": "Stel de elektriciteitsprijs in op [[price]] per kWh",
+          "sv": "Ställ in elpriset till [[price]] per kWh",
+          "de": "Strompreis auf [[price]] pro kWh festlegen",
+          "da": "Indstil elprisen til [[price]] pr. kWh",
+          "no": "Sett strømprisen til [[price]] per kWh"
+        },
+        "hint": {
+          "en": "Price per kWh in your own currency, for example from a Tibber, Nord Pool or Homey Energy price Flow. Run it each time the price changes; the app uses the latest price. It adds cost today, yesterday and this month to the device, counted from the day the first price is set (that whole day). Hours without live readings are counted at the day's average price.",
+          "nl": "Prijs per kWh in je eigen valuta, bijvoorbeeld van een Tibber-, Nord Pool- of Homey Energy-prijs-Flow. Voer dit uit telkens wanneer de prijs verandert; de app gebruikt de laatste prijs. Het voegt kosten voor vandaag, gisteren en deze maand toe aan het apparaat, geteld vanaf de dag dat de eerste prijs is ingesteld (die hele dag). Uren zonder live metingen worden geteld tegen de gemiddelde prijs van die dag.",
+          "sv": "Pris per kWh i din egen valuta, till exempel från en Tibber-, Nord Pool- eller Homey Energy-prisflow. Kör den varje gång priset ändras; appen använder det senaste priset. Den lägger till kostnad för idag, igår och denna månad på enheten, räknat från den dag det första priset sätts (hela den dagen). Timmar utan live-mätvärden räknas till dagens genomsnittspris.",
+          "de": "Preis pro kWh in deiner eigenen Währung, zum Beispiel aus einem Tibber-, Nord-Pool- oder Homey-Energy-Preis-Flow. Führe die Karte jedes Mal aus, wenn sich der Preis ändert; die App verwendet den neuesten Preis. Sie fügt dem Gerät Kosten für heute, gestern und diesen Monat hinzu, gezählt ab dem Tag, an dem der erste Preis gesetzt wird (den ganzen Tag). Stunden ohne Live-Messwerte werden mit dem Durchschnittspreis des Tages gerechnet.",
+          "da": "Pris pr. kWh i din egen valuta, for eksempel fra et Tibber-, Nord Pool- eller Homey Energy-prisflow. Kør den, hver gang prisen ændres; appen bruger den seneste pris. Den lægger omkostninger til i dag, i går og denne måned på enheden, talt fra den dag, den første pris sættes (hele den dag). Timer uden live-målinger regnes til dagens gennemsnitspris.",
+          "no": "Pris per kWh i din egen valuta, for eksempel fra en Tibber-, Nord Pool- eller Homey Energy-prisflow. Kjør den hver gang prisen endres; appen bruker siste pris. Den legger til kostnad for i dag, i går og denne måneden på enheten, regnet fra den dagen den første prisen settes (hele den dagen). Timer uten live-målinger regnes til dagens gjennomsnittspris."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "price",
+            "title": {
+              "en": "Price per kWh",
+              "nl": "Prijs per kWh",
+              "sv": "Pris per kWh",
+              "de": "Preis pro kWh",
+              "da": "Pris pr. kWh",
+              "no": "Pris per kWh"
+            },
+            "step": 0.001,
+            "min": -100,
+            "max": 10000,
+            "placeholder": {
+              "en": "1.5",
+              "nl": "1.5",
+              "sv": "1.5",
+              "de": "1.5",
+              "da": "1.5",
+              "no": "1.5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "adjust_temperature",
+        "title": {
+          "en": "Raise or lower the room temperature for a while",
+          "nl": "Kamertemperatuur tijdelijk verhogen of verlagen",
+          "sv": "Höj eller sänk rumstemperaturen en stund",
+          "de": "Raumtemperatur eine Zeit lang erhöhen oder senken",
+          "da": "Hæv eller sænk rumtemperaturen i et stykke tid",
+          "no": "Øk eller senk romtemperaturen en stund"
+        },
+        "titleFormatted": {
+          "en": "Change the zone [[zone]] temperature by [[degrees]] °C for [[hours]] hours",
+          "nl": "Wijzig de temperatuur van zone [[zone]] met [[degrees]] °C gedurende [[hours]] uur",
+          "sv": "Ändra temperaturen i zon [[zone]] med [[degrees]] °C i [[hours]] timmar",
+          "de": "Temperatur von Zone [[zone]] um [[degrees]] °C für [[hours]] Stunden ändern",
+          "da": "Ændr temperaturen i zone [[zone]] med [[degrees]] °C i [[hours]] timer",
+          "no": "Endre temperaturen i sone [[zone]] med [[degrees]] °C i [[hours]] timer"
+        },
+        "hint": {
+          "en": "Raises (positive) or lowers (negative) the target temperature and sets it back afterwards, also after an app restart. Running the card again counts from the original temperature. Changing the temperature from Homey cancels the timer. If MelPump (for example saving or night mode) has changed the temperature at the end time, the app waits until that mode ends; if the temperature was changed by someone else, it is left as it is.",
+          "nl": "Verhoogt (positief) of verlaagt (negatief) de doeltemperatuur en zet deze daarna terug, ook na een herstart van de app. De kaart opnieuw uitvoeren telt vanaf de oorspronkelijke temperatuur. Het wijzigen van de temperatuur vanuit Homey annuleert de timer. Als MelPump (bijvoorbeeld bij sparen of nachtmodus) de temperatuur op de eindtijd heeft gewijzigd, wacht de app tot die modus eindigt; is de temperatuur door iemand anders gewijzigd, dan blijft die staan.",
+          "sv": "Höjer (positivt) eller sänker (negativt) måltemperaturen och återställer den sedan, även efter en omstart av appen. Kör du kortet igen räknar appen från den ursprungliga temperaturen. Om du ändrar temperaturen från Homey avbryts timern. Om MelPump (till exempel vid sparläge eller nattläge) har ändrat temperaturen vid sluttiden väntar appen tills det läget är slut; har någon annan ändrat temperaturen lämnas den som den är.",
+          "de": "Erhöht (positiv) oder senkt (negativ) die Solltemperatur und stellt sie danach wieder zurück, auch nach einem Neustart der App. Wird die Karte erneut ausgeführt, zählt dies ab der ursprünglichen Temperatur. Eine Änderung der Temperatur in Homey bricht den Timer ab. Hat MelPump (zum Beispiel beim Sparmodus oder Nachtmodus) die Temperatur zum Endzeitpunkt geändert, wartet die App, bis dieser Modus endet; wurde die Temperatur von jemand anderem geändert, bleibt sie unverändert.",
+          "da": "Hæver (positiv) eller sænker (negativ) måltemperaturen og sætter den tilbage bagefter, også efter en genstart af appen. Kører kortet igen, tælles der fra den oprindelige temperatur. Ændring af temperaturen fra Homey annullerer timeren. Hvis MelPump (for eksempel ved sparetilstand eller nattilstand) har ændret temperaturen ved sluttidspunktet, venter appen, til den tilstand er slut; er temperaturen ændret af en anden, lades den være.",
+          "no": "Øker (positivt) eller senker (negativt) måltemperaturen og setter den tilbake etterpå, også etter en omstart av appen. Kjører du kortet på nytt, telles det fra den opprinnelige temperaturen. Endring av temperaturen fra Homey avbryter tidtakeren. Hvis MelPump (for eksempel sparemodus eller nattmodus) har endret temperaturen ved sluttidspunktet, venter appen til den modusen er over; er temperaturen endret av noen andre, blir den stående."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "dropdown",
+            "name": "zone",
+            "title": {
+              "en": "Zone",
+              "nl": "Zone",
+              "sv": "Zon",
+              "de": "Zone",
+              "da": "Zone",
+              "no": "Sone"
+            },
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "1",
+                  "nl": "1",
+                  "sv": "1",
+                  "de": "1",
+                  "da": "1",
+                  "no": "1"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "2",
+                  "nl": "2",
+                  "sv": "2",
+                  "de": "2",
+                  "da": "2",
+                  "no": "2"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "degrees",
+            "title": {
+              "en": "Degrees",
+              "nl": "Graden",
+              "sv": "Grader",
+              "de": "Grad",
+              "da": "Grader",
+              "no": "Grader"
+            },
+            "min": -5,
+            "max": 5,
+            "step": 0.5,
+            "placeholder": {
+              "en": "1",
+              "nl": "1",
+              "sv": "1",
+              "de": "1",
+              "da": "1",
+              "no": "1"
+            }
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "nl": "Uren",
+              "sv": "Timmar",
+              "de": "Stunden",
+              "da": "Timer",
+              "no": "Timer"
+            },
+            "min": 0.5,
+            "max": 48,
+            "step": 0.5,
+            "placeholder": {
+              "en": "2",
+              "nl": "2",
+              "sv": "2",
+              "de": "2",
+              "da": "2",
+              "no": "2"
+            }
+          }
+        ]
       }
     ]
   },
@@ -5145,6 +5705,26 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
     },
+    "melpump_cop_vs_normal": {
+      "type": "number",
+      "title": {
+        "en": "Heating COP compared with normal",
+        "nl": "Verwarmings-COP vergeleken met normaal",
+        "sv": "Värme-COP jämfört med normalt",
+        "de": "Heiz-COP im Vergleich zu normal",
+        "da": "Varme-COP sammenlignet med normalt",
+        "no": "Varme-COP sammenlignet med normalt"
+      },
+      "units": {
+        "en": "%"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cop.svg"
+    },
     "melpump_cop_yesterday": {
       "type": "number",
       "title": {
@@ -5163,6 +5743,57 @@
       "max": 15,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
+    },
+    "melpump_cost_this_month": {
+      "type": "number",
+      "title": {
+        "en": "Cost this month",
+        "nl": "Kosten deze maand",
+        "sv": "Kostnad denna månad",
+        "de": "Kosten diesen Monat",
+        "da": "Omkostninger denne måned",
+        "no": "Kostnad denne måneden"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 2,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
+    "melpump_cost_today": {
+      "type": "number",
+      "title": {
+        "en": "Cost today",
+        "nl": "Kosten vandaag",
+        "sv": "Kostnad idag",
+        "de": "Kosten heute",
+        "da": "Omkostninger i dag",
+        "no": "Kostnad i dag"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "decimals": 2,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
+    "melpump_cost_yesterday": {
+      "type": "number",
+      "title": {
+        "en": "Cost yesterday",
+        "nl": "Kosten gisteren",
+        "sv": "Kostnad igår",
+        "de": "Kosten gestern",
+        "da": "Omkostninger i går",
+        "no": "Kostnad i går"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 2,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
     },
     "melpump_defrost": {
       "type": "boolean",
@@ -5252,6 +5883,23 @@
       "decimals": 1,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/delta_t.svg"
+    },
+    "melpump_electricity_price": {
+      "type": "number",
+      "title": {
+        "en": "Electricity price",
+        "nl": "Elektriciteitsprijs",
+        "sv": "Elpris",
+        "de": "Strompreis",
+        "da": "Elpris",
+        "no": "Strømpris"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 3,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
     },
     "melpump_energy_cooling_yesterday": {
       "type": "number",

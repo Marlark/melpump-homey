@@ -61,6 +61,7 @@ function diagnosticsText(overview) {
       `  Last error: ${hp.lastError ? `${hp.lastError.time}: ${hp.lastError.message}` : '-'}`,
       `  Zone 2: ${yesNo(hp.zone2)}, cooling: ${yesNo(hp.canCool)}`,
       `  Hot water boost until: ${value(hp.boostUntil)}, holiday until: ${value(hp.holidayUntil)}, solar mode forced until: ${value(hp.forcedSolarUntil)}`,
+      ...(hp.temperatures || []).map((t) => `  Temporary temperature zone ${t.zone}: ${t.temperature} °C (then ${t.original} °C) until ${t.until}`),
       `  Alarms: ${hp.alarms.last7Days} in the last 7 days, ${hp.alarms.count} in the last ${hp.alarms.days} days`,
       ...hp.alarms.recent.map((alarm) => `    ${alarm.time} ${alarm.label}${alarm.message ? `: ${alarm.message}` : ''}${alarm.acknowledged ? ' (acknowledged)' : ''}`),
     );

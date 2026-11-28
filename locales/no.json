@@ -54,7 +54,12 @@
     "pv_over_10": "Over 10 kW",
     "invalid_boost_minutes": "Velg mellom __min__ og __max__ minutter.",
     "invalid_end_time": "Sluttidspunktet __time__ er ugyldig eller har allerede passert.",
-    "holiday_no_end": "Ingen sluttid"
+    "holiday_no_end": "Ingen sluttid",
+    "invalid_price": "Strømprisen må være et tall.",
+    "invalid_temperature_change": "Velg en endring mellom -5 og 5 °C (ikke 0) og mellom 0,5 og 48 timer.",
+    "no_target_temperature": "Sone __zone__ har ingen romtemperatur som kan endres.",
+    "temperature_limit": "Temperaturen er allerede på grensen (10–30 °C).",
+    "temperature_end_failed": "__name__: den midlertidige temperaturendringen kunne ikke angres. Sjekk innstillingen for romtemperatur."
   },
   "widget": {
     "cop": "COP",
@@ -139,6 +144,7 @@
     "alarms_value": "__week__ de siste 7 dagene, __total__ de siste __days__ dagene",
     "acknowledged": "kvittert",
     "log_title": "Logg (__count__ linjer)",
-    "log_text": "Appens siste logglinjer, nyeste sist. De er også med i diagnostikken."
+    "log_text": "Appens siste logglinjer, nyeste sist. De er også med i diagnostikken.",
+    "temperature_until": "Sone __zone__ på __temperature__ °C til __time__"
   }
 }

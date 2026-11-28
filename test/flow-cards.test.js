@@ -148,6 +148,8 @@ test('every action card calls the right device method with the right arguments',
     set_curve_correction: [{ zone: '1', correction: -2 }, ['setCurveCorrection', '1', -2]],
     set_flow_temperature: [{ zone: '2', kind: 'cooling', temperature: 18 }, ['setFlowTemperature', '2', 'cooling', 18]],
     set_zone_mode: [{ zone: '1', mode: 'room_control' }, ['setZoneMode', '1', 'room_control']],
+    set_electricity_price: [{ price: 1.25 }, ['setElectricityPrice', 1.25]],
+    adjust_temperature: [{ zone: '1', degrees: -1.5, hours: 3 }, ['adjustTemperature', '1', -1.5, 3]],
   };
   assert.deepStrictEqual(Object.keys(cases).sort(), manifest.flow.actions.map((c) => c.id).sort(), 'one case per action card');
 

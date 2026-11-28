@@ -45,14 +45,23 @@ class HeatPumpDriver extends Homey.Driver {
       .registerRunListener(async (args, state) => args.device.heaterLimitReached(args, state));
     this.roomTemperatureDeviatesTrigger = this.homey.flow.getDeviceTriggerCard('room_temperature_deviates')
       .registerRunListener(async (args, state) => args.device.roomDeviationReached(args, state));
+    this.hotWaterReadyTrigger = this.homey.flow.getDeviceTriggerCard('hot_water_ready');
+    this.operationStateChangedTrigger = this.homey.flow.getDeviceTriggerCard('operation_state_changed');
+    this.yesterdayStatisticsTrigger = this.homey.flow.getDeviceTriggerCard('yesterday_statistics');
+    // state = { percent } below normal; fires when it is at least the Flow's percentage.
+    this.copBelowNormalTrigger = this.homey.flow.getDeviceTriggerCard('cop_below_normal')
+      .registerRunListener(async (args, state) => state.percent >= args.percent);
+    this.connectionLostTrigger = this.homey.flow.getDeviceTriggerCard('connection_lost')
+      .registerRunListener(async (args, state) => args.device.offlineLimitReached(args, state));
+    // state = { minutes } offline at the last check: matches the Flows "lost" fired for.
+    this.connectionRestoredTrigger = this.homey.flow.getDeviceTriggerCard('connection_restored')
+      .registerRunListener(async (args, state) => state.minutes >= args.minutes);
     // A Flow using them was added or changed: the devices read the Flows again.
-    for (const card of [this.heaterOnLongTrigger, this.roomTemperatureDeviatesTrigger]) {
+    for (const card of [this.heaterOnLongTrigger, this.roomTemperatureDeviatesTrigger, this.connectionLostTrigger]) {
       if (typeof card.on === 'function') {
         card.on('update', () => this.getDevices().forEach((device) => { device.argsCache = {}; }));
       }
     }
-    this.hotWaterReadyTrigger = this.homey.flow.getDeviceTriggerCard('hot_water_ready');
-    this.operationStateChangedTrigger = this.homey.flow.getDeviceTriggerCard('operation_state_changed');
 
     this.registerConditions();
     this.registerActions();
@@ -121,6 +130,10 @@ class HeatPumpDriver extends Homey.Driver {
       apply_hot_water_preset: ({ device, preset }) => device.applyHotWaterPreset(preset),
       boost_hot_water: ({ device, minutes }) => device.boostHotWater(minutes),
       holiday_until: ({ device, date, time }) => device.turnOnHolidayUntil(date, time),
+      set_electricity_price: ({ device, price }) => device.setElectricityPrice(price),
+      adjust_temperature: ({
+        device, zone, degrees, hours,
+      }) => device.adjustTemperature(zone, degrees, hours),
       acknowledge_alarms: ({ device }) => device.acknowledgeAlarms(),
       acknowledge_alarm: ({ device, id }) => device.acknowledgeAlarm(id),
       block_function: ({ device, action, target }) => device.setBlocked(target, action === 'block'),

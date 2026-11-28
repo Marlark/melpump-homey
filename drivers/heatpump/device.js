@@ -18,6 +18,8 @@ const PARTS = [
   require('./lib/control'),
   require('./lib/widget'),
   require('./lib/diagnostics'),
+  require('./lib/cost'),
+  require('./lib/insights'),
 ];
 
 class HeatPumpDevice extends Homey.Device {
@@ -61,6 +63,18 @@ class HeatPumpDevice extends Homey.Device {
     // Timestamps until which a hot water boost / holiday mode set from Homey runs, or null.
     this.boostUntil = this.getStoreValue('boostUntil') || null;
     this.holidayUntil = this.getStoreValue('holidayUntil') || null;
+    // Zone -> { original, applied, until } of a temporary temperature change.
+    this.temperatureAdjustments = this.getStoreValue('temperatureAdjustments') || {};
+    // Zone -> the last change of its target temperature in progress, see inZoneOrder.
+    this.zoneQueues = {};
+    // Zone -> deviceFetches when an unexpected temperature was seen at the end time.
+    this.temperatureMismatch = {};
+    this.deviceFetches = 0;
+    // The price per kWh a Flow last set (null until then), the day of the first one,
+    // and per day of this month the priced energy, see lib/cost.js.
+    this.electricityPrice = this.getStoreValue('electricityPrice') ?? null;
+    this.priceSince = this.getStoreValue('priceSince') || null;
+    this.costDays = this.getStoreValue('costDays') || {};
     // FUNCTION_TOGGLES key -> failed attempts to switch it off at its end time.
     this.endAttempts = {};
     // Compressor start times of the last hour, for "Compressor started often".
@@ -158,8 +172,8 @@ class HeatPumpDevice extends Homey.Device {
    */
   registerListeners() {
     const listeners = {
-      target_temperature: (value) => this.write(() => this.api.setDeviceSettings(this.deviceId, { temperatureZone1: value })),
-      'target_temperature.zone2': (value) => this.write(() => this.api.setDeviceSettings(this.deviceId, { temperatureZone2: value })),
+      target_temperature: (value) => this.chooseTargetTemperature('1', value),
+      'target_temperature.zone2': (value) => this.chooseTargetTemperature('2', value),
       'target_temperature.tank': (value) => this.write(() => this.api.setDeviceSettings(this.deviceId, { tankWaterTemperature: value })),
       melpump_mode: async (value) => {
         const previous = this.getCapabilityValue('melpump_mode');

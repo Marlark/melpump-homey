@@ -7,6 +7,21 @@ All notable changes to MelPump for Homey are documented here. The format is base
 
 ## [Unreleased]
 
+### Added
+
+- Electricity cost: the new Flow action *Set the electricity price* takes the price per kWh (for
+  example from Tibber, Nord Pool or Homey Energy). The device then shows the price and the cost
+  today, yesterday and this month, counted from the first price. No extra API requests.
+- Trigger *Yesterday's statistics are ready*: energy, heat, COP, compressor starts and hours,
+  outdoor temperature and cost, once a day when MelPump has the final figures.
+- Flow action *Raise or lower the room temperature for a while*: the app sets the temperature back
+  afterwards, also after a restart.
+- Triggers *The heat pump lost its connection* and *is online again*, each with its own number of
+  minutes.
+- Trigger *Heating COP was lower than normal* and the value *Heating COP compared with normal*: the
+  app learns the usual heating COP per 2 °C of outdoor temperature. It needs 7 days at a
+  temperature before it can compare.
+
 ## [1.2.1] - 2026-11-26
 
 ### Changed

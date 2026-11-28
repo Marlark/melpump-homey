@@ -116,6 +116,13 @@ These figures are measured by the app from the live readings, because MelPump's 
 | MelPump alarms, last 7 days | Alarms in the last 7 days, from the app's own alarm history (MelPump itself only lists today's alarms) |
 | Last data from heat pump | When MelPump last received fresh readings |
 
+### Added when you use them
+
+| Capability | When |
+|---|---|
+| Electricity price, cost today / yesterday / this month | After a Flow has run *Set the electricity price*. Cost is in the same currency as the price. A day's cost is its energy times the average price of its live readings, so hours Homey wasn't running get that day's average (a day with no readings at all gets the latest price). Counting starts with the whole day the first price is set. *Cost this month* includes today so far, while *Energy this month* counts completed days only, so the two don't cover exactly the same time. |
+| Heating COP compared with normal | Once the app has 7 earlier days at about the same outdoor temperature. −15 % means yesterday's heating COP was 15 % below the usual. |
+
 ### Toggles
 
 | Capability | Notes |
@@ -163,6 +170,10 @@ These figures are measured by the app from the live readings, because MelPump's 
 | New MelPump alarm (e.g. short cycling, low COP, device offline) | Alarm id, type, name, message, measured value |
 | New MelPump alarm of a chosen type (18 types, e.g. short cycling, low COP, hot water temperature, energy cost) | Alarm id, message, measured value |
 | Legionella run completed | Time |
+| Yesterday's statistics are ready (once a day, when MelPump has the final figures) | Date, energy, heat, COP, compressor starts and hours, outdoor temperature, cost. Starts and hours are −1 when unknown; outdoor temperature and cost are −999 |
+| Heating COP was at least *x* % lower than normal | COP, normal COP, percent below, outdoor temperature |
+| The heat pump has been offline for *x* minutes (according to MelPump, checked every 5 minutes) | Minutes offline |
+| The heat pump is online again after at least *x* minutes offline | Minutes offline |
 | MelPump mode changed (auto, heating, cooling, off) | New mode, previous mode |
 | Operation changed (e.g. heating → hot water or defrost) | New operation, previous operation |
 | Mode of zone *1 / 2 / any* changed (e.g. room control → heat curve) | Zone, new mode, previous mode |
@@ -199,6 +210,8 @@ Homey's standard cards for the system capabilities (temperatures, target tempera
 | Apply hot water preset | Eco, Comfort or Hot, using the tank temperatures configured in MelPump |
 | Boost hot water for at most *x* minutes | Forced hot water, switched off again by the app when the hot water is ready or the time is up (5–240 minutes) |
 | Turn on holiday mode until *date* at *time* | The app switches holiday mode off at that moment, in the heat pump's time zone. Switching holiday mode off earlier cancels it. |
+| Raise or lower the zone *1/2* temperature by *x* °C for *y* hours | ±0.5–5 °C for 0.5–48 hours, within 10–30 °C. The app sets the temperature back afterwards (see [Good to know](#good-to-know)) |
+| Set the electricity price to *x* per kWh | For the cost values; negative prices are allowed. Run it every time the price changes |
 | Adjust heat curve | Shift the online heat curve −10 to +10 for zone 1 or 2 |
 | Set flow temperature | Heating 10–80 °C or cooling 5–25 °C, per zone |
 | Set zone control mode | Room control, heat curve, online curve, constant flow, pool and cooling modes |
@@ -215,6 +228,18 @@ Ready-made ideas to start from. *Italic* cards come from other apps or Homey its
 - *Then* MelPump: Boost hot water for at most 60 minutes
 
 Add a second Flow that blocks hot water when the price is high (MelPump: Block hot water) and allows it again when it drops (MelPump: Allow hot water).
+
+**What does the heating cost?**
+- *When* *the electricity price changes* (from your energy price app)
+- *Then* MelPump: Set the electricity price to [*Price*] per kWh
+
+**Preheat before expensive hours**
+- *When* *the electricity price will be high in an hour*
+- *Then* MelPump: Raise the zone 1 temperature by 1 °C for 1 hour
+
+**Log every day to a spreadsheet**
+- *When* MelPump: Yesterday's statistics are ready
+- *Then* *Add a row to a sheet*: [Date], [Energy used], [Heat produced], [COP], [Cost]
 
 **Use solar surplus**
 - *When* *your solar inverter produces more than 3000 W*
@@ -297,7 +322,7 @@ The meter never goes backwards, as Homey Energy requires. If the estimate for a 
 - **Status:** working, a warning (offline, subscription, no data) or unavailable, with the reason.
 - **Token:** whether the token works, is read only, was rejected (use **Repair**), has no access to the heat pump, or the MelPump subscription isn't active. Heat pumps added with the same token show the same token number; the token itself is never shown.
 - **Requests and errors:** last data from MelPump, last update, requests to melpump.com in the last hour (of the app's 90), failed polls in a row, a rate limit pause and the last error.
-- **Ends automatically:** a hot water boost, holiday mode or forced solar mode the app will switch off.
+- **Ends automatically:** a hot water boost, holiday mode or forced solar mode the app will switch off, and temporary temperature changes it will set back.
 - **Alarms:** how many in the last 7 and 90 days, and the 10 latest with time, text and whether they were acknowledged. MelPump only lists today's alarms, so the app keeps its own history (90 days, at most 300 alarms per heat pump) from the moment it is installed.
 - **Diagnostics:** all of this as text, in English, with a **Copy diagnostics** button, to add to a bug report. It contains no API token.
 - **Log:** the app's last 200 log lines (also in the diagnostics), since the app log itself is hard to reach. Anything that looks like an API token is masked.
@@ -328,6 +353,8 @@ When melpump.com can't be reached, the app retries once after a minute and then 
 - **Holiday mode, quiet mode and forced hot water can be set but not read back.** MelPump's API has no status for them, so there are no conditions for them and the holiday / quiet toggles show what was last set from Homey. The end of a hot water boost or of *holiday mode until* is switched by the app (the end time is kept across restarts); if Homey is off at that moment, it happens at the first poll after Homey is back.
 - **The device adapts to your heat pump.** If MelPump reports that the heat pump can't cool, the cooling values and the *Cooling* mode are left out, and Flow cards asking for cooling stop with a clear message. Without a room thermostat, room temperature and target temperature are left out.
 - **Estimated days are refreshed.** When MelPump marks yesterday's figures as an estimate, the app shows them but fetches them again every hour until the final figures are in.
+- **Temporary temperature changes.** The end time is kept across restarts. Running the card again counts from the original temperature, so a repeating Flow doesn't add up. Changing the temperature from Homey (or *Apply temperature preset*) cancels the timer. While the heat pump is offline the app waits. If the temperature at the end time isn't the one the app set, the app waits while saving, night, solar or summer eco mode is running (after reading the modes again); otherwise someone else changed it, and it is left as it is.
+- **COP compared with normal looks at heating only,** because the share of hot water changes with the season. Days with less than 2 kWh of heating aren't counted, and days more than 25 % below normal aren't learned. The history starts when the app is updated.
 - **Month and year count completed days.** Today is added once the day is over, like the other daily figures.
 - **Values are MelPump's estimates.** Power, heat output and COP are estimated by MelPump, not measured by a meter.
 - **The MelPump API is under active development.** Fields may change; please [open an issue](../../issues) if a value looks wrong.
@@ -374,8 +401,10 @@ The app uses [Homey Compose](https://apps.developer.homey.app/advanced/homey-com
 | `state.js` | Applying the live state, device details, settings, features and zone 2 |
 | `statistics.js` | Energy meter, estimates, daily / monthly / yearly figures, runs and heaters |
 | `alarms.js` | Alarm history, triggers, notifications and acknowledging |
-| `flows.js` | Triggers that need history or Flow arguments, and Flow conditions |
-| `control.js` | Changes to the heat pump, solar mode and timed functions (boost, holiday) |
+| `flows.js` | Triggers that need history or Flow arguments, lost connection, and Flow conditions |
+| `control.js` | Changes to the heat pump, solar mode and timed functions (boost, holiday, temporary temperature) |
+| `cost.js` | Electricity cost from the price a Flow sets |
+| `insights.js` | Yesterday's statistics trigger and the COP compared with normal |
 | `widget.js` | The dashboard widget's status and buttons |
 | `diagnostics.js` | Token status and diagnostics for the app settings page |
 | `constants.js`, `helpers.js` | Shared limits and mappings, and helpers for numbers and dates |

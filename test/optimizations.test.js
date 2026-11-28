@@ -42,7 +42,7 @@ test('statistics are only saved when they changed', async () => {
   device.setStoreValue = async (key, value) => { writes.push(key); return save(key, value); };
 
   await device.persistStats();
-  assert.deepStrictEqual(writes.sort(), ['energyEstimates', 'heatEstimates', 'modeStats', 'runStats']);
+  assert.deepStrictEqual(writes.sort(), ['costDays', 'energyEstimates', 'heatEstimates', 'modeStats', 'runStats']);
   writes.length = 0;
   await device.persistStats();
   assert.deepStrictEqual(writes, [], 'nothing changed');

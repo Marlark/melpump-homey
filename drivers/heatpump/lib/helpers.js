@@ -54,6 +54,13 @@ function ratio(produced, used) {
   return used > 0 ? round(produced / used, 2) : null;
 }
 
+/** @param {number[]} values at least one */
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
 /**
  * Whether a change is too small to write (see DEADBANDS). Sub-capabilities such as
  * melpump_delta_t.zone1 use the deadband of their capability.
@@ -162,5 +169,5 @@ function shiftDate(isoDate, days) {
 
 module.exports = {
   sensor, difference, toNumber, toBoolean, toWatt, round, sum, ratio, withinDeadband, averageRunMinutes,
-  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate,
+  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median,
 };

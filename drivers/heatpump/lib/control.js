@@ -3,7 +3,8 @@
 const {
   FORCED_SOLAR_LATE_MS, BOOST_MINUTES, MAX_END_ATTEMPTS, MODE_TO_OPERATION_MODE, VALID_MODES,
   FUNCTION_TOGGLES, FUNCTION_SETTINGS, FUNCTION_SWITCHES, HOT_WATER_PRESETS, BLOCK_TOGGLES, ZONE_MODES,
-  FLOW_TEMPERATURES, ZONES, PRESET_FIELDS,
+  FLOW_TEMPERATURES, ZONES, PRESET_FIELDS, TARGET_CAPABILITIES, TARGET_LIMITS, ADJUST_DEGREES, ADJUST_HOURS,
+  TARGET_CHANGING_MODES,
 } = require('./constants');
 const { toNumber, clockTime, dateInZone, zonedTime, dateTimeInZone, shiftDate } = require('./helpers');
 
@@ -185,6 +186,155 @@ class HeatPumpControl {
       this.log('Holiday mode end time reached');
       await this.endTimedFunction('holiday', 'device.holiday_end_failed', () => this.setHolidayUntil(null));
     }
+    await this.endTemperatureAdjustments();
+  }
+
+  /**
+   * Used by the "Raise or lower the room temperature for a while" Flow action; the app
+   * sets the temperature back afterwards. Running it again while it is active counts
+   * from the original temperature, so a repeating Flow doesn't add up.
+   * @param {string} zone "1" or "2"
+   * @param {number} degrees positive raises, negative lowers
+   * @param {number} hours
+   */
+  async adjustTemperature(zone, degrees, hours) {
+    const z = this.assertZone(zone);
+    const change = Number(degrees);
+    const duration = Number(hours);
+    if (!(Math.abs(change) >= ADJUST_DEGREES.min && Math.abs(change) <= ADJUST_DEGREES.max
+      && duration >= ADJUST_HOURS.min && duration <= ADJUST_HOURS.max)) {
+      throw new Error(this.homey.__('device.invalid_temperature_change'));
+    }
+
+    await this.inZoneOrder(z, () => this.applyTemperatureAdjustment(z, change, duration));
+  }
+
+  /**
+   * Runs the changes of a zone's target temperature one at a time. Without this, a
+   * restore at the end time that is still being sent could overwrite, or forget, a
+   * change made meanwhile by a Flow or in Homey.
+   * @param {string} zone "1" or "2"
+   * @param {Function} task
+   */
+  inZoneOrder(zone, task) {
+    const result = (this.zoneQueues[zone] || Promise.resolve()).then(task);
+    // A failed change is the caller's to handle; the next one still runs.
+    this.zoneQueues[zone] = result.catch(() => {});
+    return result;
+  }
+
+  /**
+   * @param {string} z "1" or "2"
+   * @param {number} change degrees
+   * @param {number} duration hours
+   */
+  async applyTemperatureAdjustment(z, change, duration) {
+    const capability = TARGET_CAPABILITIES[z];
+    const current = this.hasCapability(capability) ? this.getCapabilityValue(capability) : null;
+    if (current === null) {
+      throw new Error(this.homey.__('device.no_target_temperature', { zone: z }));
+    }
+
+    const active = this.temperatureAdjustments[z];
+    const original = active ? active.original : current;
+    const wanted = Math.round((original + change) * 2) / 2;
+    const applied = Math.min(TARGET_LIMITS.max, Math.max(TARGET_LIMITS.min, wanted));
+    // At (or beyond) the limit there is nothing to change in that direction.
+    if (Math.sign(applied - original) !== Math.sign(change)) {
+      throw new Error(this.homey.__('device.temperature_limit'));
+    }
+
+    await this.writeTargetTemperature(z, applied);
+    delete this.endAttempts[`temperature${z}`];
+    delete this.temperatureMismatch[z];
+    await this.setTemperatureAdjustment(z, { original, applied, until: Date.now() + duration * 3600000 });
+  }
+
+  /**
+   * @param {string} zone "1" or "2"
+   * @param {number} temperature
+   */
+  async writeTargetTemperature(zone, temperature) {
+    await this.write(() => this.api.setDeviceSettings(this.deviceId, { [`temperatureZone${zone}`]: temperature }));
+    await this.updateCapabilities({ [TARGET_CAPABILITIES[zone]]: temperature });
+  }
+
+  /**
+   * @param {string} zone "1" or "2"
+   * @param {{ original: number, applied: number, until: number }|null} adjustment null
+   *   forgets it, e.g. when the temperature is changed from Homey
+   */
+  async setTemperatureAdjustment(zone, adjustment) {
+    if (!adjustment && !this.temperatureAdjustments[zone]) return;
+    if (adjustment) this.temperatureAdjustments[zone] = adjustment;
+    else delete this.temperatureAdjustments[zone];
+    await this.setStoreValue('temperatureAdjustments', this.temperatureAdjustments).catch(this.error);
+  }
+
+  /**
+   * Sets temperatures back whose time is up. Waits while the heat pump is offline.
+   */
+  async endTemperatureAdjustments() {
+    if (this.offlineReason) return;
+    for (const zone of Object.keys(this.temperatureAdjustments)) {
+      await this.inZoneOrder(zone, () => this.endTemperatureAdjustment(zone));
+    }
+  }
+
+  /**
+   * If the temperature isn't the one the app set, it waits while a mode that changes it
+   * is running. The modes are only read with the device details, less often than the
+   * temperature, so these are fetched again before concluding that someone else
+   * changed it, in which case it is left as it is.
+   * @param {string} zone "1" or "2"
+   */
+  async endTemperatureAdjustment(zone) {
+    // Read here: it may have been replaced or cancelled while waiting its turn.
+    const adjustment = this.temperatureAdjustments[zone];
+    if (!adjustment || Date.now() < adjustment.until) return;
+    const { original, applied } = adjustment;
+    const capability = TARGET_CAPABILITIES[zone];
+    const current = this.hasCapability(capability) ? this.getCapabilityValue(capability) : null;
+
+    if (current !== null && Math.abs(current - applied) >= 0.25) {
+      if (TARGET_CHANGING_MODES.some((mode) => this.getCapabilityValue(mode) === true)) {
+        delete this.temperatureMismatch[zone];
+        return;
+      }
+      const seen = this.temperatureMismatch[zone];
+      if (seen === undefined || this.deviceFetches <= seen) {
+        this.temperatureMismatch[zone] = seen ?? this.deviceFetches;
+        this.refreshDevice = true;
+        return;
+      }
+      delete this.temperatureMismatch[zone];
+      this.log(`Temporary temperature of zone ${zone} ended; changed elsewhere to ${current} °C, so it is left`);
+      await this.setTemperatureAdjustment(zone, null);
+      return;
+    }
+
+    delete this.temperatureMismatch[zone];
+    this.log(`Temporary temperature of zone ${zone} ended, setting ${original} °C again`);
+    const key = `temperature${zone}`;
+    try {
+      await this.writeTargetTemperature(zone, original);
+      delete this.endAttempts[key];
+      await this.setTemperatureAdjustment(zone, null);
+    } catch (err) {
+      await this.endFailed(key, err, 'device.temperature_end_failed', () => this.setTemperatureAdjustment(zone, null));
+    }
+  }
+
+  /**
+   * A temperature chosen in Homey: it replaces a temporary one, which then isn't set back.
+   * @param {string} zone "1" or "2"
+   * @param {number} temperature
+   */
+  chooseTargetTemperature(zone, temperature) {
+    return this.inZoneOrder(zone, async () => {
+      await this.write(() => this.api.setDeviceSettings(this.deviceId, { [`temperatureZone${zone}`]: temperature }));
+      await this.setTemperatureAdjustment(zone, null);
+    });
   }
 
   /**
@@ -199,13 +349,24 @@ class HeatPumpControl {
       await this.setFunction(fn, false);
       delete this.endAttempts[fn];
     } catch (err) {
-      this.endAttempts[fn] = (this.endAttempts[fn] || 0) + 1;
-      this.error(`Could not switch off ${fn} (attempt ${this.endAttempts[fn]}):`, err.message);
-      if (this.endAttempts[fn] < MAX_END_ATTEMPTS && this.getStoreValue('writeAccess') !== false) return;
-      delete this.endAttempts[fn];
-      await forget();
-      await this.notify(failedKey);
+      await this.endFailed(fn, err, failedKey, forget);
     }
+  }
+
+  /**
+   * A failed attempt to end something timed; the next poll tries again.
+   * @param {string} key key of endAttempts
+   * @param {Error} err
+   * @param {string} failedKey locale key taking __name__
+   * @param {Function} forget clears the end time
+   */
+  async endFailed(key, err, failedKey, forget) {
+    this.endAttempts[key] = (this.endAttempts[key] || 0) + 1;
+    this.error(`Could not end ${key} (attempt ${this.endAttempts[key]}):`, err.message);
+    if (this.endAttempts[key] < MAX_END_ATTEMPTS && this.getStoreValue('writeAccess') !== false) return;
+    delete this.endAttempts[key];
+    await forget();
+    await this.notify(failedKey);
   }
 
   /**
@@ -348,7 +509,7 @@ class HeatPumpControl {
    */
   async applyPreset(preset) {
     const temperature = await this.presetTemperature(PRESET_FIELDS[preset]);
-    await this.write(() => this.api.setDeviceSettings(this.deviceId, { temperatureZone1: temperature }));
+    await this.chooseTargetTemperature('1', temperature);
     await this.updateCapabilities({ target_temperature: temperature });
   }
 

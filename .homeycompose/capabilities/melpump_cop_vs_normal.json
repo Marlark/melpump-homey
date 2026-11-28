@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heating COP compared with normal",
+    "nl": "Verwarmings-COP vergeleken met normaal",
+    "sv": "Värme-COP jämfört med normalt",
+    "de": "Heiz-COP im Vergleich zu normal",
+    "da": "Varme-COP sammenlignet med normalt",
+    "no": "Varme-COP sammenlignet med normalt"
+  },
+  "units": {
+    "en": "%"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/cop.svg"
+}

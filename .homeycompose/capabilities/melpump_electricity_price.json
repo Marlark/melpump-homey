@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Electricity price",
+    "nl": "Elektriciteitsprijs",
+    "sv": "Elpris",
+    "de": "Strompreis",
+    "da": "Elpris",
+    "no": "Strømpris"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 3,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}

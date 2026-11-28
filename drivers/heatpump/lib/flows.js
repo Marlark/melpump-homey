@@ -58,6 +58,49 @@ class HeatPumpFlows {
   }
 
   /**
+   * "The heat pump lost its connection" and "is online again", from MelPump's own verdict
+   * (offlineReason). Runs at each device fetch. The outage is stored, so a restart
+   * neither fires it again nor starts the time over.
+   */
+  async trackConnection() {
+    const now = Date.now();
+    const stored = this.getStoreValue('outage') || null;
+
+    if (!this.offlineReason) {
+      if (!stored) return;
+      await this.setStoreValue('outage', null).catch(this.error);
+      // stored.minutes is what "lost connection" saw, so the same Flows' limits match.
+      await this.driver.connectionRestoredTrigger
+        .trigger(this, { minutes: Math.floor((now - stored.since) / 60000) }, { minutes: stored.minutes })
+        .catch(this.error);
+      return;
+    }
+
+    // Counted from the last data MelPump got, when known. -1: not checked yet.
+    const outage = stored || { since: Math.min(this.lastSeenAt || now, now), minutes: -1 };
+    const minutes = Math.floor((now - outage.since) / 60000);
+    const previous = outage.minutes;
+    if (minutes <= previous) return;
+    await this.setStoreValue('outage', { since: outage.since, minutes }).catch(this.error);
+
+    const state = { minutes, previous };
+    if (!await this.anyFlowMatches('connectionLostTrigger', (args) => this.offlineLimitReached(args, state))) return;
+    await this.driver.connectionLostTrigger
+      .trigger(this, { minutes }, state)
+      .catch(this.error);
+  }
+
+  /**
+   * Run listener of "The heat pump lost its connection": true at the check where the
+   * outage reaches the Flow's number of minutes.
+   * @param {{ minutes: number }} args
+   * @param {{ minutes: number, previous: number }} state
+   */
+  offlineLimitReached(args, state) {
+    return state.previous < args.minutes && state.minutes >= args.minutes;
+  }
+
+  /**
    * "Room temperature deviates from target": keeps room minus target per zone for the
    * last hours, and fires every reading; each Flow's run listener checks its own limit
    * and time (see deviationHolds), so it fires once when the deviation has lasted long enough.

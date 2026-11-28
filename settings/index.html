@@ -265,6 +265,9 @@
           hp.boostUntil && t('settings.boost_until', { time: hp.boostUntil }),
           hp.holidayUntil && t('settings.holiday_until', { time: hp.holidayUntil }),
           hp.forcedSolarUntil && t('settings.solar_until', { time: hp.forcedSolarUntil }),
+          ...(hp.temperatures || []).map((adjustment) => t('settings.temperature_until', {
+            zone: adjustment.zone, temperature: adjustment.temperature, time: adjustment.until,
+          })),
         ].filter(Boolean);
         if (timed.length) rows.push([t('settings.timed'), timed.join(', ')]);
         rows.push([t('settings.alarms'), t('settings.alarms_value', {

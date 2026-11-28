@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Cost this month",
+    "nl": "Kosten deze maand",
+    "sv": "Kostnad denna månad",
+    "de": "Kosten diesen Monat",
+    "da": "Omkostninger denne måned",
+    "no": "Kostnad denne måneden"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 2,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}

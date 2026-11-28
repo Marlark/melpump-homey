@@ -52,6 +52,9 @@ class HeatPumpDiagnostics {
       boostUntil: time(this.boostUntil),
       holidayUntil: time(this.holidayUntil),
       forcedSolarUntil: time(this.forcedSolarUntil),
+      temperatures: Object.entries(this.temperatureAdjustments).map(([zone, adjustment]) => ({
+        zone, temperature: adjustment.applied, original: adjustment.original, until: time(adjustment.until),
+      })),
       // The app's own alarm history (see rememberAlarms), newest first.
       alarms: {
         days: ALARM_HISTORY_DAYS,

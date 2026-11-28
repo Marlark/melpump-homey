@@ -260,6 +260,7 @@ class HeatPumpState {
       this.log(offlineReason ? `Heat pump offline: ${offlineReason}` : 'Heat pump back online');
     }
     this.offlineReason = offlineReason;
+    await this.trackConnection();
 
     // Only a reported value changes zone 2: removing its capabilities loses their Insights
     // and breaks the Flows that use them, so a response without the field keeps it as it is.
@@ -270,6 +271,7 @@ class HeatPumpState {
       this.deviceSettings = device.deviceSettings;
       await this.applySettings(device.deviceSettings);
     }
+    this.deviceFetches += 1;
   }
 
   async applyLegionella(lastLegionella) {

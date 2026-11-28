@@ -54,7 +54,12 @@
     "pv_over_10": "Über 10 kW",
     "invalid_boost_minutes": "Wähle zwischen __min__ und __max__ Minuten.",
     "invalid_end_time": "Die Endzeit __time__ ist ungültig oder bereits vorbei.",
-    "holiday_no_end": "Keine Endzeit"
+    "holiday_no_end": "Keine Endzeit",
+    "invalid_price": "Der Strompreis muss eine Zahl sein.",
+    "invalid_temperature_change": "Wähle eine Änderung zwischen -5 und 5 °C (nicht 0) und zwischen 0,5 und 48 Stunden.",
+    "no_target_temperature": "Zone __zone__ hat keine Raumtemperatur, die geändert werden kann.",
+    "temperature_limit": "Die Temperatur ist bereits am Grenzwert (10–30 °C).",
+    "temperature_end_failed": "__name__: die temporäre Temperaturänderung konnte nicht rückgängig gemacht werden. Prüfe die Einstellung der Raumtemperatur."
   },
   "widget": {
     "cop": "COP",
@@ -139,6 +144,7 @@
     "alarms_value": "__week__ in den letzten 7 Tagen, __total__ in den letzten __days__ Tagen",
     "acknowledged": "quittiert",
     "log_title": "Protokoll (__count__ Zeilen)",
-    "log_text": "Die letzten Protokollzeilen der App, neueste zuletzt. Sie sind auch in der Diagnose enthalten."
+    "log_text": "Die letzten Protokollzeilen der App, neueste zuletzt. Sie sind auch in der Diagnose enthalten.",
+    "temperature_until": "Zone __zone__ auf __temperature__ °C bis __time__"
   }
 }

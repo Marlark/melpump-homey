@@ -474,6 +474,39 @@ const OPTIONAL_CAPABILITIES = [
   },
 ];
 
+// Capabilities added when a Flow first sets the electricity price.
+const COST_CAPABILITIES = [
+  'melpump_electricity_price', 'melpump_cost_today', 'melpump_cost_yesterday', 'melpump_cost_this_month',
+];
+
+// "COP lower than normal": heating COP of earlier days with about the same outdoor
+// temperature (steps of this many °C). The median of at least COP_MIN_SAMPLES days is
+// "normal"; the newest COP_MAX_SAMPLES days per step are kept.
+const COP_BUCKET_DEGREES = 2;
+const COP_MIN_SAMPLES = 7;
+const COP_MAX_SAMPLES = 30;
+// Days with less heating than this say too little about the COP.
+const COP_MIN_HEATING_KWH = 2;
+// The trigger card's lowest percentage.
+const COP_MIN_PERCENT_BELOW = 5;
+// Days further below normal than this aren't added to the history.
+const COP_LEARN_MAX_PERCENT_BELOW = 25;
+
+// Number tokens of "Yesterday's statistics are ready" when a value isn't known. A
+// temperature or cost can be negative or 0, so those use a value neither can have.
+const UNKNOWN_COUNT = -1;
+const UNKNOWN_VALUE = -999;
+
+// "Raise or lower the room temperature for a while": zone -> target temperature capability.
+const TARGET_CAPABILITIES = { 1: 'target_temperature', 2: 'target_temperature.zone2' };
+const TARGET_LIMITS = { min: 10, max: 30 };
+const ADJUST_DEGREES = { min: 0.5, max: 5 };
+const ADJUST_HOURS = { min: 0.5, max: 48 };
+// While one of these runs, MelPump may have changed the target temperature itself.
+const TARGET_CHANGING_MODES = [
+  'melpump_saving_mode', 'melpump_night_mode', 'melpump_solar_mode', 'melpump_summer_eco',
+];
+
 // Read-only "Installation" fields on the device settings page.
 const INSTALLATION_TYPES = ['radiators', 'underfloor', 'mixed', 'other'];
 
@@ -497,5 +530,8 @@ module.exports = {
   FUNCTION_SWITCHES, CAPABILITY_GROUPS, FEATURE_CAPABILITIES, COOLING_CHOICES, WIDGET_DAY_MS,
   WIDGET_DAY_BUCKET_MS, WIDGET_MODES, WIDGET_ACTIONS, HOT_WATER_PRESETS, BLOCK_TOGGLES, ZONE_MODES,
   FLOW_TEMPERATURES, ZONE_MODE_IDS, ZONE_MODE_CAPABILITIES, ZONES, PRESET_FIELDS, LIVE_CAPABILITIES,
-  ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES,
+  ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES, COST_CAPABILITIES,
+  COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
+  COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, TARGET_CAPABILITIES, TARGET_LIMITS,
+  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES,
 };

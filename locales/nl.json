@@ -54,7 +54,12 @@
     "pv_over_10": "Meer dan 10 kW",
     "invalid_boost_minutes": "Kies tussen __min__ en __max__ minuten.",
     "invalid_end_time": "De eindtijd __time__ is ongeldig of al voorbij.",
-    "holiday_no_end": "Geen eindtijd"
+    "holiday_no_end": "Geen eindtijd",
+    "invalid_price": "De elektriciteitsprijs moet een getal zijn.",
+    "invalid_temperature_change": "Kies een wijziging tussen -5 en 5 °C (niet 0) en tussen 0,5 en 48 uur.",
+    "no_target_temperature": "Zone __zone__ heeft geen kamertemperatuur die gewijzigd kan worden.",
+    "temperature_limit": "De temperatuur staat al op de limiet (10–30 °C).",
+    "temperature_end_failed": "__name__: de tijdelijke temperatuurwijziging kon niet worden teruggezet. Controleer de instelling van de kamertemperatuur."
   },
   "widget": {
     "cop": "COP",
@@ -139,6 +144,7 @@
     "alarms_value": "__week__ in de afgelopen 7 dagen, __total__ in de afgelopen __days__ dagen",
     "acknowledged": "bevestigd",
     "log_title": "Logboek (__count__ regels)",
-    "log_text": "De laatste logregels van de app, nieuwste onderaan. Ze staan ook in de diagnose."
+    "log_text": "De laatste logregels van de app, nieuwste onderaan. Ze staan ook in de diagnose.",
+    "temperature_until": "Zone __zone__ op __temperature__ °C tot __time__"
   }
 }
