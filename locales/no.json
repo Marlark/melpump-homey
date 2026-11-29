@@ -145,6 +145,7 @@
     "acknowledged": "kvittert",
     "log_title": "Logg (__count__ linjer)",
     "log_text": "Appens siste logglinjer, nyeste sist. De er også med i diagnostikken.",
-    "temperature_until": "Sone __zone__ på __temperature__ °C til __time__"
+    "temperature_until": "Sone __zone__ på __temperature__ °C til __time__",
+    "changes": "Endringer (sendt av appen og sonemoduser fra MelPump)"
   }
 }

@@ -474,6 +474,14 @@ const OPTIONAL_CAPABILITIES = [
   },
 ];
 
+// The change history (see lib/changes.js): this many entries are kept, and these methods
+// of the API client change something at MelPump.
+const CHANGE_HISTORY_MAX = 100;
+const API_WRITE_METHODS = [
+  'setDeviceSettings', 'setDeviceState', 'forceSolarMode', 'clearSolarMode', 'acknowledgeAllAlarms',
+  'acknowledgeAlarm',
+];
+
 // Capabilities added when a Flow first sets the electricity price.
 const COST_CAPABILITIES = [
   'melpump_electricity_price', 'melpump_cost_today', 'melpump_cost_yesterday', 'melpump_cost_this_month',
@@ -533,5 +541,5 @@ module.exports = {
   ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES, COST_CAPABILITIES,
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
   COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, TARGET_CAPABILITIES, TARGET_LIMITS,
-  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES,
+  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS,
 };

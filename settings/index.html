@@ -293,6 +293,19 @@
           }
           box.appendChild(alarms);
         }
+
+        // The latest changes; all of them are in the diagnostics text.
+        if (hp.changes && hp.changes.length) {
+          box.appendChild(el('p', 'mp-note', t('settings.changes')));
+          const changes = el('ul', 'mp-alarms');
+          for (const change of hp.changes.slice(0, 20)) {
+            const item = el('li');
+            item.appendChild(el('span', 'mp-alarm-time', change.time));
+            item.appendChild(el('span', null, change.message));
+            changes.appendChild(item);
+          }
+          box.appendChild(changes);
+        }
         return box;
       }
 

@@ -64,6 +64,8 @@ function diagnosticsText(overview) {
       ...(hp.temperatures || []).map((t) => `  Temporary temperature zone ${t.zone}: ${t.temperature} °C (then ${t.original} °C) until ${t.until}`),
       `  Alarms: ${hp.alarms.last7Days} in the last 7 days, ${hp.alarms.count} in the last ${hp.alarms.days} days`,
       ...hp.alarms.recent.map((alarm) => `    ${alarm.time} ${alarm.label}${alarm.message ? `: ${alarm.message}` : ''}${alarm.acknowledged ? ' (acknowledged)' : ''}`),
+      `  Changes: ${(hp.changes || []).length}`,
+      ...(hp.changes || []).map((change) => `    ${change.time} ${change.message}`),
     );
   });
   lines.push('', `Log, last ${overview.log.length} lines (UTC):`);

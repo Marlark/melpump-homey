@@ -323,6 +323,7 @@ The meter never goes backwards, as Homey Energy requires. If the estimate for a 
 - **Token:** whether the token works, is read only, was rejected (use **Repair**), has no access to the heat pump, or the MelPump subscription isn't active. Heat pumps added with the same token show the same token number; the token itself is never shown.
 - **Requests and errors:** last data from MelPump, last update, requests to melpump.com in the last hour (of the app's 90), failed polls in a row, a rate limit pause and the last error.
 - **Ends automatically:** a hot water boost, holiday mode or forced solar mode the app will switch off, and temporary temperature changes it will set back.
+- **Changes:** every change the app has sent to MelPump (time, content, accepted or failed) and every new zone mode MelPump reported. Useful when something changes your heat pump and you want to know whether the app sent anything just before. The page shows the 20 latest; the diagnostics text has the latest 100 per heat pump. They are kept across restarts.
 - **Alarms:** how many in the last 7 and 90 days, and the 10 latest with time, text and whether they were acknowledged. MelPump only lists today's alarms, so the app keeps its own history (90 days, at most 300 alarms per heat pump) from the moment it is installed.
 - **Diagnostics:** all of this as text, in English, with a **Copy diagnostics** button, to add to a bug report. It contains no API token.
 - **Log:** the app's last 200 log lines (also in the diagnostics), since the app log itself is hard to reach. Anything that looks like an API token is masked.
@@ -405,6 +406,7 @@ The app uses [Homey Compose](https://apps.developer.homey.app/advanced/homey-com
 | `control.js` | Changes to the heat pump, solar mode and timed functions (boost, holiday, temporary temperature) |
 | `cost.js` | Electricity cost from the price a Flow sets |
 | `insights.js` | Yesterday's statistics trigger and the COP compared with normal |
+| `changes.js` | The change history: what the app sent to MelPump, and new zone modes |
 | `widget.js` | The dashboard widget's status and buttons |
 | `diagnostics.js` | Token status and diagnostics for the app settings page |
 | `constants.js`, `helpers.js` | Shared limits and mappings, and helpers for numbers and dates |

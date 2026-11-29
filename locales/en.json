@@ -145,6 +145,7 @@
     "acknowledged": "acknowledged",
     "log_title": "Log (__count__ lines)",
     "log_text": "The app's latest log lines, newest last. They are also in the diagnostics.",
-    "temperature_until": "Zone __zone__ at __temperature__ °C until __time__"
+    "temperature_until": "Zone __zone__ at __temperature__ °C until __time__",
+    "changes": "Changes (sent by the app and zone modes from MelPump)"
   }
 }

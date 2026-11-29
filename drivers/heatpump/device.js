@@ -4,7 +4,7 @@ const Homey = require('homey');
 
 const {
   TEMPERATURE_DEBOUNCE_MS, FUNCTION_SWITCHES, CAPABILITY_GROUPS, FEATURE_CAPABILITIES, COOLING_CHOICES,
-  REMOVED_CAPABILITIES,
+  REMOVED_CAPABILITIES, API_WRITE_METHODS,
 } = require('./lib/constants');
 const { withinDeadband, dateInZone, dateTimeInZone } = require('./lib/helpers');
 
@@ -20,6 +20,7 @@ const PARTS = [
   require('./lib/diagnostics'),
   require('./lib/cost'),
   require('./lib/insights'),
+  require('./lib/changes'),
 ];
 
 class HeatPumpDevice extends Homey.Device {
@@ -108,6 +109,8 @@ class HeatPumpDevice extends Homey.Device {
     // The app's own alarm history, see rememberAlarms.
     this.alarmHistory = this.getStoreValue('alarmHistory') || [];
     this.lastAlarmText = null;
+    // Changes sent to MelPump and zone modes it reported, see lib/changes.js.
+    this.changeHistory = this.getStoreValue('changeHistory') || [];
     // For the diagnostics settings.
     this.lastSuccess = null;
     this.lastError = null;
@@ -267,7 +270,9 @@ class HeatPumpDevice extends Homey.Device {
         if (!counted[prop]) {
           counted[prop] = (...args) => {
             this.requestTimes.push(Date.now());
-            return value.apply(target, args);
+            const request = value.apply(target, args);
+            // Changes also go into the change history (without the device id).
+            return API_WRITE_METHODS.includes(prop) ? this.recordWrite(prop, args.slice(1), request) : request;
           };
         }
         return counted[prop];

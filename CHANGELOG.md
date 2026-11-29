@@ -9,6 +9,9 @@ All notable changes to MelPump for Homey are documented here. The format is base
 
 ### Added
 
+- Change history on the app settings page and in the diagnostics: every change the app sends to
+  MelPump with its content and outcome, and every new zone mode MelPump reports. The latest 100 per
+  heat pump, kept across restarts.
 - Electricity cost: the new Flow action *Set the electricity price* takes the price per kWh (for
   example from Tibber, Nord Pool or Homey Energy). The device then shows the price and the cost
   today, yesterday and this month, counted from the first price. No extra API requests.

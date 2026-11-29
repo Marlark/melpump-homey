@@ -55,6 +55,9 @@ class HeatPumpDiagnostics {
       temperatures: Object.entries(this.temperatureAdjustments).map(([zone, adjustment]) => ({
         zone, temperature: adjustment.applied, original: adjustment.original, until: time(adjustment.until),
       })),
+      // Changes sent to MelPump and zone modes it reported, newest first.
+      changes: this.changeHistory.slice().reverse()
+        .map((entry) => ({ time: time(entry.at), message: entry.message })),
       // The app's own alarm history (see rememberAlarms), newest first.
       alarms: {
         days: ALARM_HISTORY_DAYS,

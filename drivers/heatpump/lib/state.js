@@ -138,6 +138,7 @@ class HeatPumpState {
       const zoneMode = this.getCapabilityValue(capability);
       const previous = previousZoneModes[i];
       if (previous === null || zoneMode === null || zoneMode === previous) continue;
+      await this.recordChange(`MelPump reports zone ${i + 1} mode: ${previous} -> ${zoneMode}`);
       await this.driver.zoneModeChangedTrigger
         .trigger(this, {
           zone: i + 1,

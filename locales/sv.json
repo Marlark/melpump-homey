@@ -145,6 +145,7 @@
     "acknowledged": "kvitterat",
     "log_title": "Logg (__count__ rader)",
     "log_text": "Appens senaste loggrader, nyaste sist. De finns också med i diagnostiken.",
-    "temperature_until": "Zon __zone__ på __temperature__ °C till __time__"
+    "temperature_until": "Zon __zone__ på __temperature__ °C till __time__",
+    "changes": "Ändringar (skickade av appen och styrsätt från MelPump)"
   }
 }

@@ -101,3 +101,52 @@ test('repair gives the new token to the other heat pumps using the old one', asy
   assert.strictEqual(noAccess.apiKey, 'api_old', 'the new token can\'t reach it');
   assert.strictEqual(otherToken.apiKey, 'api_other');
 });
+
+test('changes sent to MelPump are recorded with their content and outcome; reads are not', async () => {
+  const device = await createDevice();
+  const client = {
+    getDevice: async () => ({}),
+    setDeviceSettings: async () => ({ success: true }),
+    clearSolarMode: async () => { throw new Error('melpump.com did not accept the change'); },
+  };
+  device.homey.app.getClient = () => client;
+  // The test device has a plain mock as `api`; this is the real getter, with its proxy.
+  const { get } = Object.getOwnPropertyDescriptor(Device.prototype, 'api');
+  const api = () => get.call(device);
+
+  await api().getDevice('42');
+  assert.deepStrictEqual(await api().setDeviceSettings('42', { operationModeZone1: 10 }), { success: true });
+  await assert.rejects(api().clearSolarMode('42'), /did not accept/);
+
+  assert.deepStrictEqual(device.changeHistory.map((entry) => entry.message), [
+    'Sent setDeviceSettings {"operationModeZone1":10}: accepted',
+    'Sent clearSolarMode: failed (melpump.com did not accept the change)',
+  ]);
+  assert.strictEqual(device.requestTimes.length, 3);
+  assert.deepStrictEqual(device.store.changeHistory, device.changeHistory);
+  assert.strictEqual(device.getDiagnostics().changes[0].message, device.changeHistory[1].message, 'newest first');
+});
+
+test('a new zone mode from MelPump is recorded, and only the latest 100 changes are kept', async () => {
+  const device = await createDevice();
+  await device.applyState({ OperationModeZone1: 10 });
+  assert.deepStrictEqual(device.changeHistory, [], 'the first value is not a change');
+  await device.applyState({ OperationModeZone1: 1 });
+  await device.applyState({ OperationModeZone1: 1 });
+  assert.deepStrictEqual(device.changeHistory.map((entry) => entry.message), [
+    'MelPump reports zone 1 mode: online_curve -> constant_flow',
+  ]);
+
+  for (let i = 0; i < 120; i += 1) await device.recordChange(`change ${i}`);
+  assert.strictEqual(device.changeHistory.length, 100);
+  assert.strictEqual(device.changeHistory[99].message, 'change 119');
+});
+
+test('the change history is in the order things happened, also when an answer is slow', async () => {
+  const device = await createDevice();
+  await device.recordChange('zone mode seen while waiting', 2000);
+  await device.recordChange('sent before that', 1000);
+  assert.deepStrictEqual(device.changeHistory.map((entry) => entry.message), [
+    'sent before that', 'zone mode seen while waiting',
+  ]);
+});

@@ -145,6 +145,7 @@
     "acknowledged": "bevestigd",
     "log_title": "Logboek (__count__ regels)",
     "log_text": "De laatste logregels van de app, nieuwste onderaan. Ze staan ook in de diagnose.",
-    "temperature_until": "Zone __zone__ op __temperature__ °C tot __time__"
+    "temperature_until": "Zone __zone__ op __temperature__ °C tot __time__",
+    "changes": "Wijzigingen (verzonden door de app en zonemodi van MelPump)"
   }
 }

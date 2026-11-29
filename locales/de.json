@@ -145,6 +145,7 @@
     "acknowledged": "quittiert",
     "log_title": "Protokoll (__count__ Zeilen)",
     "log_text": "Die letzten Protokollzeilen der App, neueste zuletzt. Sie sind auch in der Diagnose enthalten.",
-    "temperature_until": "Zone __zone__ auf __temperature__ °C bis __time__"
+    "temperature_until": "Zone __zone__ auf __temperature__ °C bis __time__",
+    "changes": "Änderungen (von der App gesendet und Zonenmodi von MelPump)"
   }
 }
