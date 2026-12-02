@@ -42,6 +42,7 @@
     "url": "https://github.com/Marlark/melpump-homey/issues"
   },
   "source": "https://github.com/Marlark/melpump-homey",
+  "homeyCommunityTopicId": 161700,
   "api": {
     "getOverview": {
       "method": "GET",
