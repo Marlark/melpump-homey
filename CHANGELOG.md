@@ -5,7 +5,7 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-09
 
 ### Added
 
@@ -24,6 +24,12 @@ All notable changes to MelPump for Homey are documented here. The format is base
 - Trigger *Heating COP was lower than normal* and the value *Heating COP compared with normal*: the
   app learns the usual heating COP per 2 °C of outdoor temperature. It needs 7 days at a
   temperature before it can compare.
+
+### Changed
+
+- App Store review feedback: the app icon is now the MelPump logo (it was the same as the device
+  icon), and the heat pump image is a photo of a Mitsubishi Ecodan outdoor unit on a white
+  background.
 
 ## [1.2.1] - 2026-11-26
 
@@ -108,7 +114,7 @@ All notable changes to MelPump for Homey are documented here. The format is base
   statistics, alarms, a dashboard widget and Flow cards to control the heat pump through MelPump,
   in English, Dutch, Swedish, German, Danish and Norwegian.
 
-[Unreleased]: https://github.com/Marlark/melpump-homey/compare/5d7f172...HEAD
+[1.3.0]: https://github.com/Marlark/melpump-homey/compare/5d7f172...HEAD
 [1.2.1]: https://github.com/Marlark/melpump-homey/compare/91f1b54...5d7f172
 [1.2.0]: https://github.com/Marlark/melpump-homey/compare/16f20a5...91f1b54
 [1.1.1]: https://github.com/Marlark/melpump-homey/compare/5bccdc8...16f20a5

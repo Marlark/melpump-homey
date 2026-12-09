@@ -38,5 +38,13 @@
     "de": "Neue Beschreibung, neues App-Bild und neue Widget-Vorschau im App Store.",
     "da": "Ny beskrivelse, nyt appbillede og ny forhåndsvisning af widgetten i App Store.",
     "no": "Ny beskrivelse, nytt appbilde og ny forhåndsvisning av widgeten i App Store."
+  },
+  "1.3.0": {
+    "en": "New: electricity cost (set the price with a Flow action), daily statistics with a trigger for yesterday, heating COP compared with normal, connection lost and back online triggers, a temporary room temperature change, and a change history on the settings page. New app icon and a photo of the heat pump.",
+    "nl": "Nieuw: elektriciteitskosten (stel de prijs in met een Flow-actie), dagstatistieken met een trigger voor gisteren, verwarmings-COP vergeleken met normaal, triggers voor verbroken en herstelde verbinding, een tijdelijke wijziging van de kamertemperatuur en een wijzigingsgeschiedenis op de instellingenpagina. Nieuw app-pictogram en een foto van de warmtepomp.",
+    "sv": "Nytt: elkostnad (ange priset med en Flow-åtgärd), dagsstatistik med en trigger för gårdagen, värme-COP jämfört med normalt, triggers när anslutningen bryts och kommer tillbaka, tillfällig ändring av rumstemperaturen och en ändringshistorik på inställningssidan. Ny appikon och ett foto av värmepumpen.",
+    "de": "Neu: Stromkosten (Preis per Flow-Aktion setzen), Tagesstatistik mit einem Trigger für gestern, Heiz-COP im Vergleich zum Normalwert, Trigger für Verbindungsverlust und Wiederverbindung, eine vorübergehende Änderung der Raumtemperatur und ein Änderungsverlauf auf der Einstellungsseite. Neues App-Symbol und ein Foto der Wärmepumpe.",
+    "da": "Nyt: elomkostning (angiv prisen med en Flow-handling), dagsstatistik med en trigger for i går, varme-COP sammenlignet med normalt, triggere ved tabt og genoprettet forbindelse, en midlertidig ændring af rumtemperaturen og en ændringshistorik på indstillingssiden. Nyt appikon og et foto af varmepumpen.",
+    "no": "Nytt: strømkostnad (angi prisen med en Flow-handling), dagsstatistikk med en trigger for i går, varme-COP sammenlignet med normalt, triggere ved tapt og gjenopprettet forbindelse, en midlertidig endring av romtemperaturen og en endringshistorikk på innstillingssiden. Nytt appikon og et bilde av varmepumpen."
   }
 }
