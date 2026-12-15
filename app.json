@@ -5033,6 +5033,75 @@
         {
           "type": "group",
           "label": {
+            "en": "Updates from MelPump",
+            "nl": "Updates van MelPump",
+            "sv": "Hämtning från MelPump",
+            "de": "Aktualisierung von MelPump",
+            "da": "Opdatering fra MelPump",
+            "no": "Oppdatering fra MelPump"
+          },
+          "children": [
+            {
+              "id": "poll_interval",
+              "type": "dropdown",
+              "value": "1",
+              "label": {
+                "en": "How often to read live values",
+                "nl": "Hoe vaak live waarden worden gelezen",
+                "sv": "Hur ofta live-värden hämtas",
+                "de": "Wie oft Live-Werte gelesen werden",
+                "da": "Hvor ofte live-værdier hentes",
+                "no": "Hvor ofte live-verdier hentes"
+              },
+              "hint": {
+                "en": "Every minute is best. Choose a longer time if you also use the MelPump API from other systems and need to share its limit of 100 requests per hour. With a longer time, short compressor runs, defrosts and short cycling are detected less accurately, and the values on the device change less often.",
+                "nl": "Elke minuut is het beste. Kies een langere tijd als u de MelPump API ook vanuit andere systemen gebruikt en de limiet van 100 verzoeken per uur moet delen. Bij een langere tijd worden korte compressorcycli, ontdooiingen en korte cycli minder nauwkeurig herkend en veranderen de waarden op het apparaat minder vaak.",
+                "sv": "Varje minut är bäst. Välj längre tid om du också använder MelPumps API från andra system och behöver dela på gränsen på 100 anrop per timme. Med längre tid upptäcks korta kompressorkörningar, avfrostningar och korta driftcykler mindre exakt, och värdena på enheten ändras mer sällan.",
+                "de": "Jede Minute ist am besten. Wählen Sie eine längere Zeit, wenn Sie die MelPump-API auch von anderen Systemen nutzen und sich das Limit von 100 Anfragen pro Stunde teilen müssen. Bei längerer Zeit werden kurze Kompressorläufe, Abtauungen und Takten ungenauer erkannt, und die Werte am Gerät ändern sich seltener.",
+                "da": "Hvert minut er bedst. Vælg længere tid, hvis du også bruger MelPumps API fra andre systemer og skal dele grænsen på 100 forespørgsler i timen. Med længere tid opdages korte kompressorkørsler, afrimninger og korte driftscyklusser mindre nøjagtigt, og værdierne på enheden ændres sjældnere.",
+                "no": "Hvert minutt er best. Velg lengre tid hvis du også bruker MelPumps API fra andre systemer og må dele grensen på 100 forespørsler i timen. Med lengre tid oppdages korte kompressorkjøringer, avriminger og korte driftscyklusser mindre nøyaktig, og verdiene på enheten endres sjeldnere."
+              },
+              "values": [
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Every minute (recommended)",
+                    "nl": "Elke minuut (aanbevolen)",
+                    "sv": "Varje minut (rekommenderas)",
+                    "de": "Jede Minute (empfohlen)",
+                    "da": "Hvert minut (anbefalet)",
+                    "no": "Hvert minutt (anbefalt)"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Every 2 minutes",
+                    "nl": "Elke 2 minuten",
+                    "sv": "Var 2:a minut",
+                    "de": "Alle 2 Minuten",
+                    "da": "Hvert 2. minut",
+                    "no": "Hvert 2. minutt"
+                  }
+                },
+                {
+                  "id": "5",
+                  "label": {
+                    "en": "Every 5 minutes",
+                    "nl": "Elke 5 minuten",
+                    "sv": "Var 5:e minut",
+                    "de": "Alle 5 Minuten",
+                    "da": "Hvert 5. minut",
+                    "no": "Hvert 5. minutt"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
             "en": "Diagnostics",
             "nl": "Diagnose",
             "sv": "Diagnostik",

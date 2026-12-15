@@ -786,7 +786,7 @@
         if (!at) return;
         const age = Math.max(Date.now() + clockOffset - at, 0);
         const minutes = Math.floor(age / 60000);
-        const stale = age > STALE_MS;
+        const stale = age > Math.max(STALE_MS, 2.5 * ((lastStatus && lastStatus.pollIntervalMs) || 0));
         el.classList.toggle('stale', stale);
         let text;
         if (stale) text = t('widget.stale', { minutes });

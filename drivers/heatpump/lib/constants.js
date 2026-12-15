@@ -13,6 +13,8 @@ const { sensor, difference, toNumber, toBoolean } = require('./helpers');
 // the device details are checked (12/hour). Device details are also fetched once
 // just after each full hour, when Smart Energy usually starts or stops (at most
 // 1 extra request/hour), and on the next poll after a Flow changes a function.
+// The user can choose 2 or 5 minutes instead (setting poll_interval); the "every Nth" values
+// below are in minutes and are converted to polls by isDue() in polling.js.
 const POLL_INTERVAL_MS = 60 * 1000;
 
 // Time to the next poll by number of consecutive failed polls: one quick retry,

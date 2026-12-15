@@ -1,7 +1,7 @@
 'use strict';
 
 const {
-  REQUEST_WINDOW_MS, MAX_ENERGY_DAYS_PER_POLL, MAX_INTEGRATION_GAP_MS, MAX_HISTORY_GAP_MS, SCOP_DAYS,
+  REQUEST_WINDOW_MS, MAX_ENERGY_DAYS_PER_POLL, MAX_HISTORY_GAP_MS, SCOP_DAYS,
   MIN_KWH_FOR_COP, HEATERS, MODE_STATS, ENERGY_STATS_VERSION, MAX_MONTH_FETCHES_PER_POLL, MONTH_STATS_VERSION,
   WIDGET_DAY_MS, WIDGET_DAY_BUCKET_MS,
 } = require('./constants');
@@ -38,7 +38,7 @@ class HeatPumpStatistics {
     if (watt === null) return;
 
     const elapsed = previous ? now - previous.time : 0;
-    if (!previous || elapsed > MAX_INTEGRATION_GAP_MS) {
+    if (!previous || elapsed > this.maxGapMs()) {
       // A gap in the live readings (app start, no data, failed polls): today's
       // estimate misses part of the day until it is recalculated from history.
       this.historyNeeded = true;
@@ -129,7 +129,7 @@ class HeatPumpStatistics {
 
     if (previous && running !== null) {
       const elapsed = now - previous.time;
-      if (elapsed > 0 && elapsed <= MAX_INTEGRATION_GAP_MS) {
+      if (elapsed > 0 && elapsed <= this.maxGapMs()) {
         if (previous.running) stats.hours += elapsed / 3600000;
         if (previous.defrost) stats.defrostMinutes += elapsed / 60000;
         if (previous.immersion) stats.immersionMinutes += elapsed / 60000;

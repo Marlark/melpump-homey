@@ -1,7 +1,7 @@
 'use strict';
 
 const {
-  POLL_BACKOFF_MS, REFRESH_AFTER_WRITE_MS, REPEATED_ERROR_LOG_EVERY, DEVICE_POLL_EVERY, ALARM_POLL_EVERY,
+  POLL_INTERVAL_MS, MAX_INTEGRATION_GAP_MS, POLL_BACKOFF_MS, REFRESH_AFTER_WRITE_MS, REPEATED_ERROR_LOG_EVERY, DEVICE_POLL_EVERY, ALARM_POLL_EVERY,
   LATE_ALARM_CHECK_MINUTES, ENERGY_POLL_EVERY, ACCESS_POLL_EVERY, STARTUP_SPREAD_MS, RATE_LIMIT_PAUSE_MS,
   REQUEST_WINDOW_MS, REQUEST_BUDGET, MAX_FAILED_POLLS, MAX_ENERGY_DAYS_PER_POLL, PERSIST_ESTIMATE_EVERY,
   MAX_MONTH_FETCHES_PER_POLL,
@@ -15,6 +15,35 @@ const { dateTimeInZone } = require('./helpers');
  */
 class HeatPumpPolling {
 
+  /**
+   * Time between two polls, from the "poll_interval" setting (minutes). One minute unless
+   * the user chose longer.
+   * @returns {number} ms
+   */
+  pollIntervalMs() {
+    const minutes = Number(this.getSettings().poll_interval);
+    return minutes >= 1 ? minutes * POLL_INTERVAL_MS : POLL_INTERVAL_MS;
+  }
+
+  /**
+   * Whether something that should happen every `minutes` minutes is due at this poll.
+   * The poll counter counts polls, so with a longer poll interval fewer polls pass.
+   * @param {number} tick poll number
+   * @param {number} minutes
+   */
+  isDue(tick, minutes) {
+    return tick % Math.max(1, Math.round(minutes * POLL_INTERVAL_MS / this.pollIntervalMs())) === 0;
+  }
+
+  /**
+   * The longest time between two readings that still counts as one continuous run: with a
+   * longer poll interval the gaps between readings are longer too.
+   * @returns {number} ms
+   */
+  maxGapMs() {
+    return Math.max(MAX_INTEGRATION_GAP_MS, Math.round(2.5 * this.pollIntervalMs()));
+  }
+
   requestsLastHour() {
     const since = Date.now() - REQUEST_WINDOW_MS;
     this.requestTimes = this.requestTimes.filter((time) => time > since);
@@ -26,7 +55,9 @@ class HeatPumpPolling {
    */
   hasBudget(count = 1) {
     const ok = this.requestsLastHour() + count <= REQUEST_BUDGET;
-    if (ok === this.overBudget) {
+    // Only single reads change the state: a larger check (energy) failing right after a
+    // read succeeded would make the log flip at every poll.
+    if (count === 1 && ok === this.overBudget) {
       this.overBudget = !ok;
       this.log(ok ? 'Request budget available again' : `Close to the rate limit (${this.requestsLastHour()} requests in the last hour), skipping reads`);
     }
@@ -65,11 +96,11 @@ class HeatPumpPolling {
    * longer (POLL_BACKOFF_MS), and after "Too Many Requests" until the pause ends.
    * Counted from the start of the poll, so slow responses don't shift the schedule.
    */
-  pollDelay() {
+  pollDelay(intervalMs = this.pollIntervalMs()) {
     const now = Date.now();
     if (this.pausedUntil > now) return this.pausedUntil - now;
     if (this.pollSoonRequested) return REFRESH_AFTER_WRITE_MS;
-    const delay = POLL_BACKOFF_MS[Math.min(this.failedPolls, POLL_BACKOFF_MS.length - 1)];
+    const delay = Math.max(intervalMs >= POLL_INTERVAL_MS ? intervalMs : POLL_INTERVAL_MS, POLL_BACKOFF_MS[Math.min(this.failedPolls, POLL_BACKOFF_MS.length - 1)]);
     return Math.max(1000, this.pollStartedAt + delay - now);
   }
 
@@ -150,8 +181,8 @@ class HeatPumpPolling {
       // Subscription status and write access, every 6 hours (and after a 403, see handlePollError).
       // While the subscription warning is shown, also when MelPump answers again and every
       // ALARM_POLL_EVERY polls, so it goes soon after the subscription is renewed.
-      const accessDue = tick % ACCESS_POLL_EVERY === 0
-        || (this.subscriptionWarning && (recovering || tick % ALARM_POLL_EVERY === 0));
+      const accessDue = this.isDue(tick, ACCESS_POLL_EVERY)
+        || (this.subscriptionWarning && (recovering || this.isDue(tick, ALARM_POLL_EVERY)));
       if (accessDue && this.hasBudget()) await this.checkAccess();
 
       // While offline the live state would be stale, so only the device is checked.
@@ -159,15 +190,23 @@ class HeatPumpPolling {
         const current = await this.api.getDeviceStatus(this.deviceId);
         await this.applyCurrentState(current);
         // The live statistics, saved together every few polls instead of separately.
-        if ((tick + 1) % PERSIST_ESTIMATE_EVERY === 0) await this.persistStats();
+        if (this.isDue(tick + 1, PERSIST_ESTIMATE_EVERY)) await this.persistStats();
 
         const catchUp = this.catchUp;
         this.catchUp = false;
-        // Skipped alarm / energy checks run on their next interval.
-        const alarmsDue = tick % ALARM_POLL_EVERY === 0 || catchUp || this.isLastMinutesOfDay();
-        if (alarmsDue && this.hasBudget()) await this.pollAlarms();
-        if ((tick % ENERGY_POLL_EVERY === 0 || catchUp) && this.hasBudget(MAX_ENERGY_DAYS_PER_POLL + MAX_MONTH_FETCHES_PER_POLL + 4)) {
-          await this.pollEnergy();
+        // A check that is due but has no request budget is tried again at the next poll,
+        // not at its next regular interval (up to an hour later).
+        const alarmsDue = this.isDue(tick, ALARM_POLL_EVERY) || catchUp || this.alarmsWaiting || this.isLastMinutesOfDay();
+        if (alarmsDue) {
+          this.alarmsWaiting = !this.hasBudget();
+          if (!this.alarmsWaiting) await this.pollAlarms();
+        }
+        const energyDue = this.isDue(tick, ENERGY_POLL_EVERY) || catchUp || this.energyWaiting;
+        if (energyDue) {
+          const wasWaiting = this.energyWaiting;
+          this.energyWaiting = !this.hasBudget(MAX_ENERGY_DAYS_PER_POLL + MAX_MONTH_FETCHES_PER_POLL + 4);
+          if (this.energyWaiting && !wasWaiting) this.log('Energy check postponed: not enough requests left this hour, trying again at the next poll');
+          if (!this.energyWaiting) await this.pollEnergy();
         }
       }
     } catch (err) {
@@ -180,7 +219,7 @@ class HeatPumpPolling {
     this.repeatedError = null;
     this.lastSuccess = Date.now();
     await this.updateAvailability();
-    if (tick % DEVICE_POLL_EVERY === 0) await this.updateDiagnostics();
+    if (this.isDue(tick, DEVICE_POLL_EVERY)) await this.updateDiagnostics();
   }
 
   /**
@@ -210,7 +249,7 @@ class HeatPumpPolling {
     const hour = stamp.slice(0, 13);
     const pastHour = Number(stamp.slice(14, 16)) >= 1;
 
-    const fetch = tick % DEVICE_POLL_EVERY === 0 || this.refreshDevice
+    const fetch = this.isDue(tick, DEVICE_POLL_EVERY) || this.refreshDevice
       || (pastHour && hour !== this.deviceFetchedHour);
     if (fetch && pastHour) this.deviceFetchedHour = hour;
     return fetch;
@@ -314,7 +353,9 @@ class HeatPumpPolling {
    */
   isLastMinutesOfDay() {
     const [hours, minutes] = dateTimeInZone(new Date(), this.deviceTimezone).slice(11).split(':').map(Number);
-    return hours * 60 + minutes >= 24 * 60 - LATE_ALARM_CHECK_MINUTES;
+    // At least one poll must fall in the window, so it is longer than a long poll interval.
+    const window = Math.max(LATE_ALARM_CHECK_MINUTES, Math.ceil(this.pollIntervalMs() / 60000) + 1);
+    return hours * 60 + minutes >= 24 * 60 - window;
   }
 
 }

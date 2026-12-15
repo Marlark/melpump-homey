@@ -56,6 +56,8 @@ class HeatPumpWidget {
         last: this.lastAlarmText || null,
       },
       updatedAt: this.lastStateAt || null,
+      // How often the values are read, so the widget doesn't call the data old too soon.
+      pollIntervalMs: this.pollIntervalMs(),
       // Homey's clock, so the widget can show the data age right on a phone whose clock differs.
       serverTime: Date.now(),
       canWrite: this.getStoreValue('writeAccess') !== false,

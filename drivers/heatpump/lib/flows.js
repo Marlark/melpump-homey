@@ -115,9 +115,9 @@ class HeatPumpFlows {
       const room = this.hasCapability(roomCapability) ? this.getCapabilityValue(roomCapability) : null;
       const target = this.hasCapability(targetCapability) ? this.getCapabilityValue(targetCapability) : null;
       // A gap in the readings starts over: the deviation must be seen for the whole time.
-      const readings = this.roomHistory[zone].filter(([time]) => time > now - ROOM_HISTORY_MS);
+      const readings = this.roomHistory[zone].filter(([time]) => time > now - (ROOM_HISTORY_MS - 2 * MAX_INTEGRATION_GAP_MS + 2 * this.maxGapMs()));
       const last = readings[readings.length - 1];
-      this.roomHistory[zone] = room === null || target === null || (last && now - last[0] > MAX_INTEGRATION_GAP_MS)
+      this.roomHistory[zone] = room === null || target === null || (last && now - last[0] > this.maxGapMs())
         ? []
         : readings;
       if (room === null || target === null) continue;

@@ -48,6 +48,9 @@ class HeatPumpDevice extends Homey.Device {
     this.warningMessage = null;
     // After coming back online, run the alarm and energy checks right away.
     this.catchUp = false;
+    // A due energy / alarm check that had no request budget, tried again at the next poll.
+    this.energyWaiting = false;
+    this.alarmsWaiting = false;
     // Estimated kWh per not-yet-reported day, from integrating measure_power.
     this.energyEstimates = this.getStoreValue('energyEstimates') || {};
     // The same for heat produced today, for the widget's figures for today.
@@ -239,6 +242,13 @@ class HeatPumpDevice extends Homey.Device {
 
   async onSettings({ newSettings, changedKeys }) {
     this.debug('Settings changed:', changedKeys.map((key) => `${key}=${JSON.stringify(newSettings[key])}`).join(', '));
+    // The setting is saved after this returns, so the new value is passed on. Not for a device
+    // that doesn't poll (no API key yet), nor while a quick refresh after a change is waiting.
+    if (changedKeys.includes('poll_interval') && !this.polling && !this.stopped
+      && this.pollStartedAt && !this.pollSoonRequested) {
+      // The next poll comes after the new interval, counted from the last one.
+      this.scheduleNextPoll(this.pollDelay(Number(newSettings.poll_interval) * 60000));
+    }
     if (!changedKeys.some((key) => key in CAPABILITY_GROUPS)) return;
     const added = await this.syncCapabilities(newSettings);
     if (added) {

@@ -5,6 +5,19 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
+## [Unreleased]
+
+### Added
+
+- Setting *How often to read live values* (every minute, 2 or 5 minutes) for those who share the
+  limit of 100 requests per hour with other systems. Every minute is still the default.
+
+### Changed
+
+- An energy or alarm check that has no request budget left is tried again at the next poll, not
+  an hour later, so yesterday's statistics, cost and COP are not delayed.
+- The app images are about 75 % smaller (the app is 1.7 MB instead of 3.9 MB).
+
 ## [1.3.0] - 2026-12-09
 
 ### Added
@@ -114,7 +127,8 @@ All notable changes to MelPump for Homey are documented here. The format is base
   statistics, alarms, a dashboard widget and Flow cards to control the heat pump through MelPump,
   in English, Dutch, Swedish, German, Danish and Norwegian.
 
-[1.3.0]: https://github.com/Marlark/melpump-homey/compare/5d7f172...HEAD
+[Unreleased]: https://github.com/Marlark/melpump-homey/compare/001a0c8...HEAD
+[1.3.0]: https://github.com/Marlark/melpump-homey/compare/5d7f172...001a0c8
 [1.2.1]: https://github.com/Marlark/melpump-homey/compare/91f1b54...5d7f172
 [1.2.0]: https://github.com/Marlark/melpump-homey/compare/16f20a5...91f1b54
 [1.1.1]: https://github.com/Marlark/melpump-homey/compare/5bccdc8...16f20a5

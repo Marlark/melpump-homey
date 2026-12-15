@@ -146,3 +146,113 @@ test('the request budget stops reads above 90 requests an hour', async () => {
   assert.strictEqual(device.hasBudget(), true, 'requests older than an hour are forgotten');
   assert.strictEqual(device.requestTimes.length, 0);
 });
+
+test('an energy check without request budget is tried again at the next poll', async () => {
+  const device = await createDevice();
+  device.store.apiKey = 'api_x';
+  device.api = { getDevice: async () => null, getDeviceAccess: async () => null, getDeviceStatus: async () => null };
+  let budget = false;
+  let energyChecks = 0;
+  device.hasBudget = (count = 1) => budget || count === 1;
+  device.pollAlarms = async () => {};
+  device.pollEnergy = async () => { energyChecks += 1; };
+  device.updateDiagnostics = async () => {};
+  device.pollCount = 0;
+
+  await device.pollOnce();
+  assert.strictEqual(energyChecks, 0, 'no budget for the energy check at poll 0');
+  assert.strictEqual(device.energyWaiting, true);
+  await device.pollOnce();
+  assert.strictEqual(energyChecks, 0, 'still no budget');
+
+  budget = true;
+  await device.pollOnce();
+  assert.strictEqual(energyChecks, 1, 'runs at the first poll with budget, not an hour later');
+  assert.strictEqual(device.energyWaiting, false);
+  await device.pollOnce();
+  assert.strictEqual(energyChecks, 1, 'and then waits for its regular time again');
+});
+
+test('the poll interval setting scales the schedule and never polls faster than chosen', async () => {
+  const normal = await createDevice();
+  assert.strictEqual(normal.pollIntervalMs(), 60000);
+  assert.strictEqual(normal.isDue(5, 5), true);
+  assert.strictEqual(normal.isDue(4, 5), false);
+  assert.strictEqual(normal.maxGapMs(), 5 * 60000);
+
+  const slow = await createDevice({ settings: { poll_interval: '5' } });
+  assert.strictEqual(slow.pollIntervalMs(), 5 * 60000);
+  assert.strictEqual(slow.isDue(1, 5), true, 'every poll is 5 minutes apart');
+  assert.strictEqual(slow.isDue(3, 15), true);
+  assert.strictEqual(slow.isDue(4, 15), false);
+  assert.strictEqual(slow.isDue(12, 60), true);
+  assert.strictEqual(slow.isDue(11, 60), false);
+  assert.strictEqual(slow.maxGapMs(), 12.5 * 60000, 'a gap between two readings is not a break');
+
+  slow.pollStartedAt = Date.now();
+  slow.failedPolls = 0;
+  assert.ok(Math.abs(slow.pollDelay() - 5 * 60000) < 1000);
+  slow.failedPolls = 1;
+  assert.ok(slow.pollDelay() >= 4 * 60000, 'a quick retry is not quicker than the interval');
+
+  const bad = await createDevice({ settings: { poll_interval: 'abc' } });
+  assert.strictEqual(bad.pollIntervalMs(), 60000, 'an unknown value means every minute');
+});
+
+test('changing the poll interval moves the next poll', async () => {
+  const device = await createDevice();
+  device.pollStartedAt = Date.now() - 30000;
+  device.startPolling();
+  const before = active(device).length;
+  await device.onSettings({ newSettings: { poll_interval: '2' }, changedKeys: ['poll_interval'] });
+  assert.strictEqual(active(device).length, before, 'one next poll scheduled, not two');
+});
+
+test('changing the poll interval uses the new value, and leaves a device without a token alone', async () => {
+  const device = await createDevice();
+  device.pollStartedAt = Date.now();
+  device.startPolling();
+  await device.onSettings({ newSettings: { poll_interval: '5' }, changedKeys: ['poll_interval'] });
+  const [timer] = active(device);
+  assert.ok(Math.abs(timer.delay - 5 * 60000) < 2000, `next poll in 5 minutes, got ${timer.delay}`);
+
+  const noToken = await createDevice();
+  const before = noToken.timers.length;
+  await noToken.onSettings({ newSettings: { poll_interval: '2' }, changedKeys: ['poll_interval'] });
+  assert.strictEqual(noToken.timers.length, before, 'no poll is started for a device that does not poll');
+});
+
+test('the late alarm window is longer than the poll interval, and a check that waits does not flood the log', async () => {
+  const slow = await createDevice({ settings: { poll_interval: '5' } });
+  slow.deviceTimezone = 'UTC';
+  const RealDate = Date;
+  const clock = (...parts) => {
+    const at = RealDate.UTC(...parts);
+    global.Date = class extends RealDate { constructor(...args) { super(...(args.length ? args : [at])); } static now() { return at; } };
+  };
+  try {
+    clock(2026, 11, 9, 23, 55, 0);
+    assert.strictEqual(slow.isLastMinutesOfDay(), true, 'a 5-minute poll always has one poll in the window');
+    clock(2026, 11, 9, 23, 50, 0);
+    assert.strictEqual(slow.isLastMinutesOfDay(), false);
+    const normal = await createDevice();
+    normal.deviceTimezone = 'UTC';
+    clock(2026, 11, 9, 23, 56, 0);
+    assert.strictEqual(normal.isLastMinutesOfDay(), false, 'every minute: still the last 3 minutes');
+    clock(2026, 11, 9, 23, 57, 0);
+    assert.strictEqual(normal.isLastMinutesOfDay(), true);
+  } finally {
+    global.Date = RealDate;
+  }
+
+  const device = await createDevice();
+  device.requestTimes = Array(80).fill(Date.now());
+  const logsBefore = device.logs ? device.logs.length : 0;
+  for (let i = 0; i < 5; i += 1) {
+    device.hasBudget();
+    device.hasBudget(12);
+  }
+  assert.strictEqual(device.hasBudget(12), false);
+  assert.strictEqual(device.overBudget, false, 'a failing larger check does not change the read state');
+  assert.strictEqual(device.logs ? device.logs.length : 0, logsBefore);
+});
