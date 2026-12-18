@@ -1,0 +1,35 @@
+{
+  "name": {
+    "en": "MelPump cost",
+    "nl": "MelPump-kosten",
+    "sv": "MelPump-kostnad",
+    "de": "MelPump-Kosten",
+    "da": "MelPump-omkostninger",
+    "no": "MelPump-kostnad"
+  },
+  "height": 220,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

@@ -306,6 +306,22 @@ The widget updates right after each poll (every minute), so it shows the same as
 
 The **MelPump hot water** widget is a small widget for the hot water only: the tank temperature with a bar to the target, what the hot water is doing (heating, a legionella run, ready or not heating), when the last legionella run was, and a *Boost hot water* button. The button forces hot water for up to 60 minutes and the app ends the boost earlier when the water is ready; tap once, then again within 4 seconds to confirm. The button needs a token with write access and can be switched off in the widget settings. It is not shown when the water is already ready, and it only knows about a boost started from this widget or a Flow: MelPump doesn't report the forced hot water switch, so a force switched on elsewhere isn't shown. The widget takes a heat pump in its settings, like the status widget.
 
+### More small widgets
+
+Seven more widgets show one thing each. All of them have the *Heat pump* setting, update right after each poll and show the age of the data.
+
+| Widget | Shows | Buttons |
+|---|---|---|
+| **MelPump cost** | Cost today, yesterday and this month, the electricity price and the energy behind the cost. Needs an electricity price (Flow action *Set the electricity price*). | – |
+| **MelPump zones** | Room temperature and target temperature of zone 1 and 2 (zone 2 only if you have it). | − / + for the target, half a degree each. Several taps are sent as one request after 1.5 seconds. Setting *Buttons* turns them off. |
+| **MelPump control** | Target temperature, saving mode, quiet mode and holiday mode. | Home / Away temperature (the presets set in MelPump), saving mode, quiet mode, end holiday mode. Quiet and holiday mode show what was last set from Homey: MelPump does not report them. |
+| **MelPump efficiency** | COP now, today, yesterday, this month, 30-day SCOP, how far it is from normal, and a bar per day for the last 14 days with the normal COP as a dashed line. | – |
+| **MelPump health** | Flow rate, Delta T, defrosts and defrost time today, days since the last legionella run, heater minutes today, and the dates of the next service and filter cleaning. | – |
+| **MelPump alarms** | The number of unacknowledged alarms and the latest five. | Acknowledge all alarms (setting *Button*) |
+| **MelPump solar** | Whether solar mode is on, until when it is forced, and the energy, time and share in solar mode. Only for heat pumps with solar mode in MelPump. | Solar mode for 1 hour, or end forced solar mode |
+
+Buttons need write access and ask for a second tap within 4 seconds, as in the status widget (the − / + buttons of the zone widget send at once).
+
 ## Homey Energy
 
 MelPump publishes energy consumption **per completed day**: today's figure is never available until the day is over. To keep Homey Energy up to date anyway, the *Energy used* meter combines three sources:

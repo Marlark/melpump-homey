@@ -1,0 +1,35 @@
+{
+  "name": {
+    "en": "MelPump control",
+    "nl": "MelPump-bediening",
+    "sv": "MelPump-styrning",
+    "de": "MelPump-Steuerung",
+    "da": "MelPump-styring",
+    "no": "MelPump-styring"
+  },
+  "height": 260,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

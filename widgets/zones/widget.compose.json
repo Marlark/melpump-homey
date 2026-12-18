@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "MelPump zones",
+    "nl": "MelPump-zones",
+    "sv": "MelPump-zoner",
+    "de": "MelPump-Zonen",
+    "da": "MelPump-zoner",
+    "no": "MelPump-soner"
+  },
+  "height": 230,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    },
+    {
+      "id": "show_buttons",
+      "type": "checkbox",
+      "title": {
+        "en": "Buttons: change the target temperature",
+        "nl": "Knoppen: doeltemperatuur wijzigen",
+        "sv": "Knappar: ändra måltemperaturen",
+        "de": "Tasten: Zieltemperatur ändern",
+        "da": "Knapper: ændr måltemperaturen",
+        "no": "Knapper: endre måltemperaturen"
+      },
+      "value": true
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "MelPump solar",
+    "nl": "MelPump-zon",
+    "sv": "MelPump-sol",
+    "de": "MelPump-Solar",
+    "da": "MelPump-sol",
+    "no": "MelPump-sol"
+  },
+  "height": 220,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    },
+    {
+      "id": "button_solar",
+      "type": "checkbox",
+      "title": {
+        "en": "Button: solar mode",
+        "nl": "Knop: zonnemodus",
+        "sv": "Knapp: solläge",
+        "de": "Taste: Solarmodus",
+        "da": "Knap: soltilstand",
+        "no": "Knapp: solmodus"
+      },
+      "value": true
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

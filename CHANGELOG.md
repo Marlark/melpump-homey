@@ -9,6 +9,11 @@ All notable changes to MelPump for Homey are documented here. The format is base
 
 ### Added
 
+- Seven new dashboard widgets: *MelPump cost*, *zones* (with − / + for the target temperature),
+  *control* (Home / Away, saving mode, quiet mode, end holiday mode), *efficiency* (COP against normal and a
+  14-day chart), *health* (flow, Delta T, defrosts, legionella and service dates), *alarms* (with
+  *Acknowledge all*) and *solar* (solar mode and a 1-hour force). Quiet and holiday mode show what
+  was last set from Homey, because MelPump does not report them.
 - New Flow triggers for early signs of trouble: *Flow rate has been too low* and *Delta T outside range*
   (both for a number of minutes, counted only while the compressor runs and there is no defrost),
   *Number of defrosts today reaches*, *Defrost time today reaches* and *No legionella run for a

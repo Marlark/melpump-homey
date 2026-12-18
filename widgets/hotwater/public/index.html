@@ -363,9 +363,13 @@
         try {
           const status = await H.api('POST', '/action', { device: shownId, action });
           if (status) show(status);
-          // The button may have changed (Boost -> Stop): show "Done" on the one that is there now.
-          const shown = document.querySelector('[data-action]');
-          setPending(shown ? shown.dataset.action : action, 'done', 2000);
+          // The reply may have replaced the button (Boost -> Stop): don't leave "Working" behind.
+          if (pending[action]) {
+            clearTimeout(pending[action].timer);
+            delete pending[action];
+          }
+          if (document.querySelector(`[data-action="${action}"]`)) setPending(action, 'done', 2000);
+          else refreshButtons();
         } catch (err) {
           setPending(action, 'failed', 4000, err && err.message ? err.message : String(err));
         }

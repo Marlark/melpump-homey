@@ -90,7 +90,7 @@ class MelPumpApp extends Homey.App {
     this.clients = new Map();
 
     // Dashboard widgets: pick which heat pump each one shows.
-    for (const widget of ['status', 'hotwater']) {
+    for (const widget of ['status', 'hotwater', 'cost', 'zones', 'control', 'efficiency', 'health', 'alarms', 'solar']) {
       this.homey.dashboards.getWidget(widget)
         .registerSettingAutocompleteListener('device', async (query) => this.heatPumps()
           .map((device) => ({ id: device.getData().id, name: device.getName() }))
@@ -180,14 +180,15 @@ class MelPumpApp extends Homey.App {
   /**
    * A quick button in the widget; returns the new status to show.
    * @param {string} deviceId
-   * @param {string} action key of WIDGET_ACTIONS in the device
+   * @param {string} action key of WIDGET_ACTIONS or WIDGET_VALUE_ACTIONS in the device
+   * @param {number} [value] for the actions that carry one
    */
-  async runWidgetAction(deviceId, action) {
+  async runWidgetAction(deviceId, action, value) {
     const device = this.findHeatPump(deviceId);
     if (!device) {
       throw new Error(this.homey.__(deviceId && this.heatPumps().length ? 'widget.device_removed' : 'widget.no_device'));
     }
-    await device.runWidgetAction(action);
+    await device.runWidgetAction(action, value);
     return device.getWidgetStatus();
   }
 

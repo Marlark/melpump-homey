@@ -1,0 +1,35 @@
+{
+  "name": {
+    "en": "MelPump health",
+    "nl": "MelPump-gezondheid",
+    "sv": "MelPump-hälsa",
+    "de": "MelPump-Zustand",
+    "da": "MelPump-sundhed",
+    "no": "MelPump-helse"
+  },
+  "height": 280,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

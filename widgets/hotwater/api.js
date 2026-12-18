@@ -6,6 +6,6 @@ module.exports = {
   },
 
   async runAction({ homey, body }) {
-    return homey.app.runWidgetAction(body && body.device, body && body.action);
+    return homey.app.runWidgetAction(body && body.device, body && body.action, body && body.value);
   },
 };

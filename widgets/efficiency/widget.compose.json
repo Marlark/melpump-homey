@@ -1,0 +1,35 @@
+{
+  "name": {
+    "en": "MelPump efficiency",
+    "nl": "MelPump-efficiëntie",
+    "sv": "MelPump-effektivitet",
+    "de": "MelPump-Effizienz",
+    "da": "MelPump-effektivitet",
+    "no": "MelPump-effektivitet"
+  },
+  "height": 320,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

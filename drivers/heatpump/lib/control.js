@@ -115,6 +115,8 @@ class HeatPumpControl {
     if (toggle && this.hasCapability(toggle)) {
       await this.setCapabilityValue(toggle, on).catch(this.error);
     }
+    // MelPump doesn't report these two: remember what was set, also when the switches are hidden.
+    if (fn === 'quiet' || fn === 'holiday') await this.setStoreValue(`${fn}Set`, on).catch(this.error);
     this.refreshDevice = true;
   }
 

@@ -5959,6 +5959,199 @@
     }
   ],
   "widgets": {
+    "alarms": {
+      "name": {
+        "en": "MelPump alarms",
+        "nl": "MelPump-alarmen",
+        "sv": "MelPump-larm",
+        "de": "MelPump-Alarme",
+        "da": "MelPump-alarmer",
+        "no": "MelPump-alarmer"
+      },
+      "height": 260,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        },
+        {
+          "id": "button_ack",
+          "type": "checkbox",
+          "title": {
+            "en": "Button: acknowledge alarms",
+            "nl": "Knop: alarmen bevestigen",
+            "sv": "Knapp: kvittera larm",
+            "de": "Taste: Alarme quittieren",
+            "da": "Knap: kvitter alarmer",
+            "no": "Knapp: kvitter alarmer"
+          },
+          "value": true
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "alarms"
+    },
+    "control": {
+      "name": {
+        "en": "MelPump control",
+        "nl": "MelPump-bediening",
+        "sv": "MelPump-styrning",
+        "de": "MelPump-Steuerung",
+        "da": "MelPump-styring",
+        "no": "MelPump-styring"
+      },
+      "height": 260,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "control"
+    },
+    "cost": {
+      "name": {
+        "en": "MelPump cost",
+        "nl": "MelPump-kosten",
+        "sv": "MelPump-kostnad",
+        "de": "MelPump-Kosten",
+        "da": "MelPump-omkostninger",
+        "no": "MelPump-kostnad"
+      },
+      "height": 220,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "cost"
+    },
+    "efficiency": {
+      "name": {
+        "en": "MelPump efficiency",
+        "nl": "MelPump-efficiëntie",
+        "sv": "MelPump-effektivitet",
+        "de": "MelPump-Effizienz",
+        "da": "MelPump-effektivitet",
+        "no": "MelPump-effektivitet"
+      },
+      "height": 320,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "efficiency"
+    },
+    "health": {
+      "name": {
+        "en": "MelPump health",
+        "nl": "MelPump-gezondheid",
+        "sv": "MelPump-hälsa",
+        "de": "MelPump-Zustand",
+        "da": "MelPump-sundhed",
+        "no": "MelPump-helse"
+      },
+      "height": 280,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "health"
+    },
     "hotwater": {
       "name": {
         "en": "MelPump hot water",
@@ -6007,6 +6200,55 @@
         }
       },
       "id": "hotwater"
+    },
+    "solar": {
+      "name": {
+        "en": "MelPump solar",
+        "nl": "MelPump-zon",
+        "sv": "MelPump-sol",
+        "de": "MelPump-Solar",
+        "da": "MelPump-sol",
+        "no": "MelPump-sol"
+      },
+      "height": 220,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        },
+        {
+          "id": "button_solar",
+          "type": "checkbox",
+          "title": {
+            "en": "Button: solar mode",
+            "nl": "Knop: zonnemodus",
+            "sv": "Knapp: solläge",
+            "de": "Taste: Solarmodus",
+            "da": "Knap: soltilstand",
+            "no": "Knapp: solmodus"
+          },
+          "value": true
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "solar"
     },
     "status": {
       "name": {
@@ -6158,6 +6400,55 @@
         }
       },
       "id": "status"
+    },
+    "zones": {
+      "name": {
+        "en": "MelPump zones",
+        "nl": "MelPump-zones",
+        "sv": "MelPump-zoner",
+        "de": "MelPump-Zonen",
+        "da": "MelPump-zoner",
+        "no": "MelPump-soner"
+      },
+      "height": 230,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        },
+        {
+          "id": "show_buttons",
+          "type": "checkbox",
+          "title": {
+            "en": "Buttons: change the target temperature",
+            "nl": "Knoppen: doeltemperatuur wijzigen",
+            "sv": "Knappar: ändra måltemperaturen",
+            "de": "Tasten: Zieltemperatur ändern",
+            "da": "Knapper: ændr måltemperaturen",
+            "no": "Knapper: endre måltemperaturen"
+          },
+          "value": true
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "zones"
     }
   },
   "capabilities": {

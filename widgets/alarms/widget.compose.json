@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "MelPump alarms",
+    "nl": "MelPump-alarmen",
+    "sv": "MelPump-larm",
+    "de": "MelPump-Alarme",
+    "da": "MelPump-alarmer",
+    "no": "MelPump-alarmer"
+  },
+  "height": 260,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    },
+    {
+      "id": "button_ack",
+      "type": "checkbox",
+      "title": {
+        "en": "Button: acknowledge alarms",
+        "nl": "Knop: alarmen bevestigen",
+        "sv": "Knapp: kvittera larm",
+        "de": "Taste: Alarme quittieren",
+        "da": "Knap: kvitter alarmer",
+        "no": "Knapp: kvitter alarmer"
+      },
+      "value": true
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

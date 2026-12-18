@@ -296,6 +296,18 @@ const WIDGET_ACTIONS = {
   acknowledge_alarms: (device) => device.acknowledgeAlarms(),
   hot_water_boost_on: (device) => device.boostHotWater(WIDGET_BOOST_MINUTES),
   hot_water_boost_off: (device) => device.setFunction('force_hot_water', false),
+  preset_home: (device) => device.applyPreset('home'),
+  preset_away: (device) => device.applyPreset('away'),
+  quiet_on: (device) => device.setFunction('quiet', true),
+  quiet_off: (device) => device.setFunction('quiet', false),
+  holiday_off: (device) => device.setFunction('holiday', false),
+  solar_clear: (device) => device.clearSolarMode(),
+};
+
+// Widget buttons that carry a value. The value is checked by the method, never trusted.
+const WIDGET_VALUE_ACTIONS = {
+  zone1_target: (device, value) => device.setZoneTargetFromWidget('1', value),
+  zone2_target: (device, value) => device.setZoneTargetFromWidget('2', value),
 };
 
 // Flow "Apply hot water preset" -> DeviceSettings field holding the tank temperature.
@@ -565,7 +577,7 @@ module.exports = {
   MODE_STATS, SOLAR_FUNCTIONS, ENERGY_STATS_VERSION, MAX_MONTH_FETCHES_PER_POLL, MONTH_STATS_VERSION,
   MODE_TO_OPERATION_MODE, VALID_MODES, OPERATION_STATES, FUNCTION_TOGGLES, FUNCTION_SETTINGS,
   FUNCTION_SWITCHES, CAPABILITY_GROUPS, FEATURE_CAPABILITIES, COOLING_CHOICES, WIDGET_DAY_MS,
-  WIDGET_DAY_BUCKET_MS, WIDGET_MODES, WIDGET_ACTIONS, HOT_WATER_PRESETS, BLOCK_TOGGLES, ZONE_MODES,
+  WIDGET_DAY_BUCKET_MS, WIDGET_MODES, WIDGET_ACTIONS, WIDGET_VALUE_ACTIONS, HOT_WATER_PRESETS, BLOCK_TOGGLES, ZONE_MODES,
   FLOW_TEMPERATURES, ZONE_MODE_IDS, ZONE_MODE_CAPABILITIES, ZONES, PRESET_FIELDS, LIVE_CAPABILITIES,
   ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES, COST_CAPABILITIES,
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
