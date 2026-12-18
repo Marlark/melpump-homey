@@ -89,11 +89,13 @@ class MelPumpApp extends Homey.App {
     // One API client per melpump.com API token, shared by every device paired with it.
     this.clients = new Map();
 
-    // Dashboard widget: pick which heat pump it shows.
-    this.homey.dashboards.getWidget('status')
-      .registerSettingAutocompleteListener('device', async (query) => this.heatPumps()
-        .map((device) => ({ id: device.getData().id, name: device.getName() }))
-        .filter((item) => item.name.toLowerCase().includes(String(query || '').toLowerCase())));
+    // Dashboard widgets: pick which heat pump each one shows.
+    for (const widget of ['status', 'hotwater']) {
+      this.homey.dashboards.getWidget(widget)
+        .registerSettingAutocompleteListener('device', async (query) => this.heatPumps()
+          .map((device) => ({ id: device.getData().id, name: device.getName() }))
+          .filter((item) => item.name.toLowerCase().includes(String(query || '').toLowerCase())));
+    }
 
     this.log('MelPump app has been initialized');
   }

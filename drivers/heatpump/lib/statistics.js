@@ -3,7 +3,7 @@
 const {
   REQUEST_WINDOW_MS, MAX_ENERGY_DAYS_PER_POLL, MAX_HISTORY_GAP_MS, SCOP_DAYS,
   MIN_KWH_FOR_COP, HEATERS, MODE_STATS, ENERGY_STATS_VERSION, MAX_MONTH_FETCHES_PER_POLL, MONTH_STATS_VERSION,
-  WIDGET_DAY_MS, WIDGET_DAY_BUCKET_MS,
+  WIDGET_DAY_MS, WIDGET_DAY_BUCKET_MS, DAY_HISTORY_DAYS,
 } = require('./constants');
 const {
   toNumber, toBoolean, toWatt, round, sum, ratio, averageRunMinutes, dateInZone, shiftMonth, isEstimated,
@@ -122,6 +122,8 @@ class HeatPumpStatistics {
     };
 
     const previous = this.lastRunSample;
+    const defrostsBefore = stats.defrosts;
+    const defrostMinutesBefore = stats.defrostMinutes;
     const running = frequency === null ? null : frequency > 0;
     this.lastRunSample = running === null ? null : {
       time: now, running, defrost: defrost === true, immersion: heaters.immersion === true, booster: heaters.booster === true,
@@ -171,11 +173,34 @@ class HeatPumpStatistics {
       }
     }
     this.runStats[day] = stats;
+    await this.checkDefrostLimits(defrostsBefore, defrostMinutesBefore, stats);
 
     for (const key of Object.keys(this.runStats)) {
       if (key !== day && key !== yesterday) delete this.runStats[key];
     }
     await this.updateRunCapabilities(day);
+  }
+
+  /**
+   * "Defrosts today" and "Defrost time today": fire when the count or the minutes cross a Flow's
+   * number (the run listeners check). A new day starts at 0, so they are armed again.
+   * @param {number} defrostsBefore
+   * @param {number} minutesBefore
+   * @param {{ defrosts: number, defrostMinutes: number }} stats today's run statistics
+   */
+  async checkDefrostLimits(defrostsBefore, minutesBefore, stats) {
+    if (stats.defrosts > defrostsBefore) {
+      await this.driver.defrostsTodayTrigger
+        .trigger(this, { count: stats.defrosts }, { previous: defrostsBefore, current: stats.defrosts })
+        .catch(this.error);
+    }
+    const minutes = Math.floor(stats.defrostMinutes);
+    if (minutes > Math.floor(minutesBefore)) {
+      const state = { previous: Math.floor(minutesBefore), current: minutes };
+      if (await this.anyFlowMatches('defrostMinutesTodayTrigger', (args) => state.previous < args.minutes && minutes >= args.minutes)) {
+        await this.driver.defrostMinutesTodayTrigger.trigger(this, { minutes }, state).catch(this.error);
+      }
+    }
   }
 
   /**
@@ -196,6 +221,8 @@ class HeatPumpStatistics {
       // Yesterday is only known if the app was running then.
       melpump_compressor_starts_yesterday: past ? past.starts : null,
       melpump_compressor_hours_yesterday: past ? round(past.hours, 1) : null,
+      melpump_immersion_minutes_yesterday: past && typeof past.immersionMinutes === 'number' ? Math.round(past.immersionMinutes) : null,
+      melpump_booster_minutes_yesterday: past && typeof past.boosterMinutes === 'number' ? Math.round(past.boosterMinutes) : null,
     });
   }
 
@@ -400,7 +427,10 @@ class HeatPumpStatistics {
       if (day === yesterday && (items.length === 0 || isEstimated(items))) break;
 
       base += sum(items, 'Total');
-      if (items.length) this.finalizeCostDay(day, sum(items, 'Total'));
+      if (items.length) {
+        this.finalizeCostDay(day, sum(items, 'Total'));
+        this.recordDayHistory(day, items);
+      }
       countedThrough = day;
       delete this.energyEstimates[day];
       if (day === yesterday) yesterdayItems = items;
@@ -585,6 +615,19 @@ class HeatPumpStatistics {
   }
 
   /**
+   * Keeps a counted day's energy and heat for the widget's bar chart, DAY_HISTORY_DAYS days.
+   * @param {string} day YYYY-MM-DD
+   * @param {Array<object>} items MelPump's daily energy for that day
+   */
+  recordDayHistory(day, items) {
+    this.dayHistory[day] = { kWh: round(sum(items, 'Total'), 2), heat: round(sum(items, 'ProducedTotal'), 2) };
+    const oldest = shiftDate(day, -DAY_HISTORY_DAYS);
+    for (const key of Object.keys(this.dayHistory)) {
+      if (key < oldest) delete this.dayHistory[key];
+    }
+  }
+
+  /**
    * Saves the statistics that are otherwise only stored every PERSIST_ESTIMATE_EVERY
    * polls, so an app restart or update loses nothing.
    */
@@ -597,6 +640,7 @@ class HeatPumpStatistics {
       modeStats: this.modeStats,
       runStats: this.runStats,
       costDays: this.costDays,
+      dayHistory: this.dayHistory,
     };
     for (const [key, value] of Object.entries(stats)) {
       const json = JSON.stringify(value);

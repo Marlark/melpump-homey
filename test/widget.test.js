@@ -49,7 +49,7 @@ test('the widget status has today\'s figures, alarms, warnings and what buttons 
     const status = device.getWidgetStatus();
     assert.strictEqual(status.deviceId, '42');
     assert.deepStrictEqual(status.today, { energy: 10, heat: 33.3, cop: 3.33, starts: 4 });
-    assert.deepStrictEqual(status.alarms, { unacknowledged: 2, last: '14:32 High pressure' });
+    assert.deepStrictEqual(status.alarms, { unacknowledged: 2, last: '14:32 High pressure', recent: [] });
     assert.deepStrictEqual(status.modes, ['saving']);
     assert.strictEqual(status.tankTarget, 50);
     assert.strictEqual(status.warning, 'inactive');
@@ -116,4 +116,65 @@ test('a widget action returns the new status; an unknown heat pump is refused', 
   const empty = appWith([]).app;
   await assert.rejects(empty.runWidgetAction('42', 'solar_1h'), /widget\.no_device/);
   assert.strictEqual(empty.getWidgetStatus('42'), null);
+});
+
+test('the widget status has a 30-day history: final days, estimates and gaps', async () => {
+  const device = await createDevice({ store: { timezone: 'UTC' } });
+  device.deviceTimezone = 'UTC';
+  const today = new Date().toISOString().slice(0, 10);
+  const day = (back) => new Date(Date.parse(`${today}T00:00:00Z`) - back * 864e5).toISOString().slice(0, 10);
+
+  device.recordDayHistory(day(3), [{ Total: 10.004, ProducedTotal: 33.333 }, { Total: 1, ProducedTotal: 2 }]);
+  device.energyEstimates[day(1)] = 7.5;
+  device.heatEstimates[day(1)] = 24;
+  device.energyEstimates[today] = 0;
+
+  const history = device.getWidgetStatus().history;
+  assert.strictEqual(history.length, 30);
+  assert.strictEqual(history[29].day, today);
+  assert.strictEqual(history[0].day, day(29));
+  const byDay = Object.fromEntries(history.map((entry) => [entry.day, entry]));
+  assert.deepStrictEqual(byDay[day(3)], { day: day(3), kWh: 11, heat: 35.33, estimated: false }, 'sums the items of a day');
+  assert.deepStrictEqual(byDay[day(1)], { day: day(1), kWh: 7.5, heat: 24, estimated: true }, 'an estimate until MelPump has the day');
+  assert.deepStrictEqual(byDay[day(2)], { day: day(2), kWh: null, heat: null, estimated: false }, 'a day without data stays empty');
+  assert.strictEqual(byDay[today].kWh, null, 'no energy yet today');
+});
+
+test('the history keeps only the last 30 days, and is saved with the statistics', async () => {
+  const device = await createDevice();
+  device.recordDayHistory('2026-01-01', [{ Total: 1, ProducedTotal: 3 }]);
+  device.recordDayHistory('2026-03-15', [{ Total: 2, ProducedTotal: 6 }]);
+  assert.deepStrictEqual(Object.keys(device.dayHistory), ['2026-03-15'], 'January is older than 30 days');
+  await device.persistStats();
+  assert.deepStrictEqual(device.store.dayHistory, device.dayHistory);
+});
+
+test('the widget status lists the latest alarms with their time, and has the boost state', async () => {
+  const device = await createDevice();
+  device.deviceTimezone = 'UTC';
+  device.alarmHistory = [1, 2, 3, 4, 5, 6, 7].map((id) => ({
+    id, type: 'high_pressure', label: 'High pressure', message: id === 7 ? 'Check the valve <b>now</b>' : '', at: Date.UTC(2026, 11, 18, 9, id), acknowledged: id < 6,
+  }));
+  const { recent } = device.getWidgetStatus().alarms;
+  assert.strictEqual(recent.length, 5);
+  assert.deepStrictEqual(recent[0], { time: '12-18 09:07', text: 'High pressure: Check the valve <b>now</b>', acknowledged: false });
+  assert.strictEqual(recent[4].time, '12-18 09:03', 'newest first, five of them');
+
+  assert.deepStrictEqual(device.getWidgetStatus().boost, { on: false, until: null });
+  device.boostUntil = Date.now() + 60000;
+  assert.strictEqual(device.getWidgetStatus().boost.on, true);
+});
+
+test('the hot water boost buttons start a 60-minute boost and end it', async () => {
+  const sent = [];
+  const device = await createDevice({
+    store: { apiKey: 'api_x' },
+    api: { setDeviceState: async (id, toggles) => { sent.push(toggles); return { success: true }; } },
+  });
+  await device.runWidgetAction('hot_water_boost_on');
+  assert.deepStrictEqual(sent, [{ forceHotWater: true }]);
+  assert.ok(Math.abs(device.boostUntil - Date.now() - 60 * 60000) < 2000);
+  await device.runWidgetAction('hot_water_boost_off');
+  assert.deepStrictEqual(sent[1], { forceHotWater: false });
+  assert.strictEqual(device.boostUntil, null);
 });

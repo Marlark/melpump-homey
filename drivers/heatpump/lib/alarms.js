@@ -1,6 +1,6 @@
 'use strict';
 
-const { ALARM_HISTORY_DAYS, ALARM_HISTORY_MAX } = require('./constants');
+const { ALARM_HISTORY_DAYS, ALARM_HISTORY_MAX, ALARM_TYPES } = require('./constants');
 const { toNumber, dateTimeInZone } = require('./helpers');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -10,6 +10,27 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
 class HeatPumpAlarms {
+
+  /**
+   * The alarm type in the user's language; MelPump's own label for a type the app doesn't know.
+   * Made when it is shown, not when it is stored, so old alarms and a changed language follow.
+   * @param {string} type AlarmType
+   * @param {string} fallback MelPump's label
+   */
+  alarmLabel(type, fallback) {
+    return ALARM_TYPES.includes(type) ? this.homey.__(`alarm_type.${type}`) : fallback;
+  }
+
+  /**
+   * "Type: message": the type in the user's language and MelPump's own message as the detail.
+   * @param {{ type: string, typeLabel: string, message: string }} alarm
+   */
+  alarmText(alarm) {
+    const type = String(alarm.type || '');
+    const melpumpLabel = alarm.typeLabel || type;
+    const label = this.alarmLabel(type, melpumpLabel);
+    return alarm.message && alarm.message !== melpumpLabel ? `${label}: ${alarm.message}` : label;
+  }
 
   async pollAlarms() {
     // The alarm history only covers today (device local time).
@@ -42,12 +63,13 @@ class HeatPumpAlarms {
       .sort((a, b) => a.id - b.id);
 
     for (const alarm of newAlarms) {
-      const message = alarm.message || alarm.typeLabel || String(alarm.type);
+      const label = this.alarmLabel(String(alarm.type || ''), alarm.typeLabel || String(alarm.type || ''));
+      const message = alarm.message || label;
       await this.driver.alarmTriggeredTrigger
         .trigger(this, {
           id: toNumber(alarm.id) || 0,
           type: String(alarm.type || ''),
-          label: alarm.typeLabel || String(alarm.type || ''),
+          label,
           message,
           value: toNumber(alarm.actualValue) ?? 0,
         })
@@ -63,7 +85,7 @@ class HeatPumpAlarms {
       if (this.getSetting('alarm_notifications') !== false) {
         await this.homey.notifications
           .createNotification({
-            excerpt: this.homey.__('device.alarm_notification', { name: this.getName(), message }),
+            excerpt: this.homey.__('device.alarm_notification', { name: this.getName(), message: this.alarmText(alarm) }),
           })
           .catch(this.error);
       }
@@ -140,8 +162,7 @@ class HeatPumpAlarms {
    * @param {object} alarm AlarmHistoryDTO
    */
   describeAlarm(alarm) {
-    const label = alarm.typeLabel || String(alarm.type || '');
-    const text = alarm.message && alarm.message !== label ? `${label}: ${alarm.message}` : label;
+    const text = this.alarmText(alarm);
     const date = new Date(alarm.triggeredAt || NaN);
     const time = Number.isNaN(date.getTime()) ? '' : `${dateTimeInZone(date, this.deviceTimezone).slice(11)} `;
     return `${time}${text}`.slice(0, 120);

@@ -617,6 +617,17 @@
                 }
               },
               {
+                "id": "flow_rate",
+                "title": {
+                  "en": "Flow rate",
+                  "nl": "Debiet",
+                  "sv": "Flöde",
+                  "de": "Durchfluss",
+                  "da": "Flow",
+                  "no": "Gjennomstrømning"
+                }
+              },
+              {
                 "id": "energy_cost",
                 "title": {
                   "en": "Energy cost",
@@ -2180,6 +2191,525 @@
             "example": 45
           }
         ]
+      },
+      {
+        "id": "legionella_overdue",
+        "title": {
+          "en": "No legionella run for a number of days",
+          "nl": "Geen legionellabehandeling gedurende een aantal dagen",
+          "sv": "Ingen legionellakörning på ett antal dagar",
+          "de": "Keine Legionellenschaltung seit einer Anzahl Tagen",
+          "da": "Ingen legionellakørsel i et antal dage",
+          "no": "Ingen legionellakjøring på et antall dager"
+        },
+        "titleFormatted": {
+          "en": "No legionella run for [[days]] days",
+          "nl": "Geen legionellabehandeling gedurende [[days]] dagen",
+          "sv": "Ingen legionellakörning på [[days]] dagar",
+          "de": "Seit [[days]] Tagen keine Legionellenschaltung",
+          "da": "Ingen legionellakørsel i [[days]] dage",
+          "no": "Ingen legionellakjøring på [[days]] dager"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "days",
+            "title": {
+              "en": "Days",
+              "nl": "Dagen",
+              "sv": "Dagar",
+              "de": "Tage",
+              "da": "Dage",
+              "no": "Dager"
+            },
+            "min": 1,
+            "max": 365,
+            "step": 1,
+            "placeholder": {
+              "en": "14",
+              "nl": "14",
+              "sv": "14",
+              "de": "14",
+              "da": "14",
+              "no": "14"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "days",
+            "type": "number",
+            "title": {
+              "en": "Days without a legionella run",
+              "nl": "Dagen zonder legionellabehandeling",
+              "sv": "Dagar utan legionellakörning",
+              "de": "Tage ohne Legionellenschaltung",
+              "da": "Dage uden legionellakørsel",
+              "no": "Dager uten legionellakjøring"
+            },
+            "example": 14
+          }
+        ]
+      },
+      {
+        "id": "defrosts_today",
+        "title": {
+          "en": "Number of defrosts today reaches",
+          "nl": "Aantal ontdooiingen vandaag bereikt",
+          "sv": "Antal avfrostningar idag når",
+          "de": "Anzahl Abtauvorgänge heute erreicht",
+          "da": "Antal afrimninger i dag når",
+          "no": "Antall avriminger i dag når"
+        },
+        "titleFormatted": {
+          "en": "Number of defrosts today reaches [[count]]",
+          "nl": "Aantal ontdooiingen vandaag bereikt [[count]]",
+          "sv": "Antal avfrostningar idag når [[count]]",
+          "de": "Anzahl Abtauvorgänge heute erreicht [[count]]",
+          "da": "Antal afrimninger i dag når [[count]]",
+          "no": "Antall avriminger i dag når [[count]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "count",
+            "title": {
+              "en": "Defrosts",
+              "nl": "Ontdooiingen",
+              "sv": "Avfrostningar",
+              "de": "Abtauvorgänge",
+              "da": "Afrimninger",
+              "no": "Avriminger"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "6",
+              "nl": "6",
+              "sv": "6",
+              "de": "6",
+              "da": "6",
+              "no": "6"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "count",
+            "type": "number",
+            "title": {
+              "en": "Defrosts today",
+              "nl": "Ontdooiingen vandaag",
+              "sv": "Avfrostningar idag",
+              "de": "Abtauvorgänge heute",
+              "da": "Afrimninger i dag",
+              "no": "Avriminger i dag"
+            },
+            "example": 6
+          }
+        ]
+      },
+      {
+        "id": "defrost_minutes_today",
+        "title": {
+          "en": "Defrost time today reaches",
+          "nl": "Ontdooitijd vandaag bereikt",
+          "sv": "Avfrostningstid idag når",
+          "de": "Abtauzeit heute erreicht",
+          "da": "Afrimningstid i dag når",
+          "no": "Avrimingstid i dag når"
+        },
+        "titleFormatted": {
+          "en": "Defrost time today reaches [[minutes]] minutes",
+          "nl": "Ontdooitijd vandaag bereikt [[minutes]] minuten",
+          "sv": "Avfrostningstid idag når [[minutes]] minuter",
+          "de": "Abtauzeit heute erreicht [[minutes]] Minuten",
+          "da": "Afrimningstid i dag når [[minutes]] minutter",
+          "no": "Avrimingstid i dag når [[minutes]] minutter"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "sv": "Minuter",
+              "de": "Minuten",
+              "da": "Minutter",
+              "no": "Minutter"
+            },
+            "min": 1,
+            "max": 600,
+            "step": 1,
+            "placeholder": {
+              "en": "30",
+              "nl": "30",
+              "sv": "30",
+              "de": "30",
+              "da": "30",
+              "no": "30"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "minutes",
+            "type": "number",
+            "title": {
+              "en": "Defrost minutes today",
+              "nl": "Ontdooiminuten vandaag",
+              "sv": "Avfrostningsminuter idag",
+              "de": "Abtauminuten heute",
+              "da": "Afrimningsminutter i dag",
+              "no": "Avrimingsminutter i dag"
+            },
+            "example": 45
+          }
+        ]
+      },
+      {
+        "id": "flow_rate_low",
+        "title": {
+          "en": "Flow rate has been too low",
+          "nl": "Debiet is te laag geweest",
+          "sv": "Flödet har varit för lågt",
+          "de": "Durchfluss war zu niedrig",
+          "da": "Flowet har været for lavt",
+          "no": "Gjennomstrømningen har vært for lav"
+        },
+        "titleFormatted": {
+          "en": "Flow rate has been below [[flow]] l/min for [[minutes]] minutes",
+          "nl": "Debiet is [[minutes]] minuten lang lager geweest dan [[flow]] l/min",
+          "sv": "Flödet har legat under [[flow]] l/min i [[minutes]] minuter",
+          "de": "Durchfluss war [[minutes]] Minuten unter [[flow]] l/min",
+          "da": "Flowet har været under [[flow]] l/min i [[minutes]] minutter",
+          "no": "Gjennomstrømningen har vært under [[flow]] l/min i [[minutes]] minutter"
+        },
+        "hint": {
+          "en": "Only counted while the compressor runs and there is no defrost.",
+          "nl": "Wordt alleen geteld terwijl de compressor draait en er niet ontdooid wordt.",
+          "sv": "Räknas bara medan kompressorn går och ingen avfrostning pågår.",
+          "de": "Wird nur gezählt, während der Verdichter läuft und nicht abgetaut wird.",
+          "da": "Tælles kun, mens kompressoren kører, og der ikke afrimes.",
+          "no": "Telles bare mens kompressoren går og det ikke avrimes."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "flow",
+            "title": {
+              "en": "Flow rate (l/min)",
+              "nl": "Debiet (l/min)",
+              "sv": "Flöde (l/min)",
+              "de": "Durchfluss (l/min)",
+              "da": "Flow (l/min)",
+              "no": "Gjennomstrømning (l/min)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "placeholder": {
+              "en": "8",
+              "nl": "8",
+              "sv": "8",
+              "de": "8",
+              "da": "8",
+              "no": "8"
+            }
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "sv": "Minuter",
+              "de": "Minuten",
+              "da": "Minutter",
+              "no": "Minutter"
+            },
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "placeholder": {
+              "en": "10",
+              "nl": "10",
+              "sv": "10",
+              "de": "10",
+              "da": "10",
+              "no": "10"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "flow_rate",
+            "type": "number",
+            "title": {
+              "en": "Flow rate (l/min)",
+              "nl": "Debiet (l/min)",
+              "sv": "Flöde (l/min)",
+              "de": "Durchfluss (l/min)",
+              "da": "Flow (l/min)",
+              "no": "Gjennomstrømning (l/min)"
+            },
+            "example": 6.5
+          }
+        ]
+      },
+      {
+        "id": "delta_t_out_of_range",
+        "title": {
+          "en": "Delta T outside range",
+          "nl": "Delta T buiten bereik",
+          "sv": "Delta T utanför intervallet",
+          "de": "Delta T außerhalb des Bereichs",
+          "da": "Delta T uden for intervallet",
+          "no": "Delta T utenfor området"
+        },
+        "titleFormatted": {
+          "en": "Delta T is [[direction]] [[degrees]] °C for [[minutes]] minutes",
+          "nl": "Delta T is [[minutes]] minuten lang [[direction]] [[degrees]] °C",
+          "sv": "Delta T har legat [[direction]] [[degrees]] °C i [[minutes]] minuter",
+          "de": "Delta T liegt seit [[minutes]] Minuten [[direction]] [[degrees]] °C",
+          "da": "Delta T har ligget [[direction]] [[degrees]] °C i [[minutes]] minutter",
+          "no": "Delta T har ligget [[direction]] [[degrees]] °C i [[minutes]] minutter"
+        },
+        "hint": {
+          "en": "Only counted while the compressor runs and there is no defrost.",
+          "nl": "Wordt alleen geteld terwijl de compressor draait en er niet ontdooid wordt.",
+          "sv": "Räknas bara medan kompressorn går och ingen avfrostning pågår.",
+          "de": "Wird nur gezählt, während der Verdichter läuft und nicht abgetaut wird.",
+          "da": "Tælles kun, mens kompressoren kører, og der ikke afrimes.",
+          "no": "Telles bare mens kompressoren går og det ikke avrimes."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "dropdown",
+            "name": "direction",
+            "title": {
+              "en": "Direction",
+              "nl": "Richting",
+              "sv": "Riktning",
+              "de": "Richtung",
+              "da": "Retning",
+              "no": "Retning"
+            },
+            "values": [
+              {
+                "id": "below",
+                "title": {
+                  "en": "below",
+                  "nl": "onder",
+                  "sv": "under",
+                  "de": "unter",
+                  "da": "under",
+                  "no": "under"
+                }
+              },
+              {
+                "id": "above",
+                "title": {
+                  "en": "above",
+                  "nl": "boven",
+                  "sv": "över",
+                  "de": "über",
+                  "da": "over",
+                  "no": "over"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "degrees",
+            "title": {
+              "en": "Degrees (°C)",
+              "nl": "Graden (°C)",
+              "sv": "Grader (°C)",
+              "de": "Grad (°C)",
+              "da": "Grader (°C)",
+              "no": "Grader (°C)"
+            },
+            "min": -20,
+            "max": 40,
+            "step": 0.5,
+            "placeholder": {
+              "en": "3",
+              "nl": "3",
+              "sv": "3",
+              "de": "3",
+              "da": "3",
+              "no": "3"
+            }
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes",
+              "nl": "Minuten",
+              "sv": "Minuter",
+              "de": "Minuten",
+              "da": "Minutter",
+              "no": "Minutter"
+            },
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "placeholder": {
+              "en": "10",
+              "nl": "10",
+              "sv": "10",
+              "de": "10",
+              "da": "10",
+              "no": "10"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "delta_t",
+            "type": "number",
+            "title": {
+              "en": "Delta T (°C)",
+              "nl": "Delta T (°C)",
+              "sv": "Delta T (°C)",
+              "de": "Delta T (°C)",
+              "da": "Delta T (°C)",
+              "no": "Delta T (°C)"
+            },
+            "example": 4.5
+          }
+        ]
+      },
+      {
+        "id": "service_due",
+        "title": {
+          "en": "Service or filter cleaning is due",
+          "nl": "Onderhoud of filterreiniging is aan de beurt",
+          "sv": "Service eller filterrengöring behöver göras",
+          "de": "Wartung oder Filterreinigung ist fällig",
+          "da": "Service eller filterrengøring er på tide",
+          "no": "Service eller filterrensing er på tide"
+        },
+        "titleFormatted": {
+          "en": "[[kind]] is due",
+          "nl": "[[kind]] is aan de beurt",
+          "sv": "[[kind]] behöver göras",
+          "de": "[[kind]] ist fällig",
+          "da": "[[kind]] er på tide",
+          "no": "[[kind]] er på tide"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "dropdown",
+            "name": "kind",
+            "title": {
+              "en": "Type",
+              "nl": "Soort",
+              "sv": "Typ",
+              "de": "Art",
+              "da": "Type",
+              "no": "Type"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "Service or filter",
+                  "nl": "Onderhoud of filter",
+                  "sv": "Service eller filter",
+                  "de": "Wartung oder Filter",
+                  "da": "Service eller filter",
+                  "no": "Service eller filter"
+                }
+              },
+              {
+                "id": "service",
+                "title": {
+                  "en": "Service",
+                  "nl": "Onderhoud",
+                  "sv": "Service",
+                  "de": "Wartung",
+                  "da": "Service",
+                  "no": "Service"
+                }
+              },
+              {
+                "id": "filter",
+                "title": {
+                  "en": "Filter cleaning",
+                  "nl": "Filterreiniging",
+                  "sv": "Filterrengöring",
+                  "de": "Filterreinigung",
+                  "da": "Filterrengøring",
+                  "no": "Filterrensing"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "kind",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "nl": "Soort",
+              "sv": "Typ",
+              "de": "Art",
+              "da": "Type",
+              "no": "Type"
+            },
+            "example": "service"
+          },
+          {
+            "name": "due_date",
+            "type": "string",
+            "title": {
+              "en": "Due date",
+              "nl": "Vervaldatum",
+              "sv": "Förfallodatum",
+              "de": "Fälligkeitsdatum",
+              "da": "Forfaldsdato",
+              "no": "Forfallsdato"
+            },
+            "example": "2026-12-18"
+          }
+        ]
       }
     ],
     "conditions": [
@@ -2825,6 +3355,55 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=heatpump"
+          }
+        ]
+      },
+      {
+        "id": "flow_rate_below",
+        "title": {
+          "en": "Flow rate !{{is|isn't}} below",
+          "nl": "Debiet !{{is|is niet}} lager dan",
+          "sv": "Flödet !{{är|är inte}} under",
+          "de": "Durchfluss !{{ist|ist nicht}} unter",
+          "da": "Flowet !{{er|er ikke}} under",
+          "no": "Gjennomstrømningen !{{er|er ikke}} under"
+        },
+        "titleFormatted": {
+          "en": "Flow rate !{{is|isn't}} below [[flow]] l/min",
+          "nl": "Debiet !{{is|is niet}} lager dan [[flow]] l/min",
+          "sv": "Flödet !{{är|är inte}} under [[flow]] l/min",
+          "de": "Durchfluss !{{ist|ist nicht}} unter [[flow]] l/min",
+          "da": "Flowet !{{er|er ikke}} under [[flow]] l/min",
+          "no": "Gjennomstrømningen !{{er|er ikke}} under [[flow]] l/min"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "number",
+            "name": "flow",
+            "title": {
+              "en": "Flow rate (l/min)",
+              "nl": "Debiet (l/min)",
+              "sv": "Flöde (l/min)",
+              "de": "Durchfluss (l/min)",
+              "da": "Flow (l/min)",
+              "no": "Gjennomstrømning (l/min)"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 0.1,
+            "placeholder": {
+              "en": "8",
+              "nl": "8",
+              "sv": "8",
+              "de": "8",
+              "da": "8",
+              "no": "8"
+            }
           }
         ]
       }
@@ -4383,6 +4962,68 @@
             }
           }
         ]
+      },
+      {
+        "id": "service_done",
+        "title": {
+          "en": "Mark service done today",
+          "nl": "Markeer onderhoud vandaag als gedaan",
+          "sv": "Markera service som utförd idag",
+          "de": "Wartung heute als erledigt markieren",
+          "da": "Markér service som udført i dag",
+          "no": "Merk service som utført i dag"
+        },
+        "titleFormatted": {
+          "en": "Mark [[kind]] done today",
+          "nl": "Markeer [[kind]] vandaag als gedaan",
+          "sv": "Markera [[kind]] som utförd idag",
+          "de": "[[kind]] heute als erledigt markieren",
+          "da": "Markér [[kind]] som udført i dag",
+          "no": "Merk [[kind]] som utført i dag"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          },
+          {
+            "type": "dropdown",
+            "name": "kind",
+            "title": {
+              "en": "Type",
+              "nl": "Soort",
+              "sv": "Typ",
+              "de": "Art",
+              "da": "Type",
+              "no": "Type"
+            },
+            "values": [
+              {
+                "id": "service",
+                "title": {
+                  "en": "Service",
+                  "nl": "Onderhoud",
+                  "sv": "Service",
+                  "de": "Wartung",
+                  "da": "Service",
+                  "no": "Service"
+                }
+              },
+              {
+                "id": "filter",
+                "title": {
+                  "en": "Filter cleaning",
+                  "nl": "Filterreiniging",
+                  "sv": "Filterrengöring",
+                  "de": "Filterreinigung",
+                  "da": "Filterrengøring",
+                  "no": "Filterrensing"
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -4472,7 +5113,9 @@
         "melpump_defrosts_today",
         "melpump_defrost_minutes_today",
         "melpump_immersion_minutes_today",
+        "melpump_immersion_minutes_yesterday",
         "melpump_booster_minutes_today",
+        "melpump_booster_minutes_yesterday",
         "melpump_immersion_heater",
         "melpump_booster_heater",
         "alarm_generic",
@@ -4818,6 +5461,154 @@
                 "de": "Zeigt eine Benachrichtigung in der Homey-Timeline, wenn der Solarmodus startet oder endet.",
                 "da": "Vis en notifikation i Homeys tidslinje, når soltilstand starter eller stopper.",
                 "no": "Vis et varsel i Homeys tidslinje når solmodus starter eller stopper."
+              }
+            },
+            {
+              "id": "legionella_notify_days",
+              "type": "number",
+              "value": 0,
+              "min": 0,
+              "max": 365,
+              "step": 1,
+              "units": {
+                "en": "days",
+                "nl": "dagen",
+                "sv": "dagar",
+                "de": "Tage",
+                "da": "dage",
+                "no": "dager"
+              },
+              "label": {
+                "en": "Legionella run reminder (days)",
+                "nl": "Herinnering legionellabehandeling (dagen)",
+                "sv": "Påminnelse om legionellakörning (dagar)",
+                "de": "Erinnerung an Legionellenschaltung (Tage)",
+                "da": "Påmindelse om legionellakørsel (dage)",
+                "no": "Påminnelse om legionellakjøring (dager)"
+              },
+              "hint": {
+                "en": "Send a timeline notification when no legionella run has happened for this many days. 0 = off.",
+                "nl": "Stuur een tijdlijnmelding wanneer er al zoveel dagen geen legionellabehandeling is geweest. 0 = uit.",
+                "sv": "Skicka en tidslinjenotis när ingen legionellakörning har skett på så här många dagar. 0 = av.",
+                "de": "Sendet eine Timeline-Benachrichtigung, wenn seit so vielen Tagen keine Legionellenschaltung stattgefunden hat. 0 = aus.",
+                "da": "Send en tidslinjenotifikation, når der ikke har været en legionellakørsel i så mange dage. 0 = fra.",
+                "no": "Send et tidslinjevarsel når det ikke har vært en legionellakjøring på så mange dager. 0 = av."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Service and filter",
+            "nl": "Onderhoud en filter",
+            "sv": "Service och filter",
+            "de": "Wartung und Filter",
+            "da": "Service og filter",
+            "no": "Service og filter"
+          },
+          "children": [
+            {
+              "id": "service_notifications",
+              "type": "checkbox",
+              "value": true,
+              "label": {
+                "en": "Send a notification when service or filter cleaning is due",
+                "nl": "Stuur een melding wanneer onderhoud of filterreiniging aan de beurt is",
+                "sv": "Skicka en notis när service eller filterrengöring behöver göras",
+                "de": "Benachrichtigung senden, wenn Wartung oder Filterreinigung fällig ist",
+                "da": "Send en notifikation, når service eller filterrengøring er på tide",
+                "no": "Send et varsel når service eller filterrensing er på tide"
+              }
+            },
+            {
+              "id": "last_service",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "Last service (YYYY-MM-DD)",
+                "nl": "Laatste onderhoud (YYYY-MM-DD)",
+                "sv": "Senaste service (YYYY-MM-DD)",
+                "de": "Letzte Wartung (YYYY-MM-DD)",
+                "da": "Seneste service (YYYY-MM-DD)",
+                "no": "Siste service (YYYY-MM-DD)"
+              }
+            },
+            {
+              "id": "service_interval_months",
+              "type": "number",
+              "value": 0,
+              "min": 0,
+              "max": 60,
+              "step": 1,
+              "units": {
+                "en": "months",
+                "nl": "maanden",
+                "sv": "månader",
+                "de": "Monate",
+                "da": "måneder",
+                "no": "måneder"
+              },
+              "label": {
+                "en": "Service interval (months)",
+                "nl": "Onderhoudsinterval (maanden)",
+                "sv": "Serviceintervall (månader)",
+                "de": "Wartungsintervall (Monate)",
+                "da": "Serviceinterval (måneder)",
+                "no": "Serviceintervall (måneder)"
+              },
+              "hint": {
+                "en": "0 = no reminder",
+                "nl": "0 = geen herinnering",
+                "sv": "0 = ingen påminnelse",
+                "de": "0 = keine Erinnerung",
+                "da": "0 = ingen påmindelse",
+                "no": "0 = ingen påminnelse"
+              }
+            },
+            {
+              "id": "last_filter_cleaning",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "Last filter cleaning (YYYY-MM-DD)",
+                "nl": "Laatste filterreiniging (YYYY-MM-DD)",
+                "sv": "Senaste filterrengöring (YYYY-MM-DD)",
+                "de": "Letzte Filterreinigung (YYYY-MM-DD)",
+                "da": "Sidste filterrengøring (YYYY-MM-DD)",
+                "no": "Siste filterrensing (YYYY-MM-DD)"
+              }
+            },
+            {
+              "id": "filter_interval_months",
+              "type": "number",
+              "value": 0,
+              "min": 0,
+              "max": 24,
+              "step": 1,
+              "units": {
+                "en": "months",
+                "nl": "maanden",
+                "sv": "månader",
+                "de": "Monate",
+                "da": "måneder",
+                "no": "måneder"
+              },
+              "label": {
+                "en": "Filter cleaning interval (months)",
+                "nl": "Interval filterreiniging (maanden)",
+                "sv": "Intervall för filterrengöring (månader)",
+                "de": "Filterreinigungsintervall (Monate)",
+                "da": "Interval for filterrengøring (måneder)",
+                "no": "Intervall for filterrensing (måneder)"
+              },
+              "hint": {
+                "en": "0 = no reminder",
+                "nl": "0 = geen herinnering",
+                "sv": "0 = ingen påminnelse",
+                "de": "0 = keine Erinnerung",
+                "da": "0 = ingen påmindelse",
+                "no": "0 = ingen påminnelse"
               }
             }
           ]
@@ -5168,6 +5959,55 @@
     }
   ],
   "widgets": {
+    "hotwater": {
+      "name": {
+        "en": "MelPump hot water",
+        "nl": "MelPump-warm water",
+        "sv": "MelPump-varmvatten",
+        "de": "MelPump-Warmwasser",
+        "da": "MelPump-varmt vand",
+        "no": "MelPump-varmtvann"
+      },
+      "height": 200,
+      "settings": [
+        {
+          "id": "device",
+          "type": "autocomplete",
+          "title": {
+            "en": "Heat pump",
+            "nl": "Warmtepomp",
+            "sv": "Värmepump",
+            "de": "Wärmepumpe",
+            "da": "Varmepumpe",
+            "no": "Varmepumpe"
+          }
+        },
+        {
+          "id": "button_boost",
+          "type": "checkbox",
+          "title": {
+            "en": "Button: boost hot water",
+            "nl": "Knop: warm water boosten",
+            "sv": "Knapp: boosta varmvatten",
+            "de": "Taste: Warmwasser boosten",
+            "da": "Knap: boost varmt vand",
+            "no": "Knapp: boost varmtvann"
+          },
+          "value": true
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/"
+        },
+        "runAction": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "hotwater"
+    },
     "status": {
       "name": {
         "en": "MelPump status",
@@ -5251,6 +6091,19 @@
             "de": "Temperaturen und Heizleistung anzeigen (vollständiges Layout)",
             "da": "Vis temperaturer og varmeeffekt (fuldt layout)",
             "no": "Vis temperaturer og varmeeffekt (fullt oppsett)"
+          },
+          "value": true
+        },
+        {
+          "id": "show_history",
+          "type": "checkbox",
+          "title": {
+            "en": "Show the last days as a bar chart (full layout)",
+            "nl": "De laatste dagen als staafdiagram tonen (volledige indeling)",
+            "sv": "Visa de senaste dagarna som stapeldiagram (full layout)",
+            "de": "Die letzten Tage als Balkendiagramm anzeigen (vollständiges Layout)",
+            "da": "Vis de seneste dage som søjlediagram (fuldt layout)",
+            "no": "Vis de siste dagene som søylediagram (fullt oppsett)"
           },
           "value": true
         },
@@ -5439,6 +6292,26 @@
         "de": "Zusatzheizung an heute",
         "da": "Tilskudsvarme tændt i dag",
         "no": "Tilleggsvarme på i dag"
+      },
+      "units": {
+        "en": "min"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/heater.svg"
+    },
+    "melpump_booster_minutes_yesterday": {
+      "type": "number",
+      "title": {
+        "en": "Booster heater on yesterday",
+        "nl": "Bijverwarming aan gisteren",
+        "sv": "Tillskottsvärme på igår",
+        "de": "Zusatzheizung an gestern",
+        "da": "Tilskudsvarme tændt i går",
+        "no": "Tilleggsvarme på i går"
       },
       "units": {
         "en": "min"
@@ -6364,6 +7237,26 @@
         "de": "Heizstab an heute",
         "da": "Elpatron tændt i dag",
         "no": "Elkolbe på i dag"
+      },
+      "units": {
+        "en": "min"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/heater.svg"
+    },
+    "melpump_immersion_minutes_yesterday": {
+      "type": "number",
+      "title": {
+        "en": "Immersion heater on yesterday",
+        "nl": "Elektrisch element boiler aan gisteren",
+        "sv": "Elpatron på igår",
+        "de": "Heizstab an gestern",
+        "da": "Elpatron tændt i går",
+        "no": "Elkolbe på i går"
       },
       "units": {
         "en": "min"

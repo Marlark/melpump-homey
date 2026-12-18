@@ -85,6 +85,19 @@
       "value": true
     },
     {
+      "id": "show_history",
+      "type": "checkbox",
+      "title": {
+        "en": "Show the last days as a bar chart (full layout)",
+        "nl": "De laatste dagen als staafdiagram tonen (volledige indeling)",
+        "sv": "Visa de senaste dagarna som stapeldiagram (full layout)",
+        "de": "Die letzten Tage als Balkendiagramm anzeigen (vollständiges Layout)",
+        "da": "Vis de seneste dage som søjlediagram (fuldt layout)",
+        "no": "Vis de siste dagene som søylediagram (fullt oppsett)"
+      },
+      "value": true
+    },
+    {
       "id": "button_hot_water",
       "type": "checkbox",
       "title": {

@@ -162,6 +162,7 @@ class HeatPumpPolling {
 
   async pollOnce() {
     await this.updateForcedSolar();
+    await this.checkService();
     if (Date.now() < this.pausedUntil) return;
     // While melpump.com can't be reached this waits, without using up its attempts.
     if (this.failedPolls === 0) await this.endTimedFunctions();

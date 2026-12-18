@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+    <script type="text/javascript">
+      // Homey doesn't give the settings page a dark theme, so follow the device's own
+      // setting and style the page dark with the same class the widget uses.
+      (function followDarkMode() {
+        const query = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        if (!query) return;
+        const apply = () => document.documentElement.classList.toggle('homey-dark-mode', query.matches);
+        apply();
+        if (query.addEventListener) query.addEventListener('change', apply);
+      }());
+    </script>
     <style>
       /* Status colors are always shown together with a text, never alone. */
       :root {
@@ -18,6 +29,27 @@
         --mp-warning: #E0A03A;
         --mp-critical: #EF6B63;
         --mp-card: rgba(255, 255, 255, 0.05);
+        --mp-muted: #A3A3AA;
+        color-scheme: dark;
+      }
+
+      /* The page's own background and text, since Homey gives the settings page none. */
+      .homey-dark-mode,
+      .homey-dark-mode body {
+        background: #161618;
+        color: #ECECEE;
+      }
+
+      .homey-dark-mode .homey-title,
+      .homey-dark-mode .homey-subtitle {
+        color: inherit;
+      }
+
+      .homey-dark-mode #diagnosticsText {
+        background: #222226;
+        color: #ECECEE;
+        border: 1px solid #3A3A40;
+        border-radius: 8px;
       }
 
       .hidden {

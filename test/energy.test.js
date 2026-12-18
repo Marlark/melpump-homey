@@ -223,3 +223,21 @@ test('power and compressor values are cleared while there is no current reading'
   assert.strictEqual(device.getCapabilityValue('measure_power'), null);
   assert.strictEqual(device.getCapabilityValue('melpump_compressor_frequency'), null);
 });
+
+test('every counted day is kept for the widget\'s bar chart, one request per day', async () => {
+  const clock = fakeClock('2026-03-15T10:00:00Z');
+  try {
+    const calls = [];
+    const device = await createDevice({ api: energyApi(calls), store: { energyCountedThrough: '2026-03-12' } });
+    device.deviceTimezone = 'UTC';
+    device.historyNeeded = false;
+    await device.pollEnergy();
+
+    assert.deepStrictEqual(device.dayHistory['2026-03-13'], { kWh: 10, heat: 35 });
+    assert.deepStrictEqual(device.dayHistory['2026-03-14'], { kWh: 10, heat: 35 });
+    assert.strictEqual(device.dayHistory['2026-03-12'], undefined, 'only the days that were counted');
+    assert.ok(calls.filter((call) => call === '2026-03-13..2026-03-13' || call === '2026-03-14..2026-03-14').length === 2);
+  } finally {
+    clock.restore();
+  }
+});

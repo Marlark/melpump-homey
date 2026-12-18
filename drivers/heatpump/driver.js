@@ -45,6 +45,22 @@ class HeatPumpDriver extends Homey.Driver {
       .registerRunListener(async (args, state) => args.device.heaterLimitReached(args, state));
     this.roomTemperatureDeviatesTrigger = this.homey.flow.getDeviceTriggerCard('room_temperature_deviates')
       .registerRunListener(async (args, state) => args.device.roomDeviationReached(args, state));
+    // No legionella run for a number of days: state = { previous, days }; each Flow fires when its
+    // number is reached.
+    this.legionellaOverdueTrigger = this.homey.flow.getDeviceTriggerCard('legionella_overdue')
+      .registerRunListener(async (args, state) => state.previous < args.days && state.days >= args.days);
+    // state = { previous, current } count / minutes of defrosts today; a Flow fires when its number is crossed.
+    this.defrostsTodayTrigger = this.homey.flow.getDeviceTriggerCard('defrosts_today')
+      .registerRunListener(async (args, state) => state.previous < args.count && state.current >= args.count);
+    this.defrostMinutesTodayTrigger = this.homey.flow.getDeviceTriggerCard('defrost_minutes_today')
+      .registerRunListener(async (args, state) => state.previous < args.minutes && state.current >= args.minutes);
+    // Checked every reading while the compressor runs (see anyFlowMatches), like the room temperature.
+    this.flowRateLowTrigger = this.homey.flow.getDeviceTriggerCard('flow_rate_low')
+      .registerRunListener(async (args, state) => args.device.flowLowReached(args, state));
+    this.deltaTOutOfRangeTrigger = this.homey.flow.getDeviceTriggerCard('delta_t_out_of_range')
+      .registerRunListener(async (args, state) => args.device.deltaTOutOfRangeReached(args, state));
+    this.serviceDueTrigger = this.homey.flow.getDeviceTriggerCard('service_due')
+      .registerRunListener(async (args, state) => args.kind === 'any' || args.kind === state.kind);
     this.hotWaterReadyTrigger = this.homey.flow.getDeviceTriggerCard('hot_water_ready');
     this.operationStateChangedTrigger = this.homey.flow.getDeviceTriggerCard('operation_state_changed');
     this.yesterdayStatisticsTrigger = this.homey.flow.getDeviceTriggerCard('yesterday_statistics');
@@ -57,7 +73,10 @@ class HeatPumpDriver extends Homey.Driver {
     this.connectionRestoredTrigger = this.homey.flow.getDeviceTriggerCard('connection_restored')
       .registerRunListener(async (args, state) => state.minutes >= args.minutes);
     // A Flow using them was added or changed: the devices read the Flows again.
-    for (const card of [this.heaterOnLongTrigger, this.roomTemperatureDeviatesTrigger, this.connectionLostTrigger]) {
+    for (const card of [
+      this.heaterOnLongTrigger, this.roomTemperatureDeviatesTrigger, this.connectionLostTrigger,
+      this.flowRateLowTrigger, this.deltaTOutOfRangeTrigger, this.defrostMinutesTodayTrigger,
+    ]) {
       if (typeof card.on === 'function') {
         card.on('update', () => this.getDevices().forEach((device) => { device.argsCache = {}; }));
       }
@@ -113,6 +132,9 @@ class HeatPumpDriver extends Homey.Driver {
     this.homey.flow.getConditionCard('zone_mode_is')
       .registerRunListener(async ({ device, zone, mode }) => device.isZoneMode(zone, mode));
 
+    this.homey.flow.getConditionCard('flow_rate_below')
+      .registerRunListener(async ({ device, flow }) => device.isFlowRateBelow(flow));
+
     this.homey.flow.getConditionCard('hot_water_ready_is')
       .registerRunListener(async ({ device }) => device.isHotWaterReady());
   }
@@ -131,6 +153,7 @@ class HeatPumpDriver extends Homey.Driver {
       boost_hot_water: ({ device, minutes }) => device.boostHotWater(minutes),
       holiday_until: ({ device, date, time }) => device.turnOnHolidayUntil(date, time),
       set_electricity_price: ({ device, price }) => device.setElectricityPrice(price),
+      service_done: ({ device, kind }) => device.markServiceDone(kind),
       adjust_temperature: ({
         device, zone, degrees, hours,
       }) => device.adjustTemperature(zone, degrees, hours),

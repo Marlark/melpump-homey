@@ -1,0 +1,48 @@
+{
+  "name": {
+    "en": "MelPump hot water",
+    "nl": "MelPump-warm water",
+    "sv": "MelPump-varmvatten",
+    "de": "MelPump-Warmwasser",
+    "da": "MelPump-varmt vand",
+    "no": "MelPump-varmtvann"
+  },
+  "height": 200,
+  "settings": [
+    {
+      "id": "device",
+      "type": "autocomplete",
+      "title": {
+        "en": "Heat pump",
+        "nl": "Warmtepomp",
+        "sv": "Värmepump",
+        "de": "Wärmepumpe",
+        "da": "Varmepumpe",
+        "no": "Varmepumpe"
+      }
+    },
+    {
+      "id": "button_boost",
+      "type": "checkbox",
+      "title": {
+        "en": "Button: boost hot water",
+        "nl": "Knop: warm water boosten",
+        "sv": "Knapp: boosta varmvatten",
+        "de": "Taste: Warmwasser boosten",
+        "da": "Knap: boost varmt vand",
+        "no": "Knapp: boost varmtvann"
+      },
+      "value": true
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/"
+    },
+    "runAction": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

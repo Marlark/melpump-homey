@@ -138,20 +138,20 @@ test('new alarms fire both triggers and a notification; existing ones after pair
     await device.pollAlarms();
     assert.strictEqual(device.store.lastAlarmId, 10);
     assert.deepStrictEqual(device.fired, []);
-    assert.strictEqual(device.getCapabilityValue('melpump_last_alarm'), '08:00 Flow temperature: Flow temperature too high');
+    assert.strictEqual(device.getCapabilityValue('melpump_last_alarm'), '08:00 alarm_type.flow_temp: Flow temperature too high');
 
     today = [...today, alarm(12, '2026-03-15T11:00:00Z', { type: 'cop', typeLabel: 'COP', message: '', actualValue: null }), alarm(11, '2026-03-15T10:00:00Z')];
     await device.pollAlarms();
     assert.deepStrictEqual(device.fired.filter((f) => f.trigger === 'alarmTriggeredTrigger').map((f) => f.tokens), [
-      { id: 11, type: 'flow_temp', label: 'Flow temperature', message: 'Flow temperature too high', value: 61.5 },
-      { id: 12, type: 'cop', label: 'COP', message: 'COP', value: 0 },
+      { id: 11, type: 'flow_temp', label: 'alarm_type.flow_temp', message: 'Flow temperature too high', value: 61.5 },
+      { id: 12, type: 'cop', label: 'alarm_type.cop', message: 'alarm_type.cop', value: 0 },
     ], 'oldest first; no message gives the label, no value gives 0');
     assert.deepStrictEqual(device.fired.filter((f) => f.trigger === 'alarmTypeTriggeredTrigger').map((f) => f.state), [
       { type: 'flow_temp' }, { type: 'cop' },
     ]);
     assert.strictEqual(device.fired.filter((f) => f.notification).length, 2);
     assert.strictEqual(device.store.lastAlarmId, 12);
-    assert.strictEqual(device.getCapabilityValue('melpump_last_alarm'), '11:00 COP');
+    assert.strictEqual(device.getCapabilityValue('melpump_last_alarm'), '11:00 alarm_type.cop');
     assert.strictEqual(device.getCapabilityValue('melpump_alarms_unacknowledged'), 3);
     assert.strictEqual(device.hasUnacknowledgedAlarms(), true);
 

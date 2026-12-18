@@ -211,6 +211,154 @@
           "da": "Vis en notifikation i Homeys tidslinje, når soltilstand starter eller stopper.",
           "no": "Vis et varsel i Homeys tidslinje når solmodus starter eller stopper."
         }
+      },
+      {
+        "id": "legionella_notify_days",
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 365,
+        "step": 1,
+        "units": {
+          "en": "days",
+          "nl": "dagen",
+          "sv": "dagar",
+          "de": "Tage",
+          "da": "dage",
+          "no": "dager"
+        },
+        "label": {
+          "en": "Legionella run reminder (days)",
+          "nl": "Herinnering legionellabehandeling (dagen)",
+          "sv": "Påminnelse om legionellakörning (dagar)",
+          "de": "Erinnerung an Legionellenschaltung (Tage)",
+          "da": "Påmindelse om legionellakørsel (dage)",
+          "no": "Påminnelse om legionellakjøring (dager)"
+        },
+        "hint": {
+          "en": "Send a timeline notification when no legionella run has happened for this many days. 0 = off.",
+          "nl": "Stuur een tijdlijnmelding wanneer er al zoveel dagen geen legionellabehandeling is geweest. 0 = uit.",
+          "sv": "Skicka en tidslinjenotis när ingen legionellakörning har skett på så här många dagar. 0 = av.",
+          "de": "Sendet eine Timeline-Benachrichtigung, wenn seit so vielen Tagen keine Legionellenschaltung stattgefunden hat. 0 = aus.",
+          "da": "Send en tidslinjenotifikation, når der ikke har været en legionellakørsel i så mange dage. 0 = fra.",
+          "no": "Send et tidslinjevarsel når det ikke har vært en legionellakjøring på så mange dager. 0 = av."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Service and filter",
+      "nl": "Onderhoud en filter",
+      "sv": "Service och filter",
+      "de": "Wartung und Filter",
+      "da": "Service og filter",
+      "no": "Service og filter"
+    },
+    "children": [
+      {
+        "id": "service_notifications",
+        "type": "checkbox",
+        "value": true,
+        "label": {
+          "en": "Send a notification when service or filter cleaning is due",
+          "nl": "Stuur een melding wanneer onderhoud of filterreiniging aan de beurt is",
+          "sv": "Skicka en notis när service eller filterrengöring behöver göras",
+          "de": "Benachrichtigung senden, wenn Wartung oder Filterreinigung fällig ist",
+          "da": "Send en notifikation, når service eller filterrengøring er på tide",
+          "no": "Send et varsel når service eller filterrensing er på tide"
+        }
+      },
+      {
+        "id": "last_service",
+        "type": "text",
+        "value": "",
+        "label": {
+          "en": "Last service (YYYY-MM-DD)",
+          "nl": "Laatste onderhoud (YYYY-MM-DD)",
+          "sv": "Senaste service (YYYY-MM-DD)",
+          "de": "Letzte Wartung (YYYY-MM-DD)",
+          "da": "Seneste service (YYYY-MM-DD)",
+          "no": "Siste service (YYYY-MM-DD)"
+        }
+      },
+      {
+        "id": "service_interval_months",
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "units": {
+          "en": "months",
+          "nl": "maanden",
+          "sv": "månader",
+          "de": "Monate",
+          "da": "måneder",
+          "no": "måneder"
+        },
+        "label": {
+          "en": "Service interval (months)",
+          "nl": "Onderhoudsinterval (maanden)",
+          "sv": "Serviceintervall (månader)",
+          "de": "Wartungsintervall (Monate)",
+          "da": "Serviceinterval (måneder)",
+          "no": "Serviceintervall (måneder)"
+        },
+        "hint": {
+          "en": "0 = no reminder",
+          "nl": "0 = geen herinnering",
+          "sv": "0 = ingen påminnelse",
+          "de": "0 = keine Erinnerung",
+          "da": "0 = ingen påmindelse",
+          "no": "0 = ingen påminnelse"
+        }
+      },
+      {
+        "id": "last_filter_cleaning",
+        "type": "text",
+        "value": "",
+        "label": {
+          "en": "Last filter cleaning (YYYY-MM-DD)",
+          "nl": "Laatste filterreiniging (YYYY-MM-DD)",
+          "sv": "Senaste filterrengöring (YYYY-MM-DD)",
+          "de": "Letzte Filterreinigung (YYYY-MM-DD)",
+          "da": "Sidste filterrengøring (YYYY-MM-DD)",
+          "no": "Siste filterrensing (YYYY-MM-DD)"
+        }
+      },
+      {
+        "id": "filter_interval_months",
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": {
+          "en": "months",
+          "nl": "maanden",
+          "sv": "månader",
+          "de": "Monate",
+          "da": "måneder",
+          "no": "måneder"
+        },
+        "label": {
+          "en": "Filter cleaning interval (months)",
+          "nl": "Interval filterreiniging (maanden)",
+          "sv": "Intervall för filterrengöring (månader)",
+          "de": "Filterreinigungsintervall (Monate)",
+          "da": "Interval for filterrengøring (måneder)",
+          "no": "Intervall for filterrensing (måneder)"
+        },
+        "hint": {
+          "en": "0 = no reminder",
+          "nl": "0 = geen herinnering",
+          "sv": "0 = ingen påminnelse",
+          "de": "0 = keine Erinnerung",
+          "da": "0 = ingen påmindelse",
+          "no": "0 = ingen påminnelse"
+        }
       }
     ]
   },

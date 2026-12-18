@@ -21,6 +21,7 @@ const PARTS = [
   require('./lib/cost'),
   require('./lib/insights'),
   require('./lib/changes'),
+  require('./lib/service'),
 ];
 
 class HeatPumpDevice extends Homey.Device {
@@ -55,6 +56,8 @@ class HeatPumpDevice extends Homey.Device {
     this.energyEstimates = this.getStoreValue('energyEstimates') || {};
     // The same for heat produced today, for the widget's figures for today.
     this.heatEstimates = this.getStoreValue('heatEstimates') || {};
+    // Final energy and heat per day (kWh), for the widget's bar chart. Starts when the app is updated.
+    this.dayHistory = this.getStoreValue('dayHistory') || {};
     this.lastPowerSample = null;
     // Per day: total energy and heat, and hours / energy / heat per MODE_STATS mode.
     this.modeStats = this.getStoreValue('modeStats') || {};
@@ -88,6 +91,8 @@ class HeatPumpDevice extends Homey.Device {
     // Heater -> when it was switched on (live readings), for "Heater on for a long time".
     this.heaterOnSince = {};
     // Zone -> [timestamp, room minus target] of the last hours.
+    this.flowHistory = [];
+    this.deltaTHistory = [];
     this.roomHistory = { 1: [], 2: [] };
     // Whether "Hot water is ready" may fire (false after it fired, until hot water is used).
     this.hotWaterArmed = null;
@@ -242,6 +247,9 @@ class HeatPumpDevice extends Homey.Device {
 
   async onSettings({ newSettings, changedKeys }) {
     this.debug('Settings changed:', changedKeys.map((key) => `${key}=${JSON.stringify(newSettings[key])}`).join(', '));
+    this.validateServiceSettings(newSettings, changedKeys);
+    // A new date or interval is checked at the next poll, not tomorrow.
+    if (changedKeys.some((key) => /^(last_service|last_filter_cleaning|service_interval_months|filter_interval_months)$/.test(key))) this.serviceCheckedDay = null;
     // The setting is saved after this returns, so the new value is passed on. Not for a device
     // that doesn't poll (no API key yet), nor while a quick refresh after a change is waiting.
     if (changedKeys.includes('poll_interval') && !this.polling && !this.stopped
@@ -324,9 +332,9 @@ class HeatPumpDevice extends Homey.Device {
   /**
    * @param {string} key locale key taking __name__
    */
-  async notify(key) {
+  async notify(key, tokens = {}) {
     await this.homey.notifications
-      .createNotification({ excerpt: this.homey.__(key, { name: this.getName() }) })
+      .createNotification({ excerpt: this.homey.__(key, { name: this.getName(), ...tokens }) })
       .catch(this.error);
   }
 

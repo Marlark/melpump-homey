@@ -118,6 +118,7 @@ class HeatPumpState {
     await this.trackRuns(frequency, toBoolean(state.DefrostMode), heaters);
     await this.trackHeaters(heaters);
     await this.trackRoomTemperatures();
+    await this.trackFlowAndDeltaT(frequency !== null && frequency > 0, toBoolean(state.DefrostMode) === true);
     await this.checkHotWaterReady();
 
     // Threshold triggers; the run listeners check which thresholds were crossed.
@@ -275,6 +276,31 @@ class HeatPumpState {
     this.deviceFetches += 1;
   }
 
+  /**
+   * "No legionella run for N days": fires when the days since the last run reach a Flow's number
+   * (each Flow's run listener checks), and shows a timeline notification at the number of days
+   * in the settings. The last count is stored, so a restart doesn't fire it again. Nothing
+   * fires at the first check, or for a run MelPump never reported.
+   * @param {Date} last the last legionella run
+   */
+  async checkLegionellaAge(last) {
+    const days = Math.floor((Date.now() - last.getTime()) / 86400000);
+    if (days < 0) return;
+    const previous = this.getStoreValue('legionellaDays');
+    if (previous === days) return;
+    await this.setStoreValue('legionellaDays', days).catch(this.error);
+    // A new run makes the count start over (days < previous).
+    if (typeof previous !== 'number' || days < previous) return;
+
+    await this.driver.legionellaOverdueTrigger
+      .trigger(this, { days }, { previous, days })
+      .catch(this.error);
+    const notifyAfter = Number(this.getSetting('legionella_notify_days'));
+    if (notifyAfter > 0 && previous < notifyAfter && days >= notifyAfter) {
+      await this.notify('device.legionella_overdue', { days });
+    }
+  }
+
   async applyLegionella(lastLegionella) {
     if (!lastLegionella) return;
     const date = new Date(lastLegionella);
@@ -282,6 +308,8 @@ class HeatPumpState {
 
     const formatted = dateTimeInZone(date, this.deviceTimezone);
     await this.updateCapabilities({ melpump_last_legionella: formatted });
+
+    await this.checkLegionellaAge(date);
 
     const previous = this.getStoreValue('lastLegionella');
     if (previous === lastLegionella) return;

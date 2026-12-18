@@ -95,6 +95,30 @@ const HOT_WATER_READY_MARGIN = 1;
 
 const HOT_WATER_REARM = 5;
 
+// The alarm types MelPump reports (AlarmType in its API): each has a text in the user's language
+// (locales: alarm_type.<type>). Other types show MelPump's own label.
+const ALARM_TYPES = [
+  'short_cycling', 'booster_heater', 'device_offline', 'defrost', 'device_off', 'tank_temp', 'flow_temp',
+  'flow_temp_1', 'flow_temp_2', 'return_temp', 'return_temp_1', 'return_temp_2', 'indoor_temp_1',
+  'indoor_temp_2', 'outdoor_temp', 'flow_rate', 'cop', 'booster_heater_daily', 'energy_cost',
+];
+
+// "Flow rate low" and "Delta T outside range": the longest wait of a Flow (minutes).
+const HELD_MAX_MINUTES = 60;
+
+// Service reminders: the settings of each kind (the date of the last time and the interval in
+// months) and the notification shown when it is due.
+const SERVICE_KINDS = {
+  service: { last: 'last_service', months: 'service_interval_months', notification: 'device.service_due_service' },
+  filter: { last: 'last_filter_cleaning', months: 'filter_interval_months', notification: 'device.service_due_filter' },
+};
+
+// Days of daily energy and heat kept for the widget's bar chart (the longest range it shows).
+const DAY_HISTORY_DAYS = 30;
+
+// The widget's hot water boost button: minutes (the app ends it earlier when the water is ready).
+const WIDGET_BOOST_MINUTES = 60;
+
 // "Hot water boost" from a Flow: minutes allowed.
 const BOOST_MINUTES = { min: 5, max: 240 };
 
@@ -216,6 +240,7 @@ const CAPABILITY_GROUPS = {
     'melpump_compressor_hours_today', 'melpump_compressor_hours_yesterday', 'melpump_avg_run_minutes_today',
     'melpump_defrosts_today', 'melpump_defrost_minutes_today',
     'melpump_immersion_minutes_today', 'melpump_booster_minutes_today',
+    'melpump_immersion_minutes_yesterday', 'melpump_booster_minutes_yesterday',
   ],
   show_breakdown: [
     'melpump_cop_heating_yesterday', 'melpump_cop_hot_water_yesterday',
@@ -269,6 +294,8 @@ const WIDGET_ACTIONS = {
   saving_on: (device) => device.setSavingMode(true),
   saving_off: (device) => device.setSavingMode(false),
   acknowledge_alarms: (device) => device.acknowledgeAlarms(),
+  hot_water_boost_on: (device) => device.boostHotWater(WIDGET_BOOST_MINUTES),
+  hot_water_boost_off: (device) => device.setFunction('force_hot_water', false),
 };
 
 // Flow "Apply hot water preset" -> DeviceSettings field holding the tank temperature.
@@ -543,5 +570,5 @@ module.exports = {
   ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES, COST_CAPABILITIES,
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
   COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, TARGET_CAPABILITIES, TARGET_LIMITS,
-  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS,
+  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS, DAY_HISTORY_DAYS, ALARM_TYPES, HELD_MAX_MINUTES, SERVICE_KINDS,
 };

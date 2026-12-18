@@ -1,0 +1,517 @@
+<html>
+  <head>
+    <style>
+      /* Same accent and tiles as the MelPump status widget. */
+      :root {
+        --mp-accent: #00876A;
+        --mp-accent-soft: rgba(0, 135, 106, 0.14);
+        --mp-tile: rgba(0, 0, 0, 0.035);
+        --mp-hot-water: #C2417A;
+        --mp-legionella: #8E5CC8;
+        --mp-idle: #9A9AA0;
+        --mp-warning: #A86200;
+        --mp-critical: #C93A32;
+      }
+
+      .homey-dark-mode {
+        --mp-accent: #26A882;
+        --mp-accent-soft: rgba(38, 168, 130, 0.18);
+        --mp-tile: rgba(255, 255, 255, 0.05);
+        --mp-warning: #E0A03A;
+        --mp-critical: #EF6B63;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      #root {
+        display: flow-root;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .message {
+        padding: var(--homey-su-4) 0;
+      }
+
+      .banner {
+        display: flex;
+        align-items: center;
+        gap: var(--homey-su-2);
+        margin-bottom: var(--homey-su-2);
+        padding: var(--homey-su-2) var(--homey-su-3);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--mp-warning) 13%, transparent);
+        color: var(--homey-text-color);
+      }
+
+      .banner > .icon {
+        width: 16px;
+        height: 16px;
+        color: var(--mp-warning);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--homey-su-2);
+        margin-bottom: var(--homey-su-3);
+      }
+
+      .name {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      /* State: colored dot + words, so the state never relies on color alone. */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        max-width: 60%;
+        padding: 2px 10px 2px 8px;
+        border-radius: 999px;
+        background: var(--mp-tile);
+        color: var(--homey-text-color);
+      }
+
+      .pill .dot {
+        width: 8px;
+        height: 8px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--mp-state, var(--mp-idle));
+      }
+
+      .pill .text {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .hero {
+        display: flex;
+        align-items: baseline;
+        gap: var(--homey-su-2);
+      }
+
+      .temperature {
+        font-size: 48px;
+        line-height: 48px;
+        font-weight: var(--homey-font-weight-bold);
+        letter-spacing: -1px;
+        color: var(--homey-text-color);
+      }
+
+      .unit {
+        font-size: var(--homey-font-size-large);
+        font-weight: var(--homey-font-weight-regular);
+        color: var(--homey-text-color-light);
+      }
+
+      .label {
+        margin-top: var(--homey-su-1);
+        color: var(--homey-text-color-light);
+      }
+
+      /* Progress from cold water (20 °C) to the target temperature. */
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: var(--homey-su-2);
+        margin: var(--homey-su-3) 0;
+      }
+
+      .bar {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: color-mix(in srgb, var(--homey-text-color-light) 22%, transparent);
+        overflow: hidden;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--mp-hot-water);
+      }
+
+      .target {
+        color: var(--homey-text-color-light);
+        white-space: nowrap;
+      }
+
+      .facts {
+        display: grid;
+        gap: 2px;
+        color: var(--homey-text-color-light);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--homey-su-2);
+        margin-top: var(--homey-su-3);
+      }
+
+      .actions:empty {
+        display: none;
+      }
+
+      /* The first tap asks for confirmation, the second one sends. */
+      .btn {
+        padding: 5px 12px;
+        border: 1px solid color-mix(in srgb, var(--mp-accent) 45%, transparent);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--homey-text-color);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .btn.confirm {
+        border-color: var(--mp-accent);
+        background: var(--mp-accent);
+        color: #fff;
+      }
+
+      .btn.done {
+        border-color: var(--mp-accent);
+      }
+
+      .btn.failed {
+        border-color: var(--mp-critical);
+        color: var(--mp-critical);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .age {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: var(--homey-su-2);
+        color: var(--homey-text-color-light);
+      }
+
+      .age.stale {
+        color: var(--mp-warning);
+      }
+    </style>
+  </head>
+
+  <body class="homey-widget">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      </defs>
+    </svg>
+
+    <div id="root">
+      <div id="message" class="message homey-text-regular homey-text-align-center hidden"></div>
+
+      <div id="content" class="hidden">
+        <div id="warningBanner" class="banner homey-text-small hidden" role="status">
+          <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-warning"/></svg>
+          <div id="warningText"></div>
+        </div>
+
+        <div class="header">
+          <div id="name" class="name homey-text-bold"></div>
+          <div id="pill" class="pill homey-text-small"><span class="dot"></span><span id="state" class="text"></span></div>
+        </div>
+
+        <div class="hero">
+          <div id="tank" class="temperature">-</div>
+        </div>
+        <div class="label homey-text-small" data-label="widget.tank"></div>
+
+        <div id="progress" class="progress hidden">
+          <div class="bar"><span id="bar"></span></div>
+          <span id="target" class="target homey-text-small"></span>
+        </div>
+
+        <div id="facts" class="facts homey-text-small"></div>
+        <div id="actions" class="actions"></div>
+        <div id="age" class="age homey-text-small hidden"><span id="ageText"></span></div>
+      </div>
+    </div>
+
+    <script type="text/javascript">
+      // Updates come from the app right after each poll (realtime event "status"); until
+      // the first one arrives the widget asks every minute, then every 5 minutes as a backup.
+      const REFRESH_MS = 60 * 1000;
+      const BACKUP_REFRESH_MS = 5 * 60 * 1000;
+      const STALE_MS = 5 * 60 * 1000;
+      const CONFIRM_MS = 4000;
+      const COLD_WATER_C = 20;
+      // The hot water counts as ready this close to its target (the same as the app's).
+      const READY_MARGIN_C = 1;
+
+      let H = null;
+      let settings = {};
+      let lastStatus = null;
+      let clockOffset = 0;
+      let shownId = '';
+      let ready = false;
+      let lastHeight = 0;
+      let realtimeSeen = false;
+      // Button: action -> { state: confirm | working | done | failed, timer, error }
+      const pending = {};
+
+      function t(key, tokens) {
+        let text = H.__(key, tokens) || key;
+        for (const [name, value] of Object.entries(tokens || {})) {
+          text = text.split(`__${name}__`).join(String(value));
+        }
+        return text;
+      }
+
+      function clock(time) {
+        const d = new Date(time);
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function contentHeight() {
+        const style = getComputedStyle(document.body);
+        const content = document.getElementById('root').getBoundingClientRect().height;
+        return Math.ceil(content + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+      }
+
+      function fitHeight() {
+        if (!ready) return;
+        const height = contentHeight();
+        if (height !== lastHeight) {
+          lastHeight = height;
+          H.setHeight(height);
+        }
+      }
+
+      function showMessage(text) {
+        document.getElementById('content').classList.add('hidden');
+        const message = document.getElementById('message');
+        message.textContent = text;
+        message.classList.remove('hidden');
+      }
+
+      function isReady(status) {
+        return typeof status.tank === 'number' && typeof status.tankTarget === 'number'
+          && status.tank >= status.tankTarget - READY_MARGIN_C;
+      }
+
+      /** What the hot water is doing: heating, a legionella run, ready or idle. */
+      function hotWaterState(status) {
+        if (status.operationState === 'tank_water') return { text: t('widget.hw_state_heating'), color: '--mp-hot-water' };
+        if (status.operationState === 'legionella') return { text: t('widget.hw_state_legionella'), color: '--mp-legionella' };
+        if (isReady(status)) {
+          return { text: t('widget.hw_state_ready'), color: '--mp-accent' };
+        }
+        return { text: t('widget.hw_state_idle'), color: null };
+      }
+
+      function updateAge() {
+        const el = document.getElementById('age');
+        const at = lastStatus && lastStatus.updatedAt;
+        el.classList.toggle('hidden', !at);
+        if (!at) return;
+        const age = Math.max(Date.now() + clockOffset - at, 0);
+        const minutes = Math.floor(age / 60000);
+        const stale = age > Math.max(STALE_MS, 2.5 * ((lastStatus && lastStatus.pollIntervalMs) || 0));
+        el.classList.toggle('stale', stale);
+        let text;
+        if (stale) text = t('widget.stale', { minutes });
+        else if (minutes < 1) text = t('widget.updated_now');
+        else text = t('widget.updated_ago', { minutes });
+        document.getElementById('ageText').textContent = text;
+      }
+
+      function refreshButtons() {
+        for (const button of document.querySelectorAll('[data-action]')) {
+          const p = pending[button.dataset.action];
+          const state = p ? p.state : null;
+          button.textContent = state ? t(`widget.${state}`) : button.dataset.text;
+          button.className = `btn homey-text-small${state ? ` ${state}` : ''}`;
+          button.disabled = state === 'working';
+          button.title = p && p.error ? p.error : '';
+        }
+        fitHeight();
+      }
+
+      function setPending(action, state, ms, error) {
+        if (pending[action]) clearTimeout(pending[action].timer);
+        pending[action] = { state, error };
+        if (ms) {
+          pending[action].timer = setTimeout(() => {
+            delete pending[action];
+            refreshButtons();
+          }, ms);
+        }
+        refreshButtons();
+      }
+
+      async function runAction(action) {
+        setPending(action, 'working');
+        try {
+          const status = await H.api('POST', '/action', { device: shownId, action });
+          if (status) show(status);
+          // The button may have changed (Boost -> Stop): show "Done" on the one that is there now.
+          const shown = document.querySelector('[data-action]');
+          setPending(shown ? shown.dataset.action : action, 'done', 2000);
+        } catch (err) {
+          setPending(action, 'failed', 4000, err && err.message ? err.message : String(err));
+        }
+      }
+
+      function onButton(action) {
+        const p = pending[action];
+        if (p && p.state === 'confirm') runAction(action);
+        else if (!p) setPending(action, 'confirm', CONFIRM_MS);
+      }
+
+      function renderActions(status) {
+        const list = [];
+        // No boost to offer when the water is ready: the app would end it again at once.
+        const boosting = Boolean(status.boost && status.boost.on);
+        if (settings.button_boost !== false && status.canWrite && status.available && (boosting || !isReady(status))) {
+          list.push(boosting ? 'hot_water_boost_off' : 'hot_water_boost_on');
+        }
+        // Rebuilt only when the button changes, so a pending confirmation survives updates.
+        const container = document.getElementById('actions');
+        const key = list.join(',');
+        if (container.dataset.key !== key) {
+          container.dataset.key = key;
+          container.textContent = '';
+          for (const action of list) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.action = action;
+            button.dataset.text = t(`widget.action_${action}`);
+            button.addEventListener('click', () => onButton(action));
+            container.appendChild(button);
+          }
+        }
+        refreshButtons();
+      }
+
+      function render(status) {
+        if (!status || status.deviceRemoved) {
+          showMessage(t(status ? 'widget.device_removed' : 'widget.no_device'));
+          return;
+        }
+        document.getElementById('message').classList.add('hidden');
+        document.getElementById('content').classList.remove('hidden');
+        document.getElementById('name').textContent = status.name;
+
+        const warning = status.available ? status.warning : (status.unavailableMessage || t('widget.unavailable'));
+        document.getElementById('warningBanner').classList.toggle('hidden', !warning);
+        document.getElementById('warningText').textContent = warning || '';
+
+        const state = status.available ? hotWaterState(status) : { text: t('widget.unavailable'), color: null };
+        document.getElementById('state').textContent = state.text;
+        document.getElementById('pill').style.setProperty('--mp-state', state.color ? `var(${state.color})` : 'var(--mp-idle)');
+
+        const tank = document.getElementById('tank');
+        tank.textContent = typeof status.tank === 'number' ? status.tank.toFixed(1) : '-';
+        if (typeof status.tank === 'number') {
+          const unit = document.createElement('span');
+          unit.className = 'unit';
+          unit.textContent = ' °C';
+          tank.appendChild(unit);
+        }
+
+        const known = typeof status.tank === 'number' && typeof status.tankTarget === 'number' && status.tankTarget > COLD_WATER_C;
+        document.getElementById('progress').classList.toggle('hidden', !known);
+        if (known) {
+          const share = Math.min(Math.max((status.tank - COLD_WATER_C) / (status.tankTarget - COLD_WATER_C), 0), 1);
+          document.getElementById('bar').style.width = `${Math.round(share * 100)}%`;
+          document.getElementById('target').textContent = t('widget.tank_target', { target: status.tankTarget.toFixed(0) });
+        }
+
+        const facts = document.getElementById('facts');
+        facts.textContent = '';
+        const lines = [];
+        if (status.boost && status.boost.on && status.boost.until) lines.push(t('widget.hw_boost_until', { time: clock(status.boost.until) }));
+        if (status.lastLegionella) lines.push(t('widget.hw_last_legionella', { time: status.lastLegionella }));
+        for (const line of lines) {
+          const el = document.createElement('div');
+          el.textContent = line;
+          facts.appendChild(el);
+        }
+
+        renderActions(status);
+        updateAge();
+        fitHeight();
+      }
+
+      function show(status) {
+        lastStatus = status;
+        if (status) {
+          shownId = status.deviceId;
+          if (typeof status.serverTime === 'number') clockOffset = status.serverTime - Date.now();
+        }
+        render(status);
+      }
+
+      function refresh() {
+        const deviceId = settings.device && settings.device.id ? settings.device.id : '';
+        return H.api('GET', `/?device=${encodeURIComponent(deviceId)}`, {})
+          .then(show)
+          .catch(() => {
+            // Keep showing the last values (their age turns into a warning).
+            if (!lastStatus) showMessage(t('widget.error'));
+          })
+          .finally(() => {
+            if (!ready) {
+              ready = true;
+              lastHeight = contentHeight();
+              H.ready({ height: lastHeight });
+            } else {
+              fitHeight();
+            }
+          });
+      }
+
+      function scheduleRefresh() {
+        setTimeout(() => refresh().finally(scheduleRefresh), realtimeSeen ? BACKUP_REFRESH_MS : REFRESH_MS);
+      }
+
+      function onHomeyReady(Homey) {
+        H = Homey;
+        settings = Homey.getSettings() || {};
+        for (const el of document.querySelectorAll('[data-label]')) {
+          el.textContent = t(el.dataset.label);
+        }
+
+        if (typeof Homey.on === 'function') {
+          Homey.on('status', (status) => {
+            if (!status || status.deviceId !== shownId) return;
+            realtimeSeen = true;
+            show(status);
+          });
+        }
+        if (typeof ResizeObserver === 'function') {
+          new ResizeObserver(() => fitHeight()).observe(document.getElementById('root'));
+        }
+
+        setInterval(updateAge, 30 * 1000);
+        refresh().finally(scheduleRefresh);
+
+        // A phone that has slept stops the timers: read at once when the widget is seen again.
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden || !ready) return;
+          updateAge();
+          refresh();
+        });
+      }
+    </script>
+  </body>
+</html>

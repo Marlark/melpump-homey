@@ -9,13 +9,36 @@ All notable changes to MelPump for Homey are documented here. The format is base
 
 ### Added
 
+- New Flow triggers for early signs of trouble: *Flow rate has been too low* and *Delta T outside range*
+  (both for a number of minutes, counted only while the compressor runs and there is no defrost),
+  *Number of defrosts today reaches*, *Defrost time today reaches* and *No legionella run for a
+  number of days*. New condition *Flow rate is below*.
+- Setting *Notify when no legionella run for … days* (0 = off).
+- Service reminders: dates and intervals for service and filter cleaning (new settings group), the
+  trigger *Service or filter cleaning is due*, a timeline notification and the action
+  *Mark service done today*. The app makes no requests to MelPump for this.
+- New capabilities *Immersion heater yesterday* and *Booster heater yesterday* (minutes), shown with the
+  other run statistics. MelPump only reports if a heater is on or off, so this is time, not energy.
+- Dashboard widget *MelPump status*: a bar chart of the energy used each day, for the last 7 or 30 days
+  (new setting *Show the last days*). The history starts when the app is updated and fills one day at
+  a time; it costs no extra requests.
+- Dashboard widget *MelPump status*: tap the red alarm row to see the latest five alarms with their time.
+- New dashboard widget *MelPump hot water*: tank temperature with a bar to the target, what the hot
+  water is doing, the last legionella run and a *Boost hot water* button (60 minutes, ended earlier
+  when the water is ready).
 - Setting *How often to read live values* (every minute, 2 or 5 minutes) for those who share the
   limit of 100 requests per hour with other systems. Every minute is still the default.
 
 ### Changed
 
+- Alarm types are shown in the language of the Homey (for example in the alarm trigger, the
+  notification, the diagnostics and the widget). MelPump's own message stays as the detail.
+- Both widgets read again at once when they are seen again after the phone has slept, instead of
+  showing old values until the next refresh.
 - An energy or alarm check that has no request budget left is tried again at the next poll, not
   an hour later, so yesterday's statistics, cost and COP are not delayed.
+- The app settings page now has a dark mode: it follows the device's light or dark setting
+  (before, it was a white page also in dark mode).
 - The app images are about 75 % smaller (the app is 1.7 MB instead of 3.9 MB).
 
 ## [1.3.0] - 2026-12-09

@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Booster heater on yesterday",
+    "nl": "Bijverwarming aan gisteren",
+    "sv": "Tillskottsvärme på igår",
+    "de": "Zusatzheizung an gestern",
+    "da": "Tilskudsvarme tændt i går",
+    "no": "Tilleggsvarme på i går"
+  },
+  "units": {
+    "en": "min"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/heater.svg"
+}

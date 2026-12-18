@@ -160,6 +160,24 @@ function isEstimated(items) {
   return items.some((item) => item && item.isEstimation === true);
 }
 
+// Whether a string is a real calendar date, YYYY-MM-DD.
+function isValidDate(text) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text));
+  if (!match) return false;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.toISOString().slice(0, 10) === text;
+}
+
+// Adds whole months to a YYYY-MM-DD string; a day that the month doesn't have (31 Jan + 1
+// month) becomes the month's last day.
+function addMonths(isoDate, months) {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const target = new Date(Date.UTC(year, month - 1 + months, 1));
+  const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(day, lastDay));
+  return target.toISOString().slice(0, 10);
+}
+
 // Shifts a YYYY-MM-DD string by a number of days.
 function shiftDate(isoDate, days) {
   const d = new Date(`${isoDate}T00:00:00Z`);
@@ -169,5 +187,5 @@ function shiftDate(isoDate, days) {
 
 module.exports = {
   sensor, difference, toNumber, toBoolean, toWatt, round, sum, ratio, withinDeadband, averageRunMinutes,
-  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median,
+  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median, isValidDate, addMonths,
 };

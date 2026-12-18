@@ -2,9 +2,35 @@
 
 const {
   FLOW_ARGS_TTL_MS, MAX_INTEGRATION_GAP_MS, HOT_WATER_READY_MARGIN, HOT_WATER_REARM,
-  ROOM_DEVIATION_MAX_MINUTES, ROOM_HISTORY_MS, FUNCTION_SETTINGS, ZONE_MODE_CAPABILITIES,
+  ROOM_DEVIATION_MAX_MINUTES, ROOM_HISTORY_MS, FUNCTION_SETTINGS, ZONE_MODE_CAPABILITIES, HELD_MAX_MINUTES,
 } = require('./constants');
 const { round } = require('./helpers');
+
+/**
+ * Whether the readings have all been beyond a limit for a number of minutes, counted at the
+ * newest reading and not already so at the one before: true once per episode.
+ * @param {Array<[number, number]>} history [time, value], oldest first
+ * @param {number} minutes how long (at most HELD_MAX_MINUTES)
+ * @param {(value: number) => boolean} beyond
+ */
+function heldReached(history, minutes, beyond) {
+  if (!history.length) return false;
+  const span = Math.min(minutes, HELD_MAX_MINUTES) * 60000;
+  // Whether every reading in the window ending at history[end] is beyond the limit, and the
+  // readings go back that far.
+  const holdsAt = (end) => {
+    // The reading that was current at the start of the window counts too: the readings are never
+    // exactly one interval apart, so one a little before or after the start covers it.
+    const from = history[end][0] - span + 30000;
+    for (let i = end; i >= 0; i -= 1) {
+      if (!beyond(history[i][1])) return false;
+      if (history[i][0] <= from) return true;
+    }
+    return false; // the readings don't go back that far
+  };
+  const last = history.length - 1;
+  return holdsAt(last) && !(last > 0 && holdsAt(last - 1));
+}
 
 /**
  * Flow triggers that need history or the Flows' own arguments, and Flow conditions.
@@ -129,6 +155,68 @@ class HeatPumpFlows {
         .trigger(this, { temperature: room, target, deviation: round(room - target, 1) }, state)
         .catch(this.error);
     }
+  }
+
+  /**
+   * "Flow rate low" and "Delta T outside range": keeps the readings of the last hour and fires
+   * every reading when one of the Flows using the trigger might match (each Flow's run listener
+   * checks its own limit and time). Only readings while the compressor runs and there is no
+   * defrost count: the flow is 0 and Delta T negative whenever the heat pump stops or defrosts.
+   * @param {boolean} running compressor frequency above 0
+   * @param {boolean} defrost
+   */
+  async trackFlowAndDeltaT(running, defrost) {
+    const now = Date.now();
+    const valid = running && !defrost;
+    const series = [
+      ['flowHistory', 'melpump_flow_rate', 'flowRateLowTrigger', 'flow_rate'],
+      ['deltaTHistory', 'melpump_delta_t', 'deltaTOutOfRangeTrigger', 'delta_t'],
+    ];
+    for (const [historyKey, capability, trigger, token] of series) {
+      const value = valid && this.hasCapability(capability) ? this.getCapabilityValue(capability) : null;
+      const window = HELD_MAX_MINUTES * 60000 + 2 * this.maxGapMs();
+      const readings = this[historyKey].filter(([time]) => time > now - window);
+      const last = readings[readings.length - 1];
+      // A gap, a stopped compressor or a defrost starts over.
+      this[historyKey] = value === null || (last && now - last[0] > this.maxGapMs()) ? [] : readings;
+      if (value === null) continue;
+      this[historyKey].push([now, value]);
+
+      const state = { history: this[historyKey] };
+      const limit = trigger === 'flowRateLowTrigger' ? this.flowLowReached : this.deltaTOutOfRangeReached;
+      if (!await this.anyFlowMatches(trigger, (args) => limit.call(this, args, state))) continue;
+      await this.driver[trigger].trigger(this, { [token]: value }, state).catch(this.error);
+    }
+  }
+
+  /**
+   * Run listener of "Flow rate low": true once, when the flow has been below the Flow's limit
+   * for its number of minutes.
+   * @param {{ flow: number, minutes: number }} args
+   * @param {{ history: Array<[number, number]> }} state
+   */
+  flowLowReached({ flow, minutes }, state) {
+    return heldReached(state.history, minutes, (value) => value < flow);
+  }
+
+  /**
+   * Run listener of "Delta T outside range": true once, when Delta T has been beyond the
+   * Flow's limit for its number of minutes.
+   * @param {{ direction: string, degrees: number, minutes: number }} args
+   * @param {{ history: Array<[number, number]> }} state
+   */
+  deltaTOutOfRangeReached({ direction, degrees, minutes }, state) {
+    const beyond = direction === 'below' ? (value) => value < degrees : (value) => value > degrees;
+    return heldReached(state.history, minutes, beyond);
+  }
+
+  /**
+   * Used by the "Flow rate is below" Flow condition.
+   * @param {number} flow l/min
+   */
+  isFlowRateBelow(flow) {
+    const value = this.hasCapability('melpump_flow_rate') ? this.getCapabilityValue('melpump_flow_rate') : null;
+    return value !== null && value < flow;
   }
 
   /**

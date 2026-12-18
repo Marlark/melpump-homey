@@ -170,6 +170,12 @@ These figures are measured by the app from the live readings, because MelPump's 
 | New MelPump alarm (e.g. short cycling, low COP, device offline) | Alarm id, type, name, message, measured value |
 | New MelPump alarm of a chosen type (18 types, e.g. short cycling, low COP, hot water temperature, energy cost) | Alarm id, message, measured value |
 | Legionella run completed | Time |
+| No legionella run for *x* days (fires once when the number is reached) | Days |
+| Number of defrosts today reaches *x* | Count |
+| Defrost time today reaches *x* minutes | Minutes |
+| Flow rate has been below *x* l/min for *y* minutes (only counted while the compressor runs and no defrost) | Flow rate |
+| Delta T (flow minus return) has been below / above *x* °C for *y* minutes (same rules) | Delta T |
+| Service or filter cleaning is due (*any / service / filter*) | Kind, due date |
 | Yesterday's statistics are ready (once a day, when MelPump has the final figures) | Date, energy, heat, COP, compressor starts and hours, outdoor temperature, cost. Starts and hours are −1 when unknown; outdoor temperature and cost are −999 |
 | Heating COP was at least *x* % lower than normal | COP, normal COP, percent below, outdoor temperature |
 | The heat pump has been offline for *x* minutes (according to MelPump, checked every 5 minutes) | Minutes offline |
@@ -194,6 +200,7 @@ Homey's standard cards for the system capabilities (temperatures, target tempera
 - Hot water is / isn't ready (within 1 °C of its target)
 - Is / isn't defrosting
 - Immersion heater / booster heater is / isn't on
+- Flow rate is / isn't below *x* l/min
 
 ### Actions (Then…)
 
@@ -279,20 +286,25 @@ Add the **MelPump status** widget to a Homey dashboard to see a heat pump at a g
 - **COP** now and yesterday, and what the heat pump is doing.
 - **Power graph** for the last hour or the last 24 hours (switch with *1 h / 24 h*; touch or hover to read a moment). After the app starts, the hour graph fills within an hour; the day graph is filled from midnight with MelPump's history and continues from there.
 - **Today:** energy used, heat produced, COP and compressor starts.
+- **Last days:** a bar for the energy used each day, for the last 7 or 30 days (switch with *7 days / 30 days*; touch or hover to read a day with its COP). A day MelPump has not reported yet is paler. The history starts when the app is updated, one day at a time, and costs no extra requests.
 - **Temperatures:** outdoor, room and hot water (with a bar from cold water to the target temperature), and heat output.
 - **Modes** that are running: saving, solar, night, summer eco, defrost.
-- **Warnings and alarms:** a yellow bar when the heat pump is offline, the subscription is inactive or there is no data; a red bar with unacknowledged alarms and the latest one, with an *Acknowledge* button.
+- **Warnings and alarms:** a yellow bar when the heat pump is offline, the subscription is inactive or there is no data; a red bar with unacknowledged alarms and the latest one, with an *Acknowledge* button. Tap the red bar to see the latest five alarms with their time.
 - **Data age:** "Updated 2 min ago", turning into a warning when there has been no new data for over 5 minutes.
 
-The widget updates right after each poll (every minute), so it shows the same as the device.
+The widget updates right after each poll (every minute), so it shows the same as the device, and reads again at once when you look at the dashboard again after the phone has slept.
 
-**Widget settings:** the heat pump (with only one you can leave it empty), *Full* or *Compact* layout (header, COP and power, warnings, modes and buttons), and whether to show today's figures and the temperatures.
+**Widget settings:** the heat pump (with only one you can leave it empty), *Full* or *Compact* layout (header, COP and power, warnings, modes and buttons), and whether to show today's figures, the last days and the temperatures.
 
 **Quick buttons** (off by default): hot water *Hot* / *Comfort* (the temperatures set in MelPump), solar mode for 1 hour, and saving mode on / off. Tap once, then again within 4 seconds to confirm. Buttons need a token with write access and are hidden without it.
 
 | Light | Dark |
 |---|---|
 | ![Widget, light](widgets/status/preview-light.png) | ![Widget, dark](widgets/status/preview-dark.png) |
+
+### Hot water widget
+
+The **MelPump hot water** widget is a small widget for the hot water only: the tank temperature with a bar to the target, what the hot water is doing (heating, a legionella run, ready or not heating), when the last legionella run was, and a *Boost hot water* button. The button forces hot water for up to 60 minutes and the app ends the boost earlier when the water is ready; tap once, then again within 4 seconds to confirm. The button needs a token with write access and can be switched off in the widget settings. It is not shown when the water is already ready, and it only knows about a boost started from this widget or a Flow: MelPump doesn't report the forced hot water switch, so a force switched on elsewhere isn't shown. The widget takes a heat pump in its settings, like the status widget.
 
 ## Homey Energy
 
@@ -309,7 +321,8 @@ The meter never goes backwards, as Homey Energy requires. If the estimate for a 
 ## Device settings
 
 - **Shown on the device:** hide groups of values you don't need: toggles, saving / solar mode statistics, compressor and defrost statistics, heating and hot water separately, month and year, and alarm details. Compressor and defrost statistics and heating and hot water separately are off by default for newly added heat pumps. Hidden values are removed from the device, including their Insights history, and come back (filled at the next update) when you turn the group on again.
-- **Notifications:** turn Homey timeline notifications for new MelPump alarms (on by default) and for saving mode and solar mode starting / stopping (off by default) on or off.
+- **Notifications:** turn Homey timeline notifications for new MelPump alarms (on by default) and for saving mode and solar mode starting / stopping (off by default) on or off, and get a notification when there has been no legionella run for a number of days (0 = off).
+- **Service and filter:** enter the date of the last service and of the last filter cleaning (YYYY-MM-DD) and an interval in months (0 = off). The app shows a notification and fires the trigger *Service or filter cleaning is due* once per due date. The Flow action *Mark service done today* sets the date to today. No requests to MelPump are used for this.
 - **Night mode and summer eco (from MelPump):** read-only: when night mode runs and its temperatures, and the summer eco schedule.
 - **Solar mode (from MelPump):** read-only: the maximum hours of solar mode per day, the preferred hour, the temperatures solar mode raises hot water and the zones to, and the solar panel power configured in MelPump.
 - **Installation (from MelPump):** read-only information about the heat pump: model, serial number, heating power, heated area, heat distribution (radiators / underfloor) and connection type.
@@ -389,7 +402,7 @@ The app uses [Homey Compose](https://apps.developer.homey.app/advanced/homey-com
 | Driver (class, capabilities, pairing) | `drivers/heatpump/driver.compose.json` |
 | Device settings | `drivers/heatpump/driver.settings.compose.json` |
 | Flow cards (the device argument is added automatically) | `drivers/heatpump/driver.flow.compose.json` |
-| Dashboard widget | `widgets/status/widget.compose.json` |
+| Dashboard widgets | `widgets/status/widget.compose.json`, `widgets/hotwater/widget.compose.json` |
 | App settings page and its Web API | `settings/index.html`, `api.js` (endpoints in `.homeycompose/app.json` → `api`) |
 
 `homey app build`, `homey app run`, `homey app install` and `homey app validate` regenerate `app.json`.
