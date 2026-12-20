@@ -46,5 +46,13 @@
     "de": "Neu: Stromkosten (Preis per Flow-Aktion setzen), Tagesstatistik mit einem Trigger für gestern, Heiz-COP im Vergleich zum Normalwert, Trigger für Verbindungsverlust und Wiederverbindung, eine vorübergehende Änderung der Raumtemperatur und ein Änderungsverlauf auf der Einstellungsseite. Neues App-Symbol und ein Foto der Wärmepumpe.",
     "da": "Nyt: elomkostning (angiv prisen med en Flow-handling), dagsstatistik med en trigger for i går, varme-COP sammenlignet med normalt, triggere ved tabt og genoprettet forbindelse, en midlertidig ændring af rumtemperaturen og en ændringshistorik på indstillingssiden. Nyt appikon og et foto af varmepumpen.",
     "no": "Nytt: strømkostnad (angi prisen med en Flow-handling), dagsstatistikk med en trigger for i går, varme-COP sammenlignet med normalt, triggere ved tapt og gjenopprettet forbindelse, en midlertidig endring av romtemperaturen og en endringshistorikk på innstillingssiden. Nytt appikon og et bilde av varmepumpen."
+  },
+  "1.4.0": {
+    "en": "New: eight small dashboard widgets, a 30-day energy chart, Flow cards for low flow, Delta T, defrosts, legionella and service, quiet mode until a time, a poll interval setting and dark settings page. Alarm names now follow Homey’s language.",
+    "nl": "Nieuw: acht kleine dashboardwidgets, een energiegrafiek van 30 dagen, Flow-kaarten voor lage flow, Delta T, ontdooiingen, legionella en service, stille modus tot een tijd, een instelling voor het uitleesinterval en een donkere instellingenpagina. Alarmnamen volgen nu de taal van Homey.",
+    "sv": "Nytt: åtta små widgetar, energidiagram för 30 dagar, Flow-kort för lågt flöde, Delta T, avfrostningar, legionella och service, tyst läge till en tid, inställning för hämtningsintervall och mörk inställningssida. Larmens namn visas nu på Homeys språk.",
+    "de": "Neu: acht kleine Dashboard-Widgets, ein Energiediagramm über 30 Tage, Flow-Karten für niedrigen Durchfluss, Delta T, Abtauvorgänge, Legionellen und Service, Leisemodus bis zu einer Uhrzeit, ein Abfrageintervall und eine dunkle Einstellungsseite. Alarmnamen folgen jetzt der Sprache von Homey.",
+    "da": "Nyt: otte små widgets, energidiagram over 30 dage, Flow-kort for lavt flow, Delta T, afrimninger, legionella og service, stille tilstand til et tidspunkt, indstilling for hentningsinterval og mørk indstillingsside. Alarmnavne vises nu på Homeys sprog.",
+    "no": "Nytt: åtte små widgeter, energidiagram for 30 dager, Flow-kort for lav gjennomstrømning, Delta T, avisinger, legionella og service, stillemodus til et tidspunkt, innstilling for hentintervall og mørk innstillingsside. Alarmnavn vises nå på Homeys språk."
   }
 }

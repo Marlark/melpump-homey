@@ -5,10 +5,12 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
-## [Unreleased]
+## [1.4.0] - 2026-12-20
 
 ### Added
 
+- Flow action *Turn on quiet mode until a time*: the app switches quiet mode off again, for example
+  in the morning.
 - Seven new dashboard widgets: *MelPump cost*, *zones* (with − / + for the target temperature),
   *control* (Home / Away, saving mode, quiet mode, end holiday mode), *efficiency* (COP against normal and a
   14-day chart), *health* (flow, Delta T, defrosts, legionella and service dates), *alarms* (with
@@ -155,7 +157,7 @@ All notable changes to MelPump for Homey are documented here. The format is base
   statistics, alarms, a dashboard widget and Flow cards to control the heat pump through MelPump,
   in English, Dutch, Swedish, German, Danish and Norwegian.
 
-[Unreleased]: https://github.com/Marlark/melpump-homey/compare/001a0c8...HEAD
+[1.4.0]: https://github.com/Marlark/melpump-homey/compare/001a0c8...HEAD
 [1.3.0]: https://github.com/Marlark/melpump-homey/compare/5d7f172...001a0c8
 [1.2.1]: https://github.com/Marlark/melpump-homey/compare/91f1b54...5d7f172
 [1.2.0]: https://github.com/Marlark/melpump-homey/compare/16f20a5...91f1b54

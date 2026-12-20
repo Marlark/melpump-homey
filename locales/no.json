@@ -48,6 +48,7 @@
     "update_failed": "Kunne ikke oppdatere varmepumpen: __message__",
     "boost_end_failed": "__name__: varmtvannsboost kunne ikke slås av. Slå den av i MelPump.",
     "holiday_end_failed": "__name__: feriemodus kunne ikke slås av. Slå den av i MelPump.",
+    "quiet_end_failed": "__name__: stillemodus kunne ikke slås av. Slå den av i MelPump.",
     "invalid_mode": "Ukjent MelPump-modus: __mode__",
     "invalid_function": "Ukjent MelPump-funksjon: __fn__",
     "invalid_solar_minutes": "Solmodus må vare mellom 1 og 1440 minutter.",

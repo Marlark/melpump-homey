@@ -146,6 +146,7 @@ class HeatPumpDriver extends Homey.Driver {
       set_saving_mode: ({ device, state }) => device.setSavingMode(state === 'on'),
       force_solar_mode: ({ device, minutes }) => device.forceSolarMode(minutes),
       force_solar_until: ({ device, time }) => device.forceSolarUntil(time),
+      quiet_until: ({ device, time }) => device.turnOnQuietUntil(time),
       clear_solar_mode: ({ device }) => device.clearSolarMode(),
       set_hot_water_temperature: ({ device, temperature }) => device.setHotWaterTemperature(temperature),
       apply_preset: ({ device, preset }) => device.applyPreset(preset),

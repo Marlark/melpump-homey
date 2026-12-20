@@ -70,6 +70,7 @@ class HeatPumpDevice extends Homey.Device {
     // Timestamps until which a hot water boost / holiday mode set from Homey runs, or null.
     this.boostUntil = this.getStoreValue('boostUntil') || null;
     this.holidayUntil = this.getStoreValue('holidayUntil') || null;
+    this.quietUntil = this.getStoreValue('quietUntil') || null;
     // Zone -> { original, applied, until } of a temporary temperature change.
     this.temperatureAdjustments = this.getStoreValue('temperatureAdjustments') || {};
     // Zone -> the last change of its target temperature in progress, see inZoneOrder.

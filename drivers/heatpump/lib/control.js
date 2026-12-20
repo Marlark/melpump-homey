@@ -105,6 +105,7 @@ class HeatPumpControl {
     // Switched off by hand (or by a Flow): a timed end set from Homey no longer applies.
     if (!on && fn === 'force_hot_water') await this.setBoostUntil(null);
     if (!on && fn === 'holiday') await this.setHolidayUntil(null);
+    if (!on && fn === 'quiet') await this.setQuietUntil(null);
 
     // Reflect the change right away; the next poll fetches the device to confirm it
     // (and to update e.g. saving / night mode if MelPump starts or stops it at once).
@@ -151,6 +152,43 @@ class HeatPumpControl {
   }
 
   /**
+   * Used by the "Turn on quiet mode until a time" Flow action; the app switches it off again.
+   * @param {string} time "HH:mm" in the heat pump's time zone
+   */
+  async turnOnQuietUntil(time) {
+    const until = this.nextTimeOfDay(time);
+    await this.setFunction('quiet', true);
+    await this.setQuietUntil(until);
+  }
+
+  /**
+   * @param {number|null} until
+   */
+  async setQuietUntil(until) {
+    this.quietUntil = until;
+    await this.setStoreValue('quietUntil', until).catch(this.error);
+  }
+
+  /**
+   * The next time the clock in the heat pump's time zone shows `time`: today, or tomorrow
+   * when that has passed (or is now).
+   * @param {string} time "HH:mm"
+   * @returns {number} timestamp
+   */
+  nextTimeOfDay(time) {
+    const match = /^(\d{1,2}):(\d{2})$/.exec(String(time || '').trim());
+    const target = match ? Number(match[1]) * 60 + Number(match[2]) : NaN;
+    if (!(target >= 0 && target < 1440)) {
+      throw new Error(this.homey.__('device.invalid_time', { time }));
+    }
+    // Counted between real moments, so a daylight saving change in between is included.
+    const clock = `${match[1].padStart(2, '0')}:${match[2]}`;
+    const today = dateInZone(new Date(), this.deviceTimezone);
+    const until = zonedTime(today, clock, this.deviceTimezone);
+    return until > Date.now() ? until : zonedTime(shiftDate(today, 1), clock, this.deviceTimezone);
+  }
+
+  /**
    * @param {number|null} until
    */
   async setBoostUntil(until) {
@@ -175,7 +213,7 @@ class HeatPumpControl {
 
   /**
    * Runs every poll: switches off a hot water boost whose time is up or whose hot water
-   * is ready, and holiday mode at its end time. If MelPump doesn't accept it, the next
+   * is ready, and holiday mode and quiet mode at their end times. If MelPump doesn't accept it, the next
    * poll tries again (see endTimedFunction).
    */
   async endTimedFunctions() {
@@ -187,6 +225,10 @@ class HeatPumpControl {
     if (this.holidayUntil && now >= this.holidayUntil) {
       this.log('Holiday mode end time reached');
       await this.endTimedFunction('holiday', 'device.holiday_end_failed', () => this.setHolidayUntil(null));
+    }
+    if (this.quietUntil && now >= this.quietUntil) {
+      this.log('Quiet mode end time reached');
+      await this.endTimedFunction('quiet', 'device.quiet_end_failed', () => this.setQuietUntil(null));
     }
     await this.endTemperatureAdjustments();
   }
@@ -444,17 +486,7 @@ class HeatPumpControl {
    * @param {string} time "HH:mm" in the heat pump's time zone
    */
   async forceSolarUntil(time) {
-    const match = /^(\d{1,2}):(\d{2})$/.exec(String(time || '').trim());
-    const target = match ? Number(match[1]) * 60 + Number(match[2]) : NaN;
-    if (!(target >= 0 && target < 1440)) {
-      throw new Error(this.homey.__('device.invalid_time', { time }));
-    }
-    // Counted between real moments, so a daylight saving change in between is included.
-    const clock = `${match[1].padStart(2, '0')}:${match[2]}`;
-    const today = dateInZone(new Date(), this.deviceTimezone);
-    let until = zonedTime(today, clock, this.deviceTimezone);
-    // A time that has passed today (or is now) means tomorrow.
-    if (until <= Date.now()) until = zonedTime(shiftDate(today, 1), clock, this.deviceTimezone);
+    const until = this.nextTimeOfDay(time);
     await this.forceSolarMode(Math.max(1, Math.round((until - Date.now()) / 60000)));
   }
 

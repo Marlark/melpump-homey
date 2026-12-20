@@ -217,6 +217,7 @@ Homey's standard cards for the system capabilities (temperatures, target tempera
 | Apply hot water preset | Eco, Comfort or Hot, using the tank temperatures configured in MelPump |
 | Boost hot water for at most *x* minutes | Forced hot water, switched off again by the app when the hot water is ready or the time is up (5–240 minutes) |
 | Turn on holiday mode until *date* at *time* | The app switches holiday mode off at that moment, in the heat pump's time zone. Switching holiday mode off earlier cancels it. |
+| Turn on quiet mode until a time | Quiet mode on; the app switches it off at that time (heat pump's time zone; a passed time means tomorrow). |
 | Raise or lower the zone *1/2* temperature by *x* °C for *y* hours | ±0.5–5 °C for 0.5–48 hours, within 10–30 °C. The app sets the temperature back afterwards (see [Good to know](#good-to-know)) |
 | Set the electricity price to *x* per kWh | For the cost values; negative prices are allowed. Run it every time the price changes |
 | Adjust heat curve | Shift the online heat curve −10 to +10 for zone 1 or 2 |
@@ -351,7 +352,7 @@ The meter never goes backwards, as Homey Energy requires. If the estimate for a 
 - **Status:** working, a warning (offline, subscription, no data) or unavailable, with the reason.
 - **Token:** whether the token works, is read only, was rejected (use **Repair**), has no access to the heat pump, or the MelPump subscription isn't active. Heat pumps added with the same token show the same token number; the token itself is never shown.
 - **Requests and errors:** last data from MelPump, last update, requests to melpump.com in the last hour (of the app's 90), failed polls in a row, a rate limit pause and the last error.
-- **Ends automatically:** a hot water boost, holiday mode or forced solar mode the app will switch off, and temporary temperature changes it will set back.
+- **Ends automatically:** a hot water boost, holiday mode, quiet mode or forced solar mode the app will switch off, and temporary temperature changes it will set back.
 - **Changes:** every change the app has sent to MelPump (time, content, accepted or failed) and every new zone mode MelPump reported. Useful when something changes your heat pump and you want to know whether the app sent anything just before. The page shows the 20 latest; the diagnostics text has the latest 100 per heat pump. They are kept across restarts.
 - **Alarms:** how many in the last 7 and 90 days, and the 10 latest with time, text and whether they were acknowledged. MelPump only lists today's alarms, so the app keeps its own history (90 days, at most 300 alarms per heat pump) from the moment it is installed.
 - **Diagnostics:** all of this as text, in English, with a **Copy diagnostics** button, to add to a bug report. It contains no API token.
