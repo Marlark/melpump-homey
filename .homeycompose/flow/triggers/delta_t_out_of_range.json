@@ -1,0 +1,131 @@
+{
+  "id": "delta_t_out_of_range",
+  "title": {
+    "en": "Delta T outside range",
+    "nl": "Delta T buiten bereik",
+    "sv": "Delta T utanför intervallet",
+    "de": "Delta T außerhalb des Bereichs",
+    "da": "Delta T uden for intervallet",
+    "no": "Delta T utenfor området"
+  },
+  "titleFormatted": {
+    "en": "Delta T is [[direction]] [[degrees]] °C for [[minutes]] minutes",
+    "nl": "Delta T is [[minutes]] minuten lang [[direction]] [[degrees]] °C",
+    "sv": "Delta T har legat [[direction]] [[degrees]] °C i [[minutes]] minuter",
+    "de": "Delta T liegt seit [[minutes]] Minuten [[direction]] [[degrees]] °C",
+    "da": "Delta T har ligget [[direction]] [[degrees]] °C i [[minutes]] minutter",
+    "no": "Delta T har ligget [[direction]] [[degrees]] °C i [[minutes]] minutter"
+  },
+  "hint": {
+    "en": "Only counted while the compressor runs and there is no defrost.",
+    "nl": "Wordt alleen geteld terwijl de compressor draait en er niet ontdooid wordt.",
+    "sv": "Räknas bara medan kompressorn går och ingen avfrostning pågår.",
+    "de": "Wird nur gezählt, während der Verdichter läuft und nicht abgetaut wird.",
+    "da": "Tælles kun, mens kompressoren kører, og der ikke afrimes.",
+    "no": "Telles bare mens kompressoren går og det ikke avrimes."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "direction",
+      "title": {
+        "en": "Direction",
+        "nl": "Richting",
+        "sv": "Riktning",
+        "de": "Richtung",
+        "da": "Retning",
+        "no": "Retning"
+      },
+      "values": [
+        {
+          "id": "below",
+          "title": {
+            "en": "below",
+            "nl": "onder",
+            "sv": "under",
+            "de": "unter",
+            "da": "under",
+            "no": "under"
+          }
+        },
+        {
+          "id": "above",
+          "title": {
+            "en": "above",
+            "nl": "boven",
+            "sv": "över",
+            "de": "über",
+            "da": "over",
+            "no": "over"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "degrees",
+      "title": {
+        "en": "Degrees (°C)",
+        "nl": "Graden (°C)",
+        "sv": "Grader (°C)",
+        "de": "Grad (°C)",
+        "da": "Grader (°C)",
+        "no": "Grader (°C)"
+      },
+      "min": -20,
+      "max": 40,
+      "step": 0.5,
+      "placeholder": {
+        "en": "3",
+        "nl": "3",
+        "sv": "3",
+        "de": "3",
+        "da": "3",
+        "no": "3"
+      }
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "placeholder": {
+        "en": "10",
+        "nl": "10",
+        "sv": "10",
+        "de": "10",
+        "da": "10",
+        "no": "10"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "delta_t",
+      "type": "number",
+      "title": {
+        "en": "Delta T (°C)",
+        "nl": "Delta T (°C)",
+        "sv": "Delta T (°C)",
+        "de": "Delta T (°C)",
+        "da": "Delta T (°C)",
+        "no": "Delta T (°C)"
+      },
+      "example": 4.5
+    }
+  ]
+}

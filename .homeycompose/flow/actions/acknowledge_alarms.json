@@ -1,0 +1,18 @@
+{
+  "id": "acknowledge_alarms",
+  "title": {
+    "en": "Acknowledge all MelPump alarms",
+    "nl": "Bevestig alle MelPump-alarmen",
+    "sv": "Kvittera alla MelPump-larm",
+    "de": "Alle MelPump-Alarme quittieren",
+    "da": "Kvitter for alle MelPump-alarmer",
+    "no": "Kvitter for alle MelPump-alarmer"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "service_due",
+  "title": {
+    "en": "Service or filter cleaning is due",
+    "nl": "Onderhoud of filterreiniging is aan de beurt",
+    "sv": "Service eller filterrengöring behöver göras",
+    "de": "Wartung oder Filterreinigung ist fällig",
+    "da": "Service eller filterrengøring er på tide",
+    "no": "Service eller filterrensing er på tide"
+  },
+  "titleFormatted": {
+    "en": "[[kind]] is due",
+    "nl": "[[kind]] is aan de beurt",
+    "sv": "[[kind]] behöver göras",
+    "de": "[[kind]] ist fällig",
+    "da": "[[kind]] er på tide",
+    "no": "[[kind]] er på tide"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "kind",
+      "title": {
+        "en": "Type",
+        "nl": "Soort",
+        "sv": "Typ",
+        "de": "Art",
+        "da": "Type",
+        "no": "Type"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "Service or filter",
+            "nl": "Onderhoud of filter",
+            "sv": "Service eller filter",
+            "de": "Wartung oder Filter",
+            "da": "Service eller filter",
+            "no": "Service eller filter"
+          }
+        },
+        {
+          "id": "service",
+          "title": {
+            "en": "Service",
+            "nl": "Onderhoud",
+            "sv": "Service",
+            "de": "Wartung",
+            "da": "Service",
+            "no": "Service"
+          }
+        },
+        {
+          "id": "filter",
+          "title": {
+            "en": "Filter cleaning",
+            "nl": "Filterreiniging",
+            "sv": "Filterrengöring",
+            "de": "Filterreinigung",
+            "da": "Filterrengøring",
+            "no": "Filterrensing"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "kind",
+      "type": "string",
+      "title": {
+        "en": "Type",
+        "nl": "Soort",
+        "sv": "Typ",
+        "de": "Art",
+        "da": "Type",
+        "no": "Type"
+      },
+      "example": "service"
+    },
+    {
+      "name": "due_date",
+      "type": "string",
+      "title": {
+        "en": "Due date",
+        "nl": "Vervaldatum",
+        "sv": "Förfallodatum",
+        "de": "Fälligkeitsdatum",
+        "da": "Forfaldsdato",
+        "no": "Forfallsdato"
+      },
+      "example": "2026-12-18"
+    }
+  ]
+}

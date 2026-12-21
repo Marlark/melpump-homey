@@ -1,0 +1,33 @@
+{
+  "id": "target_flow_changed",
+  "title": {
+    "en": "Target flow temperature changed",
+    "nl": "Doelaanvoertemperatuur is veranderd",
+    "sv": "Önskad framledning har ändrats",
+    "de": "Soll-Vorlauftemperatur hat sich geändert",
+    "da": "Ønsket fremløbstemperatur er ændret",
+    "no": "Ønsket turtemperatur er endret"
+  },
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Target flow temperature",
+        "nl": "Doelaanvoertemperatuur",
+        "sv": "Önskad framledning",
+        "de": "Soll-Vorlauftemperatur",
+        "da": "Ønsket fremløbstemperatur",
+        "no": "Ønsket turtemperatur"
+      },
+      "example": 35
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

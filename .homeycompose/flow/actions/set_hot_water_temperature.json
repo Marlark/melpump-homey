@@ -1,0 +1,49 @@
+{
+  "id": "set_hot_water_temperature",
+  "title": {
+    "en": "Set hot water temperature",
+    "nl": "Zet warmwatertemperatuur",
+    "sv": "Ställ in varmvattentemperatur",
+    "de": "Warmwassertemperatur einstellen",
+    "da": "Indstil varmtvandstemperatur",
+    "no": "Still inn varmtvannstemperatur"
+  },
+  "titleFormatted": {
+    "en": "Set hot water temperature to [[temperature]] °C",
+    "nl": "Zet warmwatertemperatuur op [[temperature]] °C",
+    "sv": "Ställ in varmvattentemperatur till [[temperature]] °C",
+    "de": "Warmwassertemperatur auf [[temperature]] °C einstellen",
+    "da": "Indstil varmtvandstemperaturen til [[temperature]] °C",
+    "no": "Still inn varmtvannstemperaturen til [[temperature]] °C"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "temperature",
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur",
+        "sv": "Temperatur",
+        "de": "Temperatur",
+        "da": "Temperatur",
+        "no": "Temperatur"
+      },
+      "min": 30,
+      "max": 80,
+      "step": 1,
+      "placeholder": {
+        "en": "50",
+        "nl": "50",
+        "sv": "50",
+        "de": "50",
+        "da": "50",
+        "no": "50"
+      }
+    }
+  ]
+}

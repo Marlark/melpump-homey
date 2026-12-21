@@ -1,0 +1,26 @@
+{
+  "id": "smart_energy_switched_off",
+  "title": {
+    "en": "Smart Energy switched off",
+    "nl": "Smart Energy uitgeschakeld",
+    "sv": "Smart Energy slogs av",
+    "de": "Smart Energy ausgeschaltet",
+    "da": "Smart Energy slået fra",
+    "no": "Smart Energy slått av"
+  },
+  "hint": {
+    "en": "When the Smart Energy function is switched off, e.g. in the MelPump app.",
+    "nl": "Wanneer de functie Smart Energy wordt uitgeschakeld, bijv. in de MelPump-app.",
+    "sv": "När funktionen Smart Energy slås av, t.ex. i MelPump-appen.",
+    "de": "Wenn die Funktion Smart Energy ausgeschaltet wird, z. B. in der MelPump-App.",
+    "da": "Når funktionen Smart Energy slås fra, f.eks. i MelPump-appen.",
+    "no": "Når funksjonen Smart Energy slås av, f.eks. i MelPump-appen."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

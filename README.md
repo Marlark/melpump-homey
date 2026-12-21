@@ -418,7 +418,7 @@ The app uses [Homey Compose](https://apps.developer.homey.app/advanced/homey-com
 | Custom capabilities | `.homeycompose/capabilities/<id>.json` |
 | Driver (class, capabilities, pairing) | `drivers/heatpump/driver.compose.json` |
 | Device settings | `drivers/heatpump/driver.settings.compose.json` |
-| Flow cards (the device argument is added automatically) | `drivers/heatpump/driver.flow.compose.json` |
+| Flow cards, one file each (give each one the `device` argument with filter `driver_id=heatpump`) | `.homeycompose/flow/{triggers,conditions,actions}/<id>.json` |
 | Dashboard widgets | `widgets/status/widget.compose.json`, `widgets/hotwater/widget.compose.json` |
 | App settings page and its Web API | `settings/index.html`, `api.js` (endpoints in `.homeycompose/app.json` → `api`) |
 

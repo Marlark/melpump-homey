@@ -1,0 +1,49 @@
+{
+  "id": "force_solar_mode",
+  "title": {
+    "en": "Force solar mode",
+    "nl": "Forceer zonnemodus",
+    "sv": "Tvinga solläge",
+    "de": "Solarmodus erzwingen",
+    "da": "Tving soltilstand",
+    "no": "Tving solmodus"
+  },
+  "titleFormatted": {
+    "en": "Force solar mode for [[minutes]] minutes",
+    "nl": "Forceer zonnemodus gedurende [[minutes]] minuten",
+    "sv": "Tvinga solläge i [[minutes]] minuter",
+    "de": "Solarmodus für [[minutes]] Minuten erzwingen",
+    "da": "Tving soltilstand i [[minutes]] minutter",
+    "no": "Tving solmodus i [[minutes]] minutter"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "placeholder": {
+        "en": "60",
+        "nl": "60",
+        "sv": "60",
+        "de": "60",
+        "da": "60",
+        "no": "60"
+      }
+    }
+  ]
+}

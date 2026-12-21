@@ -1,0 +1,18 @@
+{
+  "id": "immersion_heater_on",
+  "title": {
+    "en": "Immersion heater !{{is|isn't}} on",
+    "nl": "Elektrisch element boiler !{{is|is niet}} aan",
+    "sv": "Elpatronen !{{är|är inte}} på",
+    "de": "Heizstab !{{ist|ist nicht}} eingeschaltet",
+    "da": "Elpatronen !{{er|er ikke}} tændt",
+    "no": "Elkolben !{{er|er ikke}} på"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

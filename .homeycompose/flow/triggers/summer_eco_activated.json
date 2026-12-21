@@ -1,0 +1,18 @@
+{
+  "id": "summer_eco_activated",
+  "title": {
+    "en": "Summer eco activated",
+    "nl": "Zomer-eco geactiveerd",
+    "sv": "Sommar-eco aktiverat",
+    "de": "Sommer-Eco aktiviert",
+    "da": "Sommer-eco aktiveret",
+    "no": "Sommer-eco aktivert"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

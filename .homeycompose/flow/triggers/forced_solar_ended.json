@@ -1,0 +1,26 @@
+{
+  "id": "forced_solar_ended",
+  "title": {
+    "en": "Forced solar mode has ended",
+    "nl": "Geforceerde zonnemodus is afgelopen",
+    "sv": "Tvingat solläge har gått ut",
+    "de": "Erzwungener Solarmodus ist abgelaufen",
+    "da": "Tvungen soltilstand er udløbet",
+    "no": "Tvunget solmodus er utløpt"
+  },
+  "hint": {
+    "en": "When solar mode forced from Homey reaches its end time.",
+    "nl": "Wanneer de vanuit Homey geforceerde zonnemodus zijn eindtijd bereikt.",
+    "sv": "När solläge som tvingats från Homey når sin sluttid.",
+    "de": "Wenn der von Homey erzwungene Solarmodus seine Endzeit erreicht.",
+    "da": "Når soltilstand, der er tvunget fra Homey, når sit sluttidspunkt.",
+    "no": "Når solmodus som er tvunget fra Homey, når sluttiden."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

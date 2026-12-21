@@ -1,0 +1,84 @@
+{
+  "id": "set_melpump_mode",
+  "title": {
+    "en": "Set MelPump mode",
+    "nl": "Zet MelPump modus",
+    "sv": "Ställ in MelPump-läge",
+    "de": "MelPump-Modus einstellen",
+    "da": "Indstil MelPump-tilstand",
+    "no": "Still inn MelPump-modus"
+  },
+  "titleFormatted": {
+    "en": "Set MelPump mode to [[mode]]",
+    "nl": "Zet MelPump modus op [[mode]]",
+    "sv": "Ställ in MelPump-läge till [[mode]]",
+    "de": "MelPump-Modus auf [[mode]] einstellen",
+    "da": "Indstil MelPump-tilstand til [[mode]]",
+    "no": "Still inn MelPump-modus til [[mode]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "sv": "Läge",
+        "de": "Modus",
+        "da": "Tilstand",
+        "no": "Modus"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "nl": "Automatisch",
+            "sv": "Automatiskt",
+            "de": "Automatisch",
+            "da": "Automatisk",
+            "no": "Automatisk"
+          }
+        },
+        {
+          "id": "heating",
+          "title": {
+            "en": "Heating",
+            "nl": "Verwarmen",
+            "sv": "Värme",
+            "de": "Heizen",
+            "da": "Opvarmning",
+            "no": "Oppvarming"
+          }
+        },
+        {
+          "id": "cooling",
+          "title": {
+            "en": "Cooling",
+            "nl": "Koelen",
+            "sv": "Kyla",
+            "de": "Kühlen",
+            "da": "Køling",
+            "no": "Kjøling"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "nl": "Uit",
+            "sv": "Av",
+            "de": "Aus",
+            "da": "Fra",
+            "no": "Av"
+          }
+        }
+      ]
+    }
+  ]
+}

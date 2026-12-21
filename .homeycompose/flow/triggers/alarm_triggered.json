@@ -1,0 +1,85 @@
+{
+  "id": "alarm_triggered",
+  "title": {
+    "en": "New MelPump alarm",
+    "nl": "Nieuw MelPump-alarm",
+    "sv": "Nytt MelPump-larm",
+    "de": "Neuer MelPump-Alarm",
+    "da": "Ny MelPump-alarm",
+    "no": "Ny MelPump-alarm"
+  },
+  "tokens": [
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "Alarm id",
+        "nl": "Alarm-id",
+        "sv": "Larm-id",
+        "de": "Alarm-ID",
+        "da": "Alarm-id",
+        "no": "Alarm-id"
+      },
+      "example": 1234
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "title": {
+        "en": "Alarm type",
+        "nl": "Alarmtype",
+        "sv": "Larmtyp",
+        "de": "Alarmtyp",
+        "da": "Alarmtype",
+        "no": "Alarmtype"
+      },
+      "example": "short_cycling"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "title": {
+        "en": "Alarm name",
+        "nl": "Alarmnaam",
+        "sv": "Larmnamn",
+        "de": "Alarmname",
+        "da": "Alarmnavn",
+        "no": "Alarmnavn"
+      },
+      "example": "Short cycling"
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Bericht",
+        "sv": "Meddelande",
+        "de": "Meldung",
+        "da": "Besked",
+        "no": "Melding"
+      },
+      "example": "COP dropped below 2.0"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "title": {
+        "en": "Measured value",
+        "nl": "Gemeten waarde",
+        "sv": "Uppmätt värde",
+        "de": "Messwert",
+        "da": "Målt værdi",
+        "no": "Målt verdi"
+      },
+      "example": 1.8
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "service_done",
+  "title": {
+    "en": "Mark service done today",
+    "nl": "Markeer onderhoud vandaag als gedaan",
+    "sv": "Markera service som utförd idag",
+    "de": "Wartung heute als erledigt markieren",
+    "da": "Markér service som udført i dag",
+    "no": "Merk service som utført i dag"
+  },
+  "titleFormatted": {
+    "en": "Mark [[kind]] done today",
+    "nl": "Markeer [[kind]] vandaag als gedaan",
+    "sv": "Markera [[kind]] som utförd idag",
+    "de": "[[kind]] heute als erledigt markieren",
+    "da": "Markér [[kind]] som udført i dag",
+    "no": "Merk [[kind]] som utført i dag"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "kind",
+      "title": {
+        "en": "Type",
+        "nl": "Soort",
+        "sv": "Typ",
+        "de": "Art",
+        "da": "Type",
+        "no": "Type"
+      },
+      "values": [
+        {
+          "id": "service",
+          "title": {
+            "en": "Service",
+            "nl": "Onderhoud",
+            "sv": "Service",
+            "de": "Wartung",
+            "da": "Service",
+            "no": "Service"
+          }
+        },
+        {
+          "id": "filter",
+          "title": {
+            "en": "Filter cleaning",
+            "nl": "Filterreiniging",
+            "sv": "Filterrengöring",
+            "de": "Filterreinigung",
+            "da": "Filterrengøring",
+            "no": "Filterrensing"
+          }
+        }
+      ]
+    }
+  ]
+}

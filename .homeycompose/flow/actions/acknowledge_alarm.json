@@ -1,0 +1,48 @@
+{
+  "id": "acknowledge_alarm",
+  "title": {
+    "en": "Acknowledge a MelPump alarm",
+    "nl": "Bevestig een MelPump-alarm",
+    "sv": "Kvittera ett MelPump-larm",
+    "de": "Einen MelPump-Alarm quittieren",
+    "da": "Kvitter for en MelPump-alarm",
+    "no": "Kvitter for en MelPump-alarm"
+  },
+  "titleFormatted": {
+    "en": "Acknowledge MelPump alarm [[id]]",
+    "nl": "Bevestig MelPump-alarm [[id]]",
+    "sv": "Kvittera MelPump-larm [[id]]",
+    "de": "MelPump-Alarm [[id]] quittieren",
+    "da": "Kvitter for MelPump-alarm [[id]]",
+    "no": "Kvitter for MelPump-alarm [[id]]"
+  },
+  "hint": {
+    "en": "Use the \"Alarm id\" token from the \"New MelPump alarm\" trigger.",
+    "nl": "Gebruik de tag \"Alarm-id\" van de trigger \"Nieuw MelPump-alarm\".",
+    "sv": "Använd taggen \"Larm-id\" från triggern \"Nytt MelPump-larm\".",
+    "de": "Verwende das Token „Alarm-ID“ aus dem Auslöser „Neuer MelPump-Alarm“.",
+    "da": "Brug tagget \"Alarm-id\" fra udløseren \"Ny MelPump-alarm\".",
+    "no": "Bruk taggen «Alarm-id» fra utløseren «Ny MelPump-alarm»."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "id",
+      "title": {
+        "en": "Alarm id",
+        "nl": "Alarm-id",
+        "sv": "Larm-id",
+        "de": "Alarm-ID",
+        "da": "Alarm-id",
+        "no": "Alarm-id"
+      },
+      "min": 1,
+      "step": 1
+    }
+  ]
+}

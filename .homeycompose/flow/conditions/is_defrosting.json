@@ -1,0 +1,18 @@
+{
+  "id": "is_defrosting",
+  "title": {
+    "en": "!{{Is|Isn't}} defrosting",
+    "nl": "!{{Is|Is niet}} aan het ontdooien",
+    "sv": "!{{Avfrostar|Avfrostar inte}}",
+    "de": "!{{Taut ab|Taut nicht ab}}",
+    "da": "!{{Afrimer|Afrimer ikke}}",
+    "no": "!{{Avrimer|Avrimer ikke}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

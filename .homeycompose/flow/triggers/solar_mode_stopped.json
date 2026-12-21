@@ -1,0 +1,18 @@
+{
+  "id": "solar_mode_stopped",
+  "title": {
+    "en": "Solar mode stopped",
+    "nl": "Zonnemodus gestopt",
+    "sv": "Solläge slutade",
+    "de": "Solarmodus beendet",
+    "da": "Soltilstand stoppet",
+    "no": "Solmodus stoppet"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

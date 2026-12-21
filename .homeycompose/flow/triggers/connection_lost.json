@@ -1,0 +1,72 @@
+{
+  "id": "connection_lost",
+  "title": {
+    "en": "The heat pump lost its connection",
+    "nl": "De warmtepomp heeft de verbinding verloren",
+    "sv": "Värmepumpen tappade anslutningen",
+    "de": "Die Wärmepumpe hat die Verbindung verloren",
+    "da": "Varmepumpen mistede forbindelsen",
+    "no": "Varmepumpen mistet forbindelsen"
+  },
+  "titleFormatted": {
+    "en": "The heat pump has been offline for [[minutes]] minutes",
+    "nl": "De warmtepomp is [[minutes]] minuten offline",
+    "sv": "Värmepumpen har varit offline i [[minutes]] minuter",
+    "de": "Die Wärmepumpe ist seit [[minutes]] Minuten offline",
+    "da": "Varmepumpen har været offline i [[minutes]] minutter",
+    "no": "Varmepumpen har vært frakoblet i [[minutes]] minutter"
+  },
+  "hint": {
+    "en": "When MelPump reports the heat pump (or its cloud integration) offline for at least this long, counted from the last data. The status is checked every 5 minutes. It doesn't fire when Homey can't reach melpump.com.",
+    "nl": "Wordt geactiveerd wanneer MelPump meldt dat de warmtepomp (of de cloudkoppeling ervan) minstens zo lang offline is, geteld vanaf de laatste gegevens. De status wordt elke 5 minuten gecontroleerd. Dit gaat niet af wanneer Homey melpump.com niet kan bereiken.",
+    "sv": "Triggas när MelPump rapporterar att värmepumpen (eller dess molnkoppling) har varit offline minst så länge, räknat från de senaste data. Status kontrolleras var 5:e minut. Den triggas inte när Homey inte kan nå melpump.com.",
+    "de": "Wird ausgelöst, wenn MelPump meldet, dass die Wärmepumpe (oder ihre Cloud-Anbindung) mindestens so lange offline ist, gezählt ab den letzten Daten. Der Status wird alle 5 Minuten geprüft. Es wird nicht ausgelöst, wenn Homey melpump.com nicht erreichen kann.",
+    "da": "Udløses, når MelPump melder, at varmepumpen (eller dens cloudforbindelse) har været offline mindst så længe, talt fra de seneste data. Status kontrolleres hvert 5. minut. Den udløses ikke, når Homey ikke kan nå melpump.com.",
+    "no": "Utløses når MelPump melder at varmepumpen (eller skytilkoblingen) har vært frakoblet minst så lenge, regnet fra de siste dataene. Statusen sjekkes hvert 5. minutt. Den utløses ikke når Homey ikke kan nå melpump.com."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes offline",
+        "nl": "Minuten offline",
+        "sv": "Minuter offline",
+        "de": "Minuten offline",
+        "da": "Minutter offline",
+        "no": "Minutter offline"
+      },
+      "min": 5,
+      "max": 1440,
+      "step": 5,
+      "placeholder": {
+        "en": "30",
+        "nl": "30",
+        "sv": "30",
+        "de": "30",
+        "da": "30",
+        "no": "30"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Minutes offline",
+        "nl": "Minuten offline",
+        "sv": "Minuter offline",
+        "de": "Minuten offline",
+        "da": "Minutter offline",
+        "no": "Minutter offline"
+      },
+      "example": 30
+    }
+  ]
+}

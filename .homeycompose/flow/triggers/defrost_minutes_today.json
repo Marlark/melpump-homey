@@ -1,0 +1,64 @@
+{
+  "id": "defrost_minutes_today",
+  "title": {
+    "en": "Defrost time today reaches",
+    "nl": "Ontdooitijd vandaag bereikt",
+    "sv": "Avfrostningstid idag når",
+    "de": "Abtauzeit heute erreicht",
+    "da": "Afrimningstid i dag når",
+    "no": "Avrimingstid i dag når"
+  },
+  "titleFormatted": {
+    "en": "Defrost time today reaches [[minutes]] minutes",
+    "nl": "Ontdooitijd vandaag bereikt [[minutes]] minuten",
+    "sv": "Avfrostningstid idag når [[minutes]] minuter",
+    "de": "Abtauzeit heute erreicht [[minutes]] Minuten",
+    "da": "Afrimningstid i dag når [[minutes]] minutter",
+    "no": "Avrimingstid i dag når [[minutes]] minutter"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "placeholder": {
+        "en": "30",
+        "nl": "30",
+        "sv": "30",
+        "de": "30",
+        "da": "30",
+        "no": "30"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Defrost minutes today",
+        "nl": "Ontdooiminuten vandaag",
+        "sv": "Avfrostningsminuter idag",
+        "de": "Abtauminuten heute",
+        "da": "Afrimningsminutter i dag",
+        "no": "Avrimingsminutter i dag"
+      },
+      "example": 45
+    }
+  ]
+}

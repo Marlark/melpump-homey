@@ -1,0 +1,18 @@
+{
+  "id": "solar_mode_started",
+  "title": {
+    "en": "Solar mode started",
+    "nl": "Zonnemodus gestart",
+    "sv": "Solläge startade",
+    "de": "Solarmodus gestartet",
+    "da": "Soltilstand startet",
+    "no": "Solmodus startet"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

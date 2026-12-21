@@ -1,0 +1,26 @@
+{
+  "id": "hot_water_ready_is",
+  "title": {
+    "en": "Hot water !{{is|isn't}} ready",
+    "nl": "Warm water !{{is|is niet}} klaar",
+    "sv": "Varmvattnet !{{är|är inte}} klart",
+    "de": "Warmwasser !{{ist|ist nicht}} bereit",
+    "da": "Det varme vand !{{er|er ikke}} klar",
+    "no": "Varmtvannet !{{er|er ikke}} klart"
+  },
+  "hint": {
+    "en": "Ready = the hot water tank is within 1 °C of its target temperature.",
+    "nl": "Klaar = de boiler is tot op 1 °C van de doeltemperatuur.",
+    "sv": "Klart = varmvattentanken är högst 1 °C under måltemperaturen.",
+    "de": "Bereit = der Warmwasserspeicher liegt höchstens 1 °C unter der Solltemperatur.",
+    "da": "Klar = varmtvandsbeholderen er højst 1 °C under måltemperaturen.",
+    "no": "Klart = varmtvannstanken er høyst 1 °C under måltemperaturen."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "smart_energy_switched_on",
+  "title": {
+    "en": "Smart Energy switched on",
+    "nl": "Smart Energy ingeschakeld",
+    "sv": "Smart Energy slogs på",
+    "de": "Smart Energy eingeschaltet",
+    "da": "Smart Energy slået til",
+    "no": "Smart Energy slått på"
+  },
+  "hint": {
+    "en": "When the Smart Energy function is switched on, e.g. in the MelPump app. Use \"Saving mode activated\" for when it starts adjusting the heat pump.",
+    "nl": "Wanneer de functie Smart Energy wordt ingeschakeld, bijv. in de MelPump-app. Gebruik \"Bespaarmodus geactiveerd\" voor wanneer hij de warmtepomp begint aan te passen.",
+    "sv": "När funktionen Smart Energy slås på, t.ex. i MelPump-appen. Använd \"Sparläge aktiverat\" för när den börjar styra värmepumpen.",
+    "de": "Wenn die Funktion Smart Energy eingeschaltet wird, z. B. in der MelPump-App. Verwende „Sparmodus aktiviert“, wenn sie beginnt, die Wärmepumpe anzupassen.",
+    "da": "Når funktionen Smart Energy slås til, f.eks. i MelPump-appen. Brug \"Sparetilstand aktiveret\" til, når den begynder at styre varmepumpen.",
+    "no": "Når funksjonen Smart Energy slås på, f.eks. i MelPump-appen. Bruk «Sparemodus aktivert» for når den begynner å styre varmepumpen."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

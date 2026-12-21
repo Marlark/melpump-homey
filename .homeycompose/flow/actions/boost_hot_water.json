@@ -1,0 +1,57 @@
+{
+  "id": "boost_hot_water",
+  "title": {
+    "en": "Boost hot water",
+    "nl": "Warm water boosten",
+    "sv": "Boosta varmvatten",
+    "de": "Warmwasser-Boost",
+    "da": "Boost varmt vand",
+    "no": "Boost varmtvann"
+  },
+  "titleFormatted": {
+    "en": "Boost hot water for at most [[minutes]] minutes",
+    "nl": "Warm water boosten voor maximaal [[minutes]] minuten",
+    "sv": "Boosta varmvatten i högst [[minutes]] minuter",
+    "de": "Warmwasser-Boost für höchstens [[minutes]] Minuten",
+    "da": "Boost varmt vand i højst [[minutes]] minutter",
+    "no": "Boost varmtvann i høyst [[minutes]] minutter"
+  },
+  "hint": {
+    "en": "Forces hot water heating. The app switches it off again when the hot water is ready or the time is up, whichever comes first.",
+    "nl": "Forceert het verwarmen van warm water. De app zet het weer uit zodra het warme water klaar is of de tijd om is.",
+    "sv": "Forcerar uppvärmning av varmvatten. Appen stänger av det igen när varmvattnet är klart eller tiden är slut, det som kommer först.",
+    "de": "Erzwingt die Warmwasserbereitung. Die App schaltet sie wieder aus, sobald das Warmwasser bereit oder die Zeit abgelaufen ist.",
+    "da": "Tvinger opvarmning af varmt vand. Appen slukker igen, når det varme vand er klar, eller tiden er gået, alt efter hvad der kommer først.",
+    "no": "Tvinger oppvarming av varmtvann. Appen slår det av igjen når varmtvannet er klart eller tiden er ute, det som kommer først."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 5,
+      "max": 240,
+      "step": 5,
+      "placeholder": {
+        "en": "60",
+        "nl": "60",
+        "sv": "60",
+        "de": "60",
+        "da": "60",
+        "no": "60"
+      }
+    }
+  ]
+}

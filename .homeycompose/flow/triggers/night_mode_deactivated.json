@@ -1,0 +1,18 @@
+{
+  "id": "night_mode_deactivated",
+  "title": {
+    "en": "Night mode deactivated",
+    "nl": "Nachtmodus gedeactiveerd",
+    "sv": "Nattläge avaktiverat",
+    "de": "Nachtmodus deaktiviert",
+    "da": "Nattilstand deaktiveret",
+    "no": "Nattmodus deaktivert"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

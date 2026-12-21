@@ -1,0 +1,33 @@
+{
+  "id": "compressor_started",
+  "title": {
+    "en": "Compressor started",
+    "nl": "Compressor gestart",
+    "sv": "Kompressorn startade",
+    "de": "Verdichter gestartet",
+    "da": "Kompressoren startede",
+    "no": "Kompressoren startet"
+  },
+  "tokens": [
+    {
+      "name": "starts_today",
+      "type": "number",
+      "title": {
+        "en": "Starts today",
+        "nl": "Starts vandaag",
+        "sv": "Starter idag",
+        "de": "Starts heute",
+        "da": "Starter i dag",
+        "no": "Starter i dag"
+      },
+      "example": 6
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

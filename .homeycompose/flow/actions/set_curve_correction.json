@@ -1,0 +1,93 @@
+{
+  "id": "set_curve_correction",
+  "title": {
+    "en": "Adjust heat curve",
+    "nl": "Stookcurve verschuiven",
+    "sv": "Justera värmekurvan",
+    "de": "Heizkurve anpassen",
+    "da": "Juster varmekurve",
+    "no": "Juster varmekurve"
+  },
+  "titleFormatted": {
+    "en": "Set heat curve correction for zone [[zone]] to [[correction]]",
+    "nl": "Zet stookcurvecorrectie voor zone [[zone]] op [[correction]]",
+    "sv": "Sätt värmekurvans korrigering för zon [[zone]] till [[correction]]",
+    "de": "Heizkurvenkorrektur für Zone [[zone]] auf [[correction]] einstellen",
+    "da": "Indstil varmekurvekorrektion for zone [[zone]] til [[correction]]",
+    "no": "Still inn varmekurvekorreksjon for sone [[zone]] til [[correction]]"
+  },
+  "hint": {
+    "en": "Shifts the whole online heat curve up (positive) or down (negative). Only has effect when the zone uses Online Curve mode.",
+    "nl": "Verschuift de hele online stookcurve omhoog (positief) of omlaag (negatief). Werkt alleen als de zone de modus Online Curve gebruikt.",
+    "sv": "Flyttar hela onlinevärmekurvan uppåt (positivt) eller nedåt (negativt). Påverkar bara zoner som använder styrsättet Onlinekurva.",
+    "de": "Verschiebt die gesamte Online-Heizkurve nach oben (positiv) oder unten (negativ). Wirkt nur, wenn die Zone den Modus Online-Kurve nutzt.",
+    "da": "Flytter hele online-varmekurven op (positiv) eller ned (negativ). Virker kun, når zonen bruger tilstanden Online-kurve.",
+    "no": "Flytter hele online-varmekurven opp (positiv) eller ned (negativ). Virker bare når sonen bruker modusen Online-kurve."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "correction",
+      "title": {
+        "en": "Correction",
+        "nl": "Correctie",
+        "sv": "Korrigering",
+        "de": "Korrektur",
+        "da": "Korrektion",
+        "no": "Korreksjon"
+      },
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "placeholder": {
+        "en": "0",
+        "nl": "0",
+        "sv": "0",
+        "de": "0",
+        "da": "0",
+        "no": "0"
+      }
+    }
+  ]
+}

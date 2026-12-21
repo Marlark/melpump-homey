@@ -1,0 +1,46 @@
+{
+  "id": "mode_changed",
+  "title": {
+    "en": "MelPump mode changed",
+    "nl": "MelPump modus is veranderd",
+    "sv": "MelPump-läge har ändrats",
+    "de": "MelPump-Modus hat sich geändert",
+    "da": "MelPump-tilstand er ændret",
+    "no": "MelPump-modus er endret"
+  },
+  "tokens": [
+    {
+      "name": "mode",
+      "type": "string",
+      "title": {
+        "en": "New mode",
+        "nl": "Nieuwe modus",
+        "sv": "Nytt läge",
+        "de": "Neuer Modus",
+        "da": "Ny tilstand",
+        "no": "Ny modus"
+      },
+      "example": "Heating"
+    },
+    {
+      "name": "previous",
+      "type": "string",
+      "title": {
+        "en": "Previous mode",
+        "nl": "Vorige modus",
+        "sv": "Föregående läge",
+        "de": "Vorheriger Modus",
+        "da": "Forrige tilstand",
+        "no": "Forrige modus"
+      },
+      "example": "Off"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

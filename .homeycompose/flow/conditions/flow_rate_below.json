@@ -1,0 +1,49 @@
+{
+  "id": "flow_rate_below",
+  "title": {
+    "en": "Flow rate !{{is|isn't}} below",
+    "nl": "Debiet !{{is|is niet}} lager dan",
+    "sv": "Flödet !{{är|är inte}} under",
+    "de": "Durchfluss !{{ist|ist nicht}} unter",
+    "da": "Flowet !{{er|er ikke}} under",
+    "no": "Gjennomstrømningen !{{er|er ikke}} under"
+  },
+  "titleFormatted": {
+    "en": "Flow rate !{{is|isn't}} below [[flow]] l/min",
+    "nl": "Debiet !{{is|is niet}} lager dan [[flow]] l/min",
+    "sv": "Flödet !{{är|är inte}} under [[flow]] l/min",
+    "de": "Durchfluss !{{ist|ist nicht}} unter [[flow]] l/min",
+    "da": "Flowet !{{er|er ikke}} under [[flow]] l/min",
+    "no": "Gjennomstrømningen !{{er|er ikke}} under [[flow]] l/min"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "flow",
+      "title": {
+        "en": "Flow rate (l/min)",
+        "nl": "Debiet (l/min)",
+        "sv": "Flöde (l/min)",
+        "de": "Durchfluss (l/min)",
+        "da": "Flow (l/min)",
+        "no": "Gjennomstrømning (l/min)"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "placeholder": {
+        "en": "8",
+        "nl": "8",
+        "sv": "8",
+        "de": "8",
+        "da": "8",
+        "no": "8"
+      }
+    }
+  ]
+}

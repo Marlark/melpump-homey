@@ -1,0 +1,117 @@
+{
+  "id": "solar_function_switched",
+  "title": {
+    "en": "Solar function switched on or off",
+    "nl": "Zonnefunctie aan- of uitgezet",
+    "sv": "Solfunktion slogs på eller av",
+    "de": "Solarfunktion ein- oder ausgeschaltet",
+    "da": "Solfunktion slået til eller fra",
+    "no": "Solfunksjon slått på eller av"
+  },
+  "titleFormatted": {
+    "en": "[[target]] was switched [[state]]",
+    "nl": "[[target]] is [[state]]gezet",
+    "sv": "[[target]] slogs [[state]]",
+    "de": "[[target]] wurde [[state]]geschaltet",
+    "da": "[[target]] blev slået [[state]]",
+    "no": "[[target]] ble slått [[state]]"
+  },
+  "hint": {
+    "en": "When a solar mode function is switched on or off, e.g. in the MelPump app.",
+    "nl": "Wanneer een zonnemodusfunctie aan- of uitgezet wordt, bijv. in de MelPump-app.",
+    "sv": "När en solfunktion slås på eller av, t.ex. i MelPump-appen.",
+    "de": "Wenn eine Solarmodus-Funktion ein- oder ausgeschaltet wird, z. B. in der MelPump-App.",
+    "da": "Når en soltilstandsfunktion slås til eller fra, f.eks. i MelPump-appen.",
+    "no": "Når en solmodusfunksjon slås på eller av, f.eks. i MelPump-appen."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "target",
+      "title": {
+        "en": "Function",
+        "nl": "Functie",
+        "sv": "Funktion",
+        "de": "Funktion",
+        "da": "Funktion",
+        "no": "Funksjon"
+      },
+      "values": [
+        {
+          "id": "solar_hot_water",
+          "title": {
+            "en": "Solar mode hot water",
+            "nl": "Zonnemodus warm water",
+            "sv": "Solläge varmvatten",
+            "de": "Solarmodus Warmwasser",
+            "da": "Soltilstand varmt vand",
+            "no": "Solmodus varmtvann"
+          }
+        },
+        {
+          "id": "solar_zone1",
+          "title": {
+            "en": "Solar mode zone 1",
+            "nl": "Zonnemodus zone 1",
+            "sv": "Solläge zon 1",
+            "de": "Solarmodus Zone 1",
+            "da": "Soltilstand zone 1",
+            "no": "Solmodus sone 1"
+          }
+        },
+        {
+          "id": "solar_zone2",
+          "title": {
+            "en": "Solar mode zone 2",
+            "nl": "Zonnemodus zone 2",
+            "sv": "Solläge zon 2",
+            "de": "Solarmodus Zone 2",
+            "da": "Soltilstand zone 2",
+            "no": "Solmodus sone 2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Stand",
+        "sv": "Läge",
+        "de": "Zustand",
+        "da": "Tilstand",
+        "no": "Tilstand"
+      },
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "on",
+            "nl": "aan",
+            "sv": "på",
+            "de": "ein",
+            "da": "til",
+            "no": "på"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "off",
+            "nl": "uit",
+            "sv": "av",
+            "de": "aus",
+            "da": "fra",
+            "no": "av"
+          }
+        }
+      ]
+    }
+  ]
+}

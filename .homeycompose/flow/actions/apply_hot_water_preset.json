@@ -1,0 +1,81 @@
+{
+  "id": "apply_hot_water_preset",
+  "title": {
+    "en": "Apply hot water preset",
+    "nl": "Warmwatervoorinstelling toepassen",
+    "sv": "Använd varmvattenförval",
+    "de": "Warmwasservorgabe anwenden",
+    "da": "Anvend varmtvandsforvalg",
+    "no": "Bruk varmtvannsforvalg"
+  },
+  "titleFormatted": {
+    "en": "Apply hot water preset [[preset]]",
+    "nl": "Warmwatervoorinstelling [[preset]] toepassen",
+    "sv": "Använd varmvattenförval [[preset]]",
+    "de": "Warmwasservorgabe [[preset]] anwenden",
+    "da": "Anvend varmtvandsforvalg [[preset]]",
+    "no": "Bruk varmtvannsforvalg [[preset]]"
+  },
+  "hint": {
+    "en": "Uses the Eco / Comfort / Hot tank temperatures configured in MelPump.",
+    "nl": "Gebruikt de Eco- / Comfort- / Heet-boilertemperaturen die in MelPump zijn ingesteld.",
+    "sv": "Använder temperaturerna för Eco / Komfort / Hett som är inställda i MelPump.",
+    "de": "Verwendet die in MelPump eingestellten Speichertemperaturen für Eco / Komfort / Heiß.",
+    "da": "Bruger tanktemperaturerne for Eco / Komfort / Varm, der er indstillet i MelPump.",
+    "no": "Bruker tanktemperaturene for Eco / Komfort / Varm som er satt i MelPump."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "preset",
+      "title": {
+        "en": "Preset",
+        "nl": "Voorinstelling",
+        "sv": "Förval",
+        "de": "Vorgabe",
+        "da": "Forvalg",
+        "no": "Forvalg"
+      },
+      "values": [
+        {
+          "id": "eco",
+          "title": {
+            "en": "Eco",
+            "nl": "Eco",
+            "sv": "Eco",
+            "de": "Eco",
+            "da": "Eco",
+            "no": "Eco"
+          }
+        },
+        {
+          "id": "comfort",
+          "title": {
+            "en": "Comfort",
+            "nl": "Comfort",
+            "sv": "Komfort",
+            "de": "Komfort",
+            "da": "Komfort",
+            "no": "Komfort"
+          }
+        },
+        {
+          "id": "hot",
+          "title": {
+            "en": "Hot",
+            "nl": "Heet",
+            "sv": "Hett",
+            "de": "Heiß",
+            "da": "Varm",
+            "no": "Varm"
+          }
+        }
+      ]
+    }
+  ]
+}

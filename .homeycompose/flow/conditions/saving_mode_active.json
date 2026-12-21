@@ -1,0 +1,18 @@
+{
+  "id": "saving_mode_active",
+  "title": {
+    "en": "Saving mode !{{is|isn't}} active",
+    "nl": "Bespaarmodus !{{is|is niet}} actief",
+    "sv": "Sparläget !{{är|är inte}} aktivt",
+    "de": "Sparmodus !{{ist|ist nicht}} aktiv",
+    "da": "Sparetilstand !{{er|er ikke}} aktiv",
+    "no": "Sparemodus !{{er|er ikke}} aktiv"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

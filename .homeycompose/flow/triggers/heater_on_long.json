@@ -1,0 +1,119 @@
+{
+  "id": "heater_on_long",
+  "title": {
+    "en": "Backup heater on for a long time",
+    "nl": "Bijverwarming lang aan",
+    "sv": "Tillsatsvärme på länge",
+    "de": "Zusatzheizung lange an",
+    "da": "Tilskudsvarme tændt længe",
+    "no": "Tilleggsvarme på lenge"
+  },
+  "titleFormatted": {
+    "en": "[[heater]] has been on for [[minutes]] minutes",
+    "nl": "[[heater]] staat al [[minutes]] minuten aan",
+    "sv": "[[heater]] har varit på i [[minutes]] minuter",
+    "de": "[[heater]] ist seit [[minutes]] Minuten an",
+    "da": "[[heater]] har været tændt i [[minutes]] minutter",
+    "no": "[[heater]] har vært på i [[minutes]] minutter"
+  },
+  "hint": {
+    "en": "Fires once when the immersion heater or booster heater has been on without a break for this long. Direct electric heat is the most expensive way to heat.",
+    "nl": "Gaat één keer af wanneer het elektrische element of de bijverwarming zo lang onafgebroken aan staat. Direct elektrisch verwarmen is het duurst.",
+    "sv": "Triggas en gång när elpatronen eller tillskottsvärmen har varit på utan avbrott så här länge. Direktverkande el är det dyraste sättet att värma.",
+    "de": "Wird einmal ausgelöst, wenn Heizstab oder Zusatzheizung so lange ohne Unterbrechung an sind. Direktes elektrisches Heizen ist am teuersten.",
+    "da": "Udløses én gang, når elpatronen eller tilskudsvarmen har været tændt uden pause så længe. Direkte elvarme er den dyreste måde at varme på.",
+    "no": "Utløses én gang når elkolben eller tilleggsvarmen har vært på uten pause så lenge. Direkte elektrisk oppvarming er den dyreste måten å varme på."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "heater",
+      "title": {
+        "en": "Heater",
+        "nl": "Verwarming",
+        "sv": "Värmare",
+        "de": "Heizung",
+        "da": "Varmelegeme",
+        "no": "Varmeelement"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "Immersion or booster heater",
+            "nl": "Element of bijverwarming",
+            "sv": "Elpatron eller tillskottsvärme",
+            "de": "Heizstab oder Zusatzheizung",
+            "da": "Elpatron eller tilskudsvarme",
+            "no": "Elkolbe eller tilleggsvarme"
+          }
+        },
+        {
+          "id": "immersion",
+          "title": {
+            "en": "Immersion heater",
+            "nl": "Elektrisch element boiler",
+            "sv": "Elpatronen",
+            "de": "Heizstab",
+            "da": "Elpatronen",
+            "no": "Elkolben"
+          }
+        },
+        {
+          "id": "booster",
+          "title": {
+            "en": "Booster heater",
+            "nl": "Bijverwarming",
+            "sv": "Tillskottsvärmen",
+            "de": "Zusatzheizung",
+            "da": "Tilskudsvarmen",
+            "no": "Tilleggsvarmen"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "placeholder": {
+        "en": "60",
+        "nl": "60",
+        "sv": "60",
+        "de": "60",
+        "da": "60",
+        "no": "60"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "example": 60
+    }
+  ]
+}

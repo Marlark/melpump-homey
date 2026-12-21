@@ -1,0 +1,54 @@
+{
+  "id": "hot_water_ready",
+  "title": {
+    "en": "Hot water is ready",
+    "nl": "Warm water is klaar",
+    "sv": "Varmvattnet är klart",
+    "de": "Warmwasser ist bereit",
+    "da": "Det varme vand er klar",
+    "no": "Varmtvannet er klart"
+  },
+  "hint": {
+    "en": "When the hot water tank reaches its target temperature (within 1 °C). Fires again only after hot water has been used (5 °C below the target).",
+    "nl": "Wanneer de boiler de doeltemperatuur bereikt (binnen 1 °C). Gaat pas weer af nadat er warm water is gebruikt (5 °C onder het doel).",
+    "sv": "När varmvattentanken når sin måltemperatur (inom 1 °C). Triggas igen först när varmvatten har använts (5 °C under målet).",
+    "de": "Wenn der Warmwasserspeicher seine Solltemperatur erreicht (bis auf 1 °C). Wird erst wieder ausgelöst, nachdem Warmwasser verbraucht wurde (5 °C unter dem Sollwert).",
+    "da": "Når varmtvandsbeholderen når sin måltemperatur (inden for 1 °C). Udløses først igen, når der er brugt varmt vand (5 °C under målet).",
+    "no": "Når varmtvannstanken når måltemperaturen (innen 1 °C). Utløses først igjen når det er brukt varmtvann (5 °C under målet)."
+  },
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur",
+        "sv": "Temperatur",
+        "de": "Temperatur",
+        "da": "Temperatur",
+        "no": "Temperatur"
+      },
+      "example": 21.5
+    },
+    {
+      "name": "target",
+      "type": "number",
+      "title": {
+        "en": "Target temperature",
+        "nl": "Doeltemperatuur",
+        "sv": "Måltemperatur",
+        "de": "Solltemperatur",
+        "da": "Måltemperatur",
+        "no": "Måltemperatur"
+      },
+      "example": 50
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

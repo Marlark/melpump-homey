@@ -1,0 +1,26 @@
+{
+  "id": "night_mode_running",
+  "title": {
+    "en": "Night mode !{{is|isn't}} running",
+    "nl": "Nachtmodus !{{is|is niet}} actief",
+    "sv": "Nattläge !{{körs|körs inte}}",
+    "de": "Nachtmodus !{{läuft|läuft nicht}}",
+    "da": "Nattilstand !{{kører|kører ikke}}",
+    "no": "Nattmodus !{{kjører|kjører ikke}}"
+  },
+  "hint": {
+    "en": "True while MelPump's night mode is running and has changed the heat pump's settings, not just when it is switched on.",
+    "nl": "Waar zolang de nachtmodus van MelPump actief is en de instellingen van de warmtepomp heeft aangepast, niet alleen als hij aan staat.",
+    "sv": "Sant medan MelPumps nattläge körs och har ändrat värmepumpens inställningar, inte bara när det är påslaget.",
+    "de": "Wahr, solange der Nachtmodus von MelPump läuft und die Einstellungen der Wärmepumpe geändert hat, nicht nur, wenn er eingeschaltet ist.",
+    "da": "Sand, mens MelPumps nattilstand kører og har ændret varmepumpens indstillinger, ikke kun når den er slået til.",
+    "no": "Sann mens MelPumps nattmodus kjører og har endret varmepumpens innstillinger, ikke bare når den er slått på."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

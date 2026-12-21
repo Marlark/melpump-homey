@@ -1,0 +1,95 @@
+{
+  "id": "flow_rate_low",
+  "title": {
+    "en": "Flow rate has been too low",
+    "nl": "Debiet is te laag geweest",
+    "sv": "Flödet har varit för lågt",
+    "de": "Durchfluss war zu niedrig",
+    "da": "Flowet har været for lavt",
+    "no": "Gjennomstrømningen har vært for lav"
+  },
+  "titleFormatted": {
+    "en": "Flow rate has been below [[flow]] l/min for [[minutes]] minutes",
+    "nl": "Debiet is [[minutes]] minuten lang lager geweest dan [[flow]] l/min",
+    "sv": "Flödet har legat under [[flow]] l/min i [[minutes]] minuter",
+    "de": "Durchfluss war [[minutes]] Minuten unter [[flow]] l/min",
+    "da": "Flowet har været under [[flow]] l/min i [[minutes]] minutter",
+    "no": "Gjennomstrømningen har vært under [[flow]] l/min i [[minutes]] minutter"
+  },
+  "hint": {
+    "en": "Only counted while the compressor runs and there is no defrost.",
+    "nl": "Wordt alleen geteld terwijl de compressor draait en er niet ontdooid wordt.",
+    "sv": "Räknas bara medan kompressorn går och ingen avfrostning pågår.",
+    "de": "Wird nur gezählt, während der Verdichter läuft und nicht abgetaut wird.",
+    "da": "Tælles kun, mens kompressoren kører, og der ikke afrimes.",
+    "no": "Telles bare mens kompressoren går og det ikke avrimes."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "flow",
+      "title": {
+        "en": "Flow rate (l/min)",
+        "nl": "Debiet (l/min)",
+        "sv": "Flöde (l/min)",
+        "de": "Durchfluss (l/min)",
+        "da": "Flow (l/min)",
+        "no": "Gjennomstrømning (l/min)"
+      },
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "placeholder": {
+        "en": "8",
+        "nl": "8",
+        "sv": "8",
+        "de": "8",
+        "da": "8",
+        "no": "8"
+      }
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "placeholder": {
+        "en": "10",
+        "nl": "10",
+        "sv": "10",
+        "de": "10",
+        "da": "10",
+        "no": "10"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "flow_rate",
+      "type": "number",
+      "title": {
+        "en": "Flow rate (l/min)",
+        "nl": "Debiet (l/min)",
+        "sv": "Flöde (l/min)",
+        "de": "Durchfluss (l/min)",
+        "da": "Flow (l/min)",
+        "no": "Gjennomstrømning (l/min)"
+      },
+      "example": 6.5
+    }
+  ]
+}

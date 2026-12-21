@@ -1,0 +1,85 @@
+{
+  "id": "short_cycling",
+  "title": {
+    "en": "Compressor starts often",
+    "nl": "Compressor start vaak",
+    "sv": "Kompressorn startar ofta",
+    "de": "Verdichter startet häufig",
+    "da": "Kompressoren starter ofte",
+    "no": "Kompressoren starter ofte"
+  },
+  "titleFormatted": {
+    "en": "Compressor started [[starts]] times within an hour",
+    "nl": "Compressor [[starts]] keer gestart binnen een uur",
+    "sv": "Kompressorn har startat [[starts]] gånger inom en timme",
+    "de": "Verdichter innerhalb einer Stunde [[starts]]-mal gestartet",
+    "da": "Kompressoren er startet [[starts]] gange inden for en time",
+    "no": "Kompressoren har startet [[starts]] ganger innen en time"
+  },
+  "hint": {
+    "en": "Fires once when the compressor reaches this number of starts within the last hour. Many short runs (short cycling) wear the compressor and lower efficiency.",
+    "nl": "Gaat één keer af wanneer de compressor dit aantal starts binnen het laatste uur bereikt. Veel korte runs (pendelen) verslijten de compressor en verlagen het rendement.",
+    "sv": "Triggas en gång när kompressorn når så många starter inom den senaste timmen. Många korta körningar (korta cykler) sliter på kompressorn och sänker verkningsgraden.",
+    "de": "Wird einmal ausgelöst, wenn der Verdichter diese Anzahl Starts innerhalb der letzten Stunde erreicht. Viele kurze Laufzeiten (Takten) verschleißen den Verdichter und senken die Effizienz.",
+    "da": "Udløses én gang, når kompressoren når dette antal starter inden for den seneste time. Mange korte driftsperioder slider på kompressoren og sænker effektiviteten.",
+    "no": "Utløses én gang når kompressoren når dette antallet starter innen den siste timen. Mange korte driftsperioder sliter på kompressoren og senker virkningsgraden."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "starts",
+      "title": {
+        "en": "Starts",
+        "nl": "Starts",
+        "sv": "Starter",
+        "de": "Starts",
+        "da": "Starter",
+        "no": "Starter"
+      },
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "placeholder": {
+        "en": "4",
+        "nl": "4",
+        "sv": "4",
+        "de": "4",
+        "da": "4",
+        "no": "4"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "starts",
+      "type": "number",
+      "title": {
+        "en": "Starts in the last hour",
+        "nl": "Starts in het laatste uur",
+        "sv": "Starter senaste timmen",
+        "de": "Starts in der letzten Stunde",
+        "da": "Starter den seneste time",
+        "no": "Starter siste time"
+      },
+      "example": 4
+    },
+    {
+      "name": "avg_minutes",
+      "type": "number",
+      "title": {
+        "en": "Average run today (min)",
+        "nl": "Gemiddelde looptijd vandaag (min)",
+        "sv": "Medelkörtid idag (min)",
+        "de": "Mittlere Laufzeit heute (Min.)",
+        "da": "Gennemsnitlig drift i dag (min)",
+        "no": "Gjennomsnittlig drift i dag (min)"
+      },
+      "example": 12
+    }
+  ]
+}

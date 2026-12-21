@@ -1,0 +1,49 @@
+{
+  "id": "cop_above",
+  "title": {
+    "en": "COP !{{is|isn't}} above",
+    "nl": "COP !{{is|is niet}} hoger dan",
+    "sv": "COP !{{är|är inte}} över",
+    "de": "COP !{{ist|ist nicht}} über",
+    "da": "COP !{{er|er ikke}} over",
+    "no": "COP !{{er|er ikke}} over"
+  },
+  "titleFormatted": {
+    "en": "COP !{{is|isn't}} above [[cop]]",
+    "nl": "COP !{{is|is niet}} hoger dan [[cop]]",
+    "sv": "COP !{{är|är inte}} över [[cop]]",
+    "de": "COP !{{ist|ist nicht}} über [[cop]]",
+    "da": "COP !{{er|er ikke}} over [[cop]]",
+    "no": "COP !{{er|er ikke}} over [[cop]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "cop",
+      "title": {
+        "en": "COP",
+        "nl": "COP",
+        "sv": "COP",
+        "de": "COP",
+        "da": "COP",
+        "no": "COP"
+      },
+      "min": 0,
+      "max": 15,
+      "step": 0.1,
+      "placeholder": {
+        "en": "3.0",
+        "nl": "3.0",
+        "sv": "3.0",
+        "de": "3.0",
+        "da": "3.0",
+        "no": "3.0"
+      }
+    }
+  ]
+}

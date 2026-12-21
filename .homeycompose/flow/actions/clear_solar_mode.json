@@ -1,0 +1,18 @@
+{
+  "id": "clear_solar_mode",
+  "title": {
+    "en": "Stop solar mode",
+    "nl": "Stop zonnemodus",
+    "sv": "Stoppa solläge",
+    "de": "Solarmodus beenden",
+    "da": "Stop soltilstand",
+    "no": "Stopp solmodus"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

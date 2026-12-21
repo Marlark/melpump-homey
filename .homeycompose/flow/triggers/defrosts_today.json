@@ -1,0 +1,64 @@
+{
+  "id": "defrosts_today",
+  "title": {
+    "en": "Number of defrosts today reaches",
+    "nl": "Aantal ontdooiingen vandaag bereikt",
+    "sv": "Antal avfrostningar idag når",
+    "de": "Anzahl Abtauvorgänge heute erreicht",
+    "da": "Antal afrimninger i dag når",
+    "no": "Antall avriminger i dag når"
+  },
+  "titleFormatted": {
+    "en": "Number of defrosts today reaches [[count]]",
+    "nl": "Aantal ontdooiingen vandaag bereikt [[count]]",
+    "sv": "Antal avfrostningar idag når [[count]]",
+    "de": "Anzahl Abtauvorgänge heute erreicht [[count]]",
+    "da": "Antal afrimninger i dag når [[count]]",
+    "no": "Antall avriminger i dag når [[count]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "count",
+      "title": {
+        "en": "Defrosts",
+        "nl": "Ontdooiingen",
+        "sv": "Avfrostningar",
+        "de": "Abtauvorgänge",
+        "da": "Afrimninger",
+        "no": "Avriminger"
+      },
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "placeholder": {
+        "en": "6",
+        "nl": "6",
+        "sv": "6",
+        "de": "6",
+        "da": "6",
+        "no": "6"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "count",
+      "type": "number",
+      "title": {
+        "en": "Defrosts today",
+        "nl": "Ontdooiingen vandaag",
+        "sv": "Avfrostningar idag",
+        "de": "Abtauvorgänge heute",
+        "da": "Afrimninger i dag",
+        "no": "Avriminger i dag"
+      },
+      "example": 6
+    }
+  ]
+}

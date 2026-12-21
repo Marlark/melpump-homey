@@ -1,0 +1,106 @@
+{
+  "id": "function_active",
+  "title": {
+    "en": "Function !{{is|isn't}} on",
+    "nl": "Functie !{{staat|staat niet}} aan",
+    "sv": "Funktionen !{{är|är inte}} på",
+    "de": "Funktion !{{ist|ist nicht}} eingeschaltet",
+    "da": "Funktionen !{{er|er ikke}} slået til",
+    "no": "Funksjonen !{{er|er ikke}} på"
+  },
+  "titleFormatted": {
+    "en": "[[function]] !{{is|isn't}} on",
+    "nl": "[[function]] !{{staat|staat niet}} aan",
+    "sv": "[[function]] !{{är|är inte}} på",
+    "de": "[[function]] !{{ist|ist nicht}} eingeschaltet",
+    "da": "[[function]] !{{er|er ikke}} slået til",
+    "no": "[[function]] !{{er|er ikke}} på"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "function",
+      "title": {
+        "en": "Function",
+        "nl": "Functie",
+        "sv": "Funktion",
+        "de": "Funktion",
+        "da": "Funktion",
+        "no": "Funksjon"
+      },
+      "values": [
+        {
+          "id": "smart_energy",
+          "title": {
+            "en": "Smart Energy (dynamic pricing)",
+            "nl": "Smart Energy (dynamische prijzen)",
+            "sv": "Smart Energy (dynamiskt elpris)",
+            "de": "Smart Energy (dynamische Preise)",
+            "da": "Smart Energy (dynamisk elpris)",
+            "no": "Smart Energy (dynamisk strømpris)"
+          }
+        },
+        {
+          "id": "night_mode",
+          "title": {
+            "en": "Night mode",
+            "nl": "Nachtmodus",
+            "sv": "Nattläge",
+            "de": "Nachtmodus",
+            "da": "Nattilstand",
+            "no": "Nattmodus"
+          }
+        },
+        {
+          "id": "summer_eco",
+          "title": {
+            "en": "Summer eco",
+            "nl": "Zomer-eco",
+            "sv": "Sommar-eco",
+            "de": "Sommer-Eco",
+            "da": "Sommer-eco",
+            "no": "Sommer-eco"
+          }
+        },
+        {
+          "id": "solar_hot_water",
+          "title": {
+            "en": "Solar mode hot water",
+            "nl": "Zonnemodus warm water",
+            "sv": "Solläge varmvatten",
+            "de": "Solarmodus Warmwasser",
+            "da": "Soltilstand varmt vand",
+            "no": "Solmodus varmtvann"
+          }
+        },
+        {
+          "id": "solar_zone1",
+          "title": {
+            "en": "Solar mode zone 1",
+            "nl": "Zonnemodus zone 1",
+            "sv": "Solläge zon 1",
+            "de": "Solarmodus Zone 1",
+            "da": "Soltilstand zone 1",
+            "no": "Solmodus sone 1"
+          }
+        },
+        {
+          "id": "solar_zone2",
+          "title": {
+            "en": "Solar mode zone 2",
+            "nl": "Zonnemodus zone 2",
+            "sv": "Solläge zon 2",
+            "de": "Solarmodus Zone 2",
+            "da": "Soltilstand zone 2",
+            "no": "Solmodus sone 2"
+          }
+        }
+      ]
+    }
+  ]
+}

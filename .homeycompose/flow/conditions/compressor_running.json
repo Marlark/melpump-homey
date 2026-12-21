@@ -1,0 +1,18 @@
+{
+  "id": "compressor_running",
+  "title": {
+    "en": "Compressor !{{is|isn't}} running",
+    "nl": "Compressor !{{draait|draait niet}}",
+    "sv": "Kompressorn !{{går|går inte}}",
+    "de": "Verdichter !{{läuft|läuft nicht}}",
+    "da": "Kompressoren !{{kører|kører ikke}}",
+    "no": "Kompressoren !{{går|går ikke}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "legionella_completed",
+  "title": {
+    "en": "Legionella run completed",
+    "nl": "Legionellabehandeling voltooid",
+    "sv": "Legionellakörning genomförd",
+    "de": "Legionellenschaltung abgeschlossen",
+    "da": "Legionellakørsel gennemført",
+    "no": "Legionellakjøring fullført"
+  },
+  "tokens": [
+    {
+      "name": "time",
+      "type": "string",
+      "title": {
+        "en": "Time",
+        "nl": "Tijdstip",
+        "sv": "Tidpunkt",
+        "de": "Zeit",
+        "da": "Tidspunkt",
+        "no": "Tidspunkt"
+      },
+      "example": "2026-10-28 03:00"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "connection_restored",
+  "title": {
+    "en": "The heat pump is online again",
+    "nl": "De warmtepomp is weer online",
+    "sv": "Värmepumpen är online igen",
+    "de": "Die Wärmepumpe ist wieder online",
+    "da": "Varmepumpen er online igen",
+    "no": "Varmepumpen er online igjen"
+  },
+  "titleFormatted": {
+    "en": "The heat pump is online again after at least [[minutes]] minutes offline",
+    "nl": "De warmtepomp is weer online na minstens [[minutes]] minuten offline",
+    "sv": "Värmepumpen är online igen efter minst [[minutes]] minuter offline",
+    "de": "Die Wärmepumpe ist wieder online nach mindestens [[minutes]] Minuten offline",
+    "da": "Varmepumpen er online igen efter mindst [[minutes]] minutter offline",
+    "no": "Varmepumpen er online igjen etter minst [[minutes]] minutter frakoblet"
+  },
+  "hint": {
+    "en": "Fires when the connection returns after an outage for which \"The heat pump has been offline\" with the same number of minutes would have fired.",
+    "nl": "Gaat af wanneer de verbinding terugkeert na een storing waarvoor \"De warmtepomp is offline\" met hetzelfde aantal minuten zou zijn afgegaan.",
+    "sv": "Triggas när anslutningen återkommer efter ett avbrott för vilket \"Värmepumpen har varit offline\" med samma antal minuter hade triggats.",
+    "de": "Wird ausgelöst, wenn die Verbindung nach einem Ausfall zurückkehrt, bei dem \"Die Wärmepumpe ist offline\" mit derselben Anzahl Minuten ausgelöst worden wäre.",
+    "da": "Udløses, når forbindelsen vender tilbage efter et udfald, som \"Varmepumpen har været offline\" med det samme antal minutter ville have udløst.",
+    "no": "Utløses når tilkoblingen kommer tilbake etter et avbrudd som \"Varmepumpen har vært frakoblet\" med samme antall minutter ville ha utløst."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes offline",
+        "nl": "Minuten offline",
+        "sv": "Minuter offline",
+        "de": "Minuten offline",
+        "da": "Minutter offline",
+        "no": "Minutter offline"
+      },
+      "min": 5,
+      "max": 1440,
+      "step": 5,
+      "placeholder": {
+        "en": "30",
+        "nl": "30",
+        "sv": "30",
+        "de": "30",
+        "da": "30",
+        "no": "30"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "minutes",
+      "type": "number",
+      "title": {
+        "en": "Minutes offline",
+        "nl": "Minuten offline",
+        "sv": "Minuter offline",
+        "de": "Minuten offline",
+        "da": "Minutter offline",
+        "no": "Minutter offline"
+      },
+      "example": 45
+    }
+  ]
+}

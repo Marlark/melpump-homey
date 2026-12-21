@@ -1,0 +1,18 @@
+{
+  "id": "solar_mode_active",
+  "title": {
+    "en": "Solar mode !{{is|isn't}} active",
+    "nl": "Zonnemodus !{{is|is niet}} actief",
+    "sv": "Solläget !{{är|är inte}} aktivt",
+    "de": "Solarmodus !{{ist|ist nicht}} aktiv",
+    "da": "Soltilstand !{{er|er ikke}} aktiv",
+    "no": "Solmodus !{{er|er ikke}} aktiv"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

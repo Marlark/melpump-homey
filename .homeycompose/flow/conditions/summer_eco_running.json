@@ -1,0 +1,18 @@
+{
+  "id": "summer_eco_running",
+  "title": {
+    "en": "Summer eco !{{is|isn't}} running",
+    "nl": "Zomer-eco !{{is|is niet}} actief",
+    "sv": "Sommar-eco !{{körs|körs inte}}",
+    "de": "Sommer-Eco !{{läuft|läuft nicht}}",
+    "da": "Sommer-eco !{{kører|kører ikke}}",
+    "no": "Sommer-eco !{{kjører|kjører ikke}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

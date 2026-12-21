@@ -1,0 +1,33 @@
+{
+  "id": "night_mode_activated",
+  "title": {
+    "en": "Night mode activated",
+    "nl": "Nachtmodus geactiveerd",
+    "sv": "Nattläge aktiverat",
+    "de": "Nachtmodus aktiviert",
+    "da": "Nattilstand aktiveret",
+    "no": "Nattmodus aktivert"
+  },
+  "tokens": [
+    {
+      "name": "ends",
+      "type": "string",
+      "title": {
+        "en": "Ends at",
+        "nl": "Eindigt om",
+        "sv": "Slutar",
+        "de": "Endet um",
+        "da": "Slutter",
+        "no": "Slutter"
+      },
+      "example": "06:00"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

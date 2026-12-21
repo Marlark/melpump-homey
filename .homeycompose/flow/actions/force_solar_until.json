@@ -1,0 +1,46 @@
+{
+  "id": "force_solar_until",
+  "title": {
+    "en": "Force solar mode until a time",
+    "nl": "Forceer zonnemodus tot een tijdstip",
+    "sv": "Tvinga solläge till en tid",
+    "de": "Solarmodus bis zu einer Uhrzeit erzwingen",
+    "da": "Tving soltilstand til et tidspunkt",
+    "no": "Tving solmodus til et tidspunkt"
+  },
+  "titleFormatted": {
+    "en": "Force solar mode until [[time]]",
+    "nl": "Forceer zonnemodus tot [[time]]",
+    "sv": "Tvinga solläge till kl. [[time]]",
+    "de": "Solarmodus bis [[time]] Uhr erzwingen",
+    "da": "Tving soltilstand til kl. [[time]]",
+    "no": "Tving solmodus til kl. [[time]]"
+  },
+  "hint": {
+    "en": "Uses the heat pump's time zone. A time that has already passed today means tomorrow.",
+    "nl": "Gebruikt de tijdzone van de warmtepomp. Een tijd die vandaag al voorbij is, betekent morgen.",
+    "sv": "Använder värmepumpens tidszon. En tid som redan passerats idag gäller i morgon.",
+    "de": "Verwendet die Zeitzone der Wärmepumpe. Eine heute bereits vergangene Uhrzeit bedeutet morgen.",
+    "da": "Bruger varmepumpens tidszone. Et tidspunkt, der allerede er passeret i dag, gælder i morgen.",
+    "no": "Bruker varmepumpens tidssone. Et tidspunkt som allerede er passert i dag, gjelder i morgen."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "time",
+      "name": "time",
+      "title": {
+        "en": "Time",
+        "nl": "Tijd",
+        "sv": "Tid",
+        "de": "Zeit",
+        "da": "Tidspunkt",
+        "no": "Tidspunkt"
+      }
+    }
+  ]
+}

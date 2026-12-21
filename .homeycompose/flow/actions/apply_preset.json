@@ -1,0 +1,81 @@
+{
+  "id": "apply_preset",
+  "title": {
+    "en": "Apply temperature preset",
+    "nl": "Pas temperatuurvoorinstelling toe",
+    "sv": "Använd temperaturförval",
+    "de": "Temperaturvorgabe anwenden",
+    "da": "Anvend temperaturforvalg",
+    "no": "Bruk temperaturforvalg"
+  },
+  "titleFormatted": {
+    "en": "Apply preset [[preset]]",
+    "nl": "Pas voorinstelling [[preset]] toe",
+    "sv": "Använd förval [[preset]]",
+    "de": "Vorgabe [[preset]] anwenden",
+    "da": "Anvend forvalg [[preset]]",
+    "no": "Bruk forvalg [[preset]]"
+  },
+  "hint": {
+    "en": "Uses the Away / Home / Boost temperatures configured in MelPump.",
+    "nl": "Gebruikt de Weg / Thuis / Boost-temperaturen die in MelPump zijn ingesteld.",
+    "sv": "Använder temperaturerna Borta / Hemma / Boost som är inställda i MelPump.",
+    "de": "Verwendet die in MelPump eingestellten Temperaturen für Abwesend / Zuhause / Boost.",
+    "da": "Bruger temperaturerne for Ude / Hjemme / Boost, der er indstillet i MelPump.",
+    "no": "Bruker temperaturene for Borte / Hjemme / Boost som er satt i MelPump."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "preset",
+      "title": {
+        "en": "Preset",
+        "nl": "Voorinstelling",
+        "sv": "Förval",
+        "de": "Vorgabe",
+        "da": "Forvalg",
+        "no": "Forvalg"
+      },
+      "values": [
+        {
+          "id": "away",
+          "title": {
+            "en": "Away",
+            "nl": "Weg",
+            "sv": "Borta",
+            "de": "Abwesend",
+            "da": "Ude",
+            "no": "Borte"
+          }
+        },
+        {
+          "id": "home",
+          "title": {
+            "en": "Home",
+            "nl": "Thuis",
+            "sv": "Hemma",
+            "de": "Zuhause",
+            "da": "Hjemme",
+            "no": "Hjemme"
+          }
+        },
+        {
+          "id": "boost",
+          "title": {
+            "en": "Boost",
+            "nl": "Boost",
+            "sv": "Boost",
+            "de": "Boost",
+            "da": "Boost",
+            "no": "Boost"
+          }
+        }
+      ]
+    }
+  ]
+}

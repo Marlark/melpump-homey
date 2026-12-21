@@ -1,0 +1,57 @@
+{
+  "id": "set_electricity_price",
+  "title": {
+    "en": "Set the electricity price",
+    "nl": "Stel de elektriciteitsprijs in",
+    "sv": "Ställ in elpriset",
+    "de": "Strompreis festlegen",
+    "da": "Indstil elprisen",
+    "no": "Sett strømprisen"
+  },
+  "titleFormatted": {
+    "en": "Set the electricity price to [[price]] per kWh",
+    "nl": "Stel de elektriciteitsprijs in op [[price]] per kWh",
+    "sv": "Ställ in elpriset till [[price]] per kWh",
+    "de": "Strompreis auf [[price]] pro kWh festlegen",
+    "da": "Indstil elprisen til [[price]] pr. kWh",
+    "no": "Sett strømprisen til [[price]] per kWh"
+  },
+  "hint": {
+    "en": "Price per kWh in your own currency, for example from a Tibber, Nord Pool or Homey Energy price Flow. Run it each time the price changes; the app uses the latest price. It adds cost today, yesterday and this month to the device, counted from the day the first price is set (that whole day). Hours without live readings are counted at the day's average price.",
+    "nl": "Prijs per kWh in je eigen valuta, bijvoorbeeld van een Tibber-, Nord Pool- of Homey Energy-prijs-Flow. Voer dit uit telkens wanneer de prijs verandert; de app gebruikt de laatste prijs. Het voegt kosten voor vandaag, gisteren en deze maand toe aan het apparaat, geteld vanaf de dag dat de eerste prijs is ingesteld (die hele dag). Uren zonder live metingen worden geteld tegen de gemiddelde prijs van die dag.",
+    "sv": "Pris per kWh i din egen valuta, till exempel från en Tibber-, Nord Pool- eller Homey Energy-prisflow. Kör den varje gång priset ändras; appen använder det senaste priset. Den lägger till kostnad för idag, igår och denna månad på enheten, räknat från den dag det första priset sätts (hela den dagen). Timmar utan live-mätvärden räknas till dagens genomsnittspris.",
+    "de": "Preis pro kWh in deiner eigenen Währung, zum Beispiel aus einem Tibber-, Nord-Pool- oder Homey-Energy-Preis-Flow. Führe die Karte jedes Mal aus, wenn sich der Preis ändert; die App verwendet den neuesten Preis. Sie fügt dem Gerät Kosten für heute, gestern und diesen Monat hinzu, gezählt ab dem Tag, an dem der erste Preis gesetzt wird (den ganzen Tag). Stunden ohne Live-Messwerte werden mit dem Durchschnittspreis des Tages gerechnet.",
+    "da": "Pris pr. kWh i din egen valuta, for eksempel fra et Tibber-, Nord Pool- eller Homey Energy-prisflow. Kør den, hver gang prisen ændres; appen bruger den seneste pris. Den lægger omkostninger til i dag, i går og denne måned på enheden, talt fra den dag, den første pris sættes (hele den dag). Timer uden live-målinger regnes til dagens gennemsnitspris.",
+    "no": "Pris per kWh i din egen valuta, for eksempel fra en Tibber-, Nord Pool- eller Homey Energy-prisflow. Kjør den hver gang prisen endres; appen bruker siste pris. Den legger til kostnad for i dag, i går og denne måneden på enheten, regnet fra den dagen den første prisen settes (hele den dagen). Timer uten live-målinger regnes til dagens gjennomsnittspris."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "price",
+      "title": {
+        "en": "Price per kWh",
+        "nl": "Prijs per kWh",
+        "sv": "Pris per kWh",
+        "de": "Preis pro kWh",
+        "da": "Pris pr. kWh",
+        "no": "Pris per kWh"
+      },
+      "step": 0.001,
+      "min": -100,
+      "max": 10000,
+      "placeholder": {
+        "en": "1.5",
+        "nl": "1.5",
+        "sv": "1.5",
+        "de": "1.5",
+        "da": "1.5",
+        "no": "1.5"
+      }
+    }
+  ]
+}

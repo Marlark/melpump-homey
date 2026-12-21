@@ -1,0 +1,62 @@
+{
+  "id": "zone_active",
+  "title": {
+    "en": "Zone !{{is|isn't}} heating/cooling",
+    "nl": "Zone !{{verwarmt/koelt|verwarmt/koelt niet}}",
+    "sv": "Zonen !{{värmer/kyler|värmer/kyler inte}}",
+    "de": "Zone !{{heizt/kühlt|heizt/kühlt nicht}}",
+    "da": "Zonen !{{varmer/køler|varmer/køler ikke}}",
+    "no": "Sonen !{{varmer/kjøler|varmer/kjøler ikke}}"
+  },
+  "titleFormatted": {
+    "en": "Zone [[zone]] !{{is|isn't}} heating/cooling",
+    "nl": "Zone [[zone]] !{{verwarmt/koelt|verwarmt/koelt niet}}",
+    "sv": "Zon [[zone]] !{{värmer/kyler|värmer/kyler inte}}",
+    "de": "Zone [[zone]] !{{heizt/kühlt|heizt/kühlt nicht}}",
+    "da": "Zone [[zone]] !{{varmer/køler|varmer/køler ikke}}",
+    "no": "Sone [[zone]] !{{varmer/kjøler|varmer/kjøler ikke}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    }
+  ]
+}

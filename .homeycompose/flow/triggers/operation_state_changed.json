@@ -1,0 +1,54 @@
+{
+  "id": "operation_state_changed",
+  "title": {
+    "en": "Operation changed",
+    "nl": "Werking is veranderd",
+    "sv": "Drift har ändrats",
+    "de": "Betrieb hat sich geändert",
+    "da": "Drift er ændret",
+    "no": "Drift er endret"
+  },
+  "hint": {
+    "en": "E.g. from heating to hot water or defrost.",
+    "nl": "Bijv. van verwarmen naar warm water of ontdooien.",
+    "sv": "T.ex. från värme till varmvatten eller avfrostning.",
+    "de": "Z. B. von Heizen zu Warmwasser oder Abtauen.",
+    "da": "F.eks. fra opvarmning til varmt vand eller afrimning.",
+    "no": "F.eks. fra oppvarming til varmtvann eller avriming."
+  },
+  "tokens": [
+    {
+      "name": "state",
+      "type": "string",
+      "title": {
+        "en": "New operation",
+        "nl": "Nieuwe werking",
+        "sv": "Ny drift",
+        "de": "Neuer Betrieb",
+        "da": "Ny drift",
+        "no": "Ny drift"
+      },
+      "example": "Hot water"
+    },
+    {
+      "name": "previous",
+      "type": "string",
+      "title": {
+        "en": "Previous operation",
+        "nl": "Vorige werking",
+        "sv": "Föregående drift",
+        "de": "Vorheriger Betrieb",
+        "da": "Forrige drift",
+        "no": "Forrige drift"
+      },
+      "example": "Heating"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

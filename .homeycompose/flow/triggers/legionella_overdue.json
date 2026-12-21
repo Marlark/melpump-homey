@@ -1,0 +1,64 @@
+{
+  "id": "legionella_overdue",
+  "title": {
+    "en": "No legionella run for a number of days",
+    "nl": "Geen legionellabehandeling gedurende een aantal dagen",
+    "sv": "Ingen legionellakörning på ett antal dagar",
+    "de": "Keine Legionellenschaltung seit einer Anzahl Tagen",
+    "da": "Ingen legionellakørsel i et antal dage",
+    "no": "Ingen legionellakjøring på et antall dager"
+  },
+  "titleFormatted": {
+    "en": "No legionella run for [[days]] days",
+    "nl": "Geen legionellabehandeling gedurende [[days]] dagen",
+    "sv": "Ingen legionellakörning på [[days]] dagar",
+    "de": "Seit [[days]] Tagen keine Legionellenschaltung",
+    "da": "Ingen legionellakørsel i [[days]] dage",
+    "no": "Ingen legionellakjøring på [[days]] dager"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "number",
+      "name": "days",
+      "title": {
+        "en": "Days",
+        "nl": "Dagen",
+        "sv": "Dagar",
+        "de": "Tage",
+        "da": "Dage",
+        "no": "Dager"
+      },
+      "min": 1,
+      "max": 365,
+      "step": 1,
+      "placeholder": {
+        "en": "14",
+        "nl": "14",
+        "sv": "14",
+        "de": "14",
+        "da": "14",
+        "no": "14"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "days",
+      "type": "number",
+      "title": {
+        "en": "Days without a legionella run",
+        "nl": "Dagen zonder legionellabehandeling",
+        "sv": "Dagar utan legionellakörning",
+        "de": "Tage ohne Legionellenschaltung",
+        "da": "Dage uden legionellakørsel",
+        "no": "Dager uten legionellakjøring"
+      },
+      "example": 14
+    }
+  ]
+}

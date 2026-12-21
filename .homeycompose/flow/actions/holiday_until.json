@@ -1,0 +1,58 @@
+{
+  "id": "holiday_until",
+  "title": {
+    "en": "Turn on holiday mode until",
+    "nl": "Vakantiemodus aanzetten tot",
+    "sv": "Slå på semesterläge till",
+    "de": "Urlaubsmodus einschalten bis",
+    "da": "Slå feriemodus til indtil",
+    "no": "Slå på feriemodus til"
+  },
+  "titleFormatted": {
+    "en": "Turn on holiday mode until [[date]] at [[time]]",
+    "nl": "Vakantiemodus aanzetten tot [[date]] om [[time]]",
+    "sv": "Slå på semesterläge till [[date]] kl. [[time]]",
+    "de": "Urlaubsmodus einschalten bis [[date]] um [[time]]",
+    "da": "Slå feriemodus til indtil [[date]] kl. [[time]]",
+    "no": "Slå på feriemodus til [[date]] kl. [[time]]"
+  },
+  "hint": {
+    "en": "The app switches holiday mode off again at that moment (the heat pump's time zone). Switching holiday mode off earlier cancels it.",
+    "nl": "De app zet de vakantiemodus op dat moment weer uit (tijdzone van de warmtepomp). Eerder uitzetten annuleert dit.",
+    "sv": "Appen slår av semesterläget igen vid den tidpunkten (värmepumpens tidszon). Slår du av semesterläget tidigare avbryts det.",
+    "de": "Die App schaltet den Urlaubsmodus zu diesem Zeitpunkt wieder aus (Zeitzone der Wärmepumpe). Früheres Ausschalten bricht dies ab.",
+    "da": "Appen slår feriemodus fra igen på det tidspunkt (varmepumpens tidszone). Slår du feriemodus fra før, annulleres det.",
+    "no": "Appen slår av feriemodus igjen på det tidspunktet (varmepumpens tidssone). Slår du av feriemodus tidligere, avbrytes det."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "date",
+      "name": "date",
+      "title": {
+        "en": "Date",
+        "nl": "Datum",
+        "sv": "Datum",
+        "de": "Datum",
+        "da": "Dato",
+        "no": "Dato"
+      }
+    },
+    {
+      "type": "time",
+      "name": "time",
+      "title": {
+        "en": "Time",
+        "nl": "Tijd",
+        "sv": "Tid",
+        "de": "Uhrzeit",
+        "da": "Tidspunkt",
+        "no": "Tidspunkt"
+      }
+    }
+  ]
+}

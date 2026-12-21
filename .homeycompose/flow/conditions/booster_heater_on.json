@@ -1,0 +1,18 @@
+{
+  "id": "booster_heater_on",
+  "title": {
+    "en": "Booster heater !{{is|isn't}} on",
+    "nl": "Bijverwarming !{{is|is niet}} aan",
+    "sv": "Tillskottsvärmen !{{är|är inte}} på",
+    "de": "Zusatzheizung !{{ist|ist nicht}} eingeschaltet",
+    "da": "Tilskudsvarmen !{{er|er ikke}} tændt",
+    "no": "Tilleggsvarmen !{{er|er ikke}} på"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

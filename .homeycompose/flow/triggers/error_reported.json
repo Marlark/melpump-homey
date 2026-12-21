@@ -1,0 +1,33 @@
+{
+  "id": "error_reported",
+  "title": {
+    "en": "Heat pump reports an error",
+    "nl": "Warmtepomp meldt een storing",
+    "sv": "Värmepumpen rapporterar ett fel",
+    "de": "Wärmepumpe meldet eine Störung",
+    "da": "Varmepumpen rapporterer en fejl",
+    "no": "Varmepumpen rapporterer en feil"
+  },
+  "tokens": [
+    {
+      "name": "error_code",
+      "type": "string",
+      "title": {
+        "en": "Error code",
+        "nl": "Storingscode",
+        "sv": "Felkod",
+        "de": "Fehlercode",
+        "da": "Fejlkode",
+        "no": "Feilkode"
+      },
+      "example": "U4"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

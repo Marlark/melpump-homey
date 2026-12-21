@@ -1,0 +1,131 @@
+{
+  "id": "block_function",
+  "title": {
+    "en": "Block or allow heating, cooling or hot water",
+    "nl": "Blokkeer of sta verwarming, koeling of warm water toe",
+    "sv": "Blockera eller tillåt värme, kyla eller varmvatten",
+    "de": "Heizen, Kühlen oder Warmwasser sperren oder freigeben",
+    "da": "Bloker eller tillad opvarmning, køling eller varmt vand",
+    "no": "Blokker eller tillat oppvarming, kjøling eller varmtvann"
+  },
+  "titleFormatted": {
+    "en": "[[action]] [[target]]",
+    "nl": "[[action]] [[target]]",
+    "sv": "[[action]] [[target]]",
+    "de": "[[target]] [[action]]",
+    "da": "[[action]] [[target]]",
+    "no": "[[action]] [[target]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "action",
+      "title": {
+        "en": "Action",
+        "nl": "Actie",
+        "sv": "Åtgärd",
+        "de": "Aktion",
+        "da": "Handling",
+        "no": "Handling"
+      },
+      "values": [
+        {
+          "id": "block",
+          "title": {
+            "en": "Block",
+            "nl": "Blokkeer",
+            "sv": "Blockera",
+            "de": "sperren",
+            "da": "Bloker",
+            "no": "Blokker"
+          }
+        },
+        {
+          "id": "allow",
+          "title": {
+            "en": "Allow",
+            "nl": "Sta toe",
+            "sv": "Tillåt",
+            "de": "freigeben",
+            "da": "Tillad",
+            "no": "Tillat"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "target",
+      "title": {
+        "en": "What",
+        "nl": "Wat",
+        "sv": "Vad",
+        "de": "Was",
+        "da": "Hvad",
+        "no": "Hva"
+      },
+      "values": [
+        {
+          "id": "hot_water",
+          "title": {
+            "en": "hot water",
+            "nl": "warm water",
+            "sv": "varmvatten",
+            "de": "Warmwasser",
+            "da": "varmt vand",
+            "no": "varmtvann"
+          }
+        },
+        {
+          "id": "heating_zone1",
+          "title": {
+            "en": "heating zone 1",
+            "nl": "verwarming zone 1",
+            "sv": "värme zon 1",
+            "de": "Heizen Zone 1",
+            "da": "opvarmning zone 1",
+            "no": "oppvarming sone 1"
+          }
+        },
+        {
+          "id": "heating_zone2",
+          "title": {
+            "en": "heating zone 2",
+            "nl": "verwarming zone 2",
+            "sv": "värme zon 2",
+            "de": "Heizen Zone 2",
+            "da": "opvarmning zone 2",
+            "no": "oppvarming sone 2"
+          }
+        },
+        {
+          "id": "cooling_zone1",
+          "title": {
+            "en": "cooling zone 1",
+            "nl": "koeling zone 1",
+            "sv": "kyla zon 1",
+            "de": "Kühlen Zone 1",
+            "da": "køling zone 1",
+            "no": "kjøling sone 1"
+          }
+        },
+        {
+          "id": "cooling_zone2",
+          "title": {
+            "en": "cooling zone 2",
+            "nl": "koeling zone 2",
+            "sv": "kyla zon 2",
+            "de": "Kühlen Zone 2",
+            "da": "køling zone 2",
+            "no": "kjøling sone 2"
+          }
+        }
+      ]
+    }
+  ]
+}

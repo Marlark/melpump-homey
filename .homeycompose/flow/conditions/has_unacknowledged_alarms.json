@@ -1,0 +1,26 @@
+{
+  "id": "has_unacknowledged_alarms",
+  "title": {
+    "en": "There !{{are|are no}} unacknowledged MelPump alarms",
+    "nl": "Er !{{zijn|zijn geen}} onbevestigde MelPump-alarmen",
+    "sv": "Det !{{finns|finns inga}} okvitterade MelPump-larm",
+    "de": "Es !{{gibt|gibt keine}} nicht quittierte MelPump-Alarme",
+    "da": "Der !{{er|er ingen}} ukvitterede MelPump-alarmer",
+    "no": "Det !{{finnes|finnes ingen}} ukvitterte MelPump-alarmer"
+  },
+  "hint": {
+    "en": "Based on today's alarms, checked every 15 minutes.",
+    "nl": "Op basis van de alarmen van vandaag, elke 15 minuten gecontroleerd.",
+    "sv": "Baseras på dagens larm, som kontrolleras var 15:e minut.",
+    "de": "Basierend auf den heutigen Alarmen, alle 15 Minuten geprüft.",
+    "da": "Baseret på dagens alarmer, som kontrolleres hvert 15. minut.",
+    "no": "Basert på dagens alarmer, som kontrolleres hvert 15. minutt."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

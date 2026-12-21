@@ -1,0 +1,183 @@
+{
+  "id": "set_zone_mode",
+  "title": {
+    "en": "Set zone control mode",
+    "nl": "Zet regelmodus van zone",
+    "sv": "Ställ in styrsätt för zon",
+    "de": "Regelungsart der Zone einstellen",
+    "da": "Indstil zonens reguleringstilstand",
+    "no": "Still inn sonens reguleringsmodus"
+  },
+  "titleFormatted": {
+    "en": "Set zone [[zone]] control mode to [[mode]]",
+    "nl": "Zet regelmodus van zone [[zone]] op [[mode]]",
+    "sv": "Ställ in styrsätt för zon [[zone]] till [[mode]]",
+    "de": "Regelungsart von Zone [[zone]] auf [[mode]] einstellen",
+    "da": "Indstil reguleringstilstand for zone [[zone]] til [[mode]]",
+    "no": "Still inn reguleringsmodus for sone [[zone]] til [[mode]]"
+  },
+  "hint": {
+    "en": "Changes how the heat pump regulates the zone. Only change this if you know which mode your installation is set up for.",
+    "nl": "Wijzigt hoe de warmtepomp de zone regelt. Wijzig dit alleen als je weet voor welke modus je installatie is ingericht.",
+    "sv": "Ändrar hur värmepumpen reglerar zonen. Ändra bara detta om du vet vilket styrsätt din installation är anpassad för.",
+    "de": "Ändert, wie die Wärmepumpe die Zone regelt. Ändere dies nur, wenn du weißt, für welchen Modus deine Anlage ausgelegt ist.",
+    "da": "Ændrer, hvordan varmepumpen regulerer zonen. Ændr det kun, hvis du ved, hvilken tilstand dit anlæg er indstillet til.",
+    "no": "Endrer hvordan varmepumpen regulerer sonen. Endre dette bare hvis du vet hvilken modus anlegget ditt er satt opp for."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Control mode",
+        "nl": "Regelmodus",
+        "sv": "Styrsätt",
+        "de": "Regelungsart",
+        "da": "Reguleringstilstand",
+        "no": "Reguleringsmodus"
+      },
+      "values": [
+        {
+          "id": "room_control",
+          "title": {
+            "en": "Room control",
+            "nl": "Ruimteregeling",
+            "sv": "Rumsstyrning",
+            "de": "Raumregelung",
+            "da": "Rumregulering",
+            "no": "Romregulering"
+          }
+        },
+        {
+          "id": "heat_curve",
+          "title": {
+            "en": "Heat curve",
+            "nl": "Stookcurve",
+            "sv": "Värmekurva",
+            "de": "Heizkurve",
+            "da": "Varmekurve",
+            "no": "Varmekurve"
+          }
+        },
+        {
+          "id": "online_curve",
+          "title": {
+            "en": "Online curve",
+            "nl": "Online curve",
+            "sv": "Onlinekurva",
+            "de": "Online-Kurve",
+            "da": "Online-kurve",
+            "no": "Online-kurve"
+          }
+        },
+        {
+          "id": "constant_flow",
+          "title": {
+            "en": "Constant flow",
+            "nl": "Constante aanvoer",
+            "sv": "Fast framledning",
+            "de": "Konstanter Vorlauf",
+            "da": "Konstant fremløb",
+            "no": "Konstant tur"
+          }
+        },
+        {
+          "id": "pool",
+          "title": {
+            "en": "Pool temperature",
+            "nl": "Zwembadtemperatuur",
+            "sv": "Pooltemperatur",
+            "de": "Pooltemperatur",
+            "da": "Pooltemperatur",
+            "no": "Bassengtemperatur"
+          }
+        },
+        {
+          "id": "cooling_room_control",
+          "title": {
+            "en": "Cooling room control",
+            "nl": "Koeling ruimteregeling",
+            "sv": "Kyla rumsstyrning",
+            "de": "Kühlung Raumregelung",
+            "da": "Køling rumregulering",
+            "no": "Kjøling romregulering"
+          }
+        },
+        {
+          "id": "cooling_flow",
+          "title": {
+            "en": "Cooling flow",
+            "nl": "Koelaanvoer",
+            "sv": "Kylframledning",
+            "de": "Kühlvorlauf",
+            "da": "Kølefremløb",
+            "no": "Kjøletur"
+          }
+        },
+        {
+          "id": "cooling_curve",
+          "title": {
+            "en": "Cooling curve",
+            "nl": "Koelcurve",
+            "sv": "Kylkurva",
+            "de": "Kühlkurve",
+            "da": "Kølekurve",
+            "no": "Kjølekurve"
+          }
+        },
+        {
+          "id": "cooling_dry_up",
+          "title": {
+            "en": "Cooling dry up",
+            "nl": "Koeling droogstoken",
+            "sv": "Kyla uttorkning",
+            "de": "Kühlung Estrichtrocknung",
+            "da": "Køling udtørring",
+            "no": "Kjøling uttørking"
+          }
+        }
+      ]
+    }
+  ]
+}

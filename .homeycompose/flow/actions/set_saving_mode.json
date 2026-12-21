@@ -1,0 +1,70 @@
+{
+  "id": "set_saving_mode",
+  "title": {
+    "en": "Turn saving mode on or off",
+    "nl": "Zet bespaarmodus aan of uit",
+    "sv": "Slå på eller av sparläge",
+    "de": "Sparmodus ein- oder ausschalten",
+    "da": "Slå sparetilstand til eller fra",
+    "no": "Slå sparemodus på eller av"
+  },
+  "titleFormatted": {
+    "en": "Turn saving mode [[state]]",
+    "nl": "Zet bespaarmodus [[state]]",
+    "sv": "Slå [[state]] sparläge",
+    "de": "Sparmodus [[state]]schalten",
+    "da": "Slå sparetilstand [[state]]",
+    "no": "Slå sparemodus [[state]]"
+  },
+  "hint": {
+    "en": "Saving mode is MelPump's Smart Energy (dynamic electricity pricing).",
+    "nl": "Bespaarmodus is Smart Energy van MelPump (dynamische stroomprijzen).",
+    "sv": "Sparläge är MelPumps Smart Energy (dynamiskt elpris).",
+    "de": "Der Sparmodus ist Smart Energy von MelPump (dynamische Strompreise).",
+    "da": "Sparetilstand er MelPumps Smart Energy (dynamisk elpris).",
+    "no": "Sparemodus er MelPumps Smart Energy (dynamisk strømpris)."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "nl": "Stand",
+        "sv": "Läge",
+        "de": "Zustand",
+        "da": "Tilstand",
+        "no": "Tilstand"
+      },
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "on",
+            "nl": "aan",
+            "sv": "på",
+            "de": "ein",
+            "da": "til",
+            "no": "på"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "off",
+            "nl": "uit",
+            "sv": "av",
+            "de": "aus",
+            "da": "fra",
+            "no": "av"
+          }
+        }
+      ]
+    }
+  ]
+}

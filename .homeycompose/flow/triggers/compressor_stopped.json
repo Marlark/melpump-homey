@@ -1,0 +1,33 @@
+{
+  "id": "compressor_stopped",
+  "title": {
+    "en": "Compressor stopped",
+    "nl": "Compressor gestopt",
+    "sv": "Kompressorn stoppade",
+    "de": "Verdichter gestoppt",
+    "da": "Kompressoren stoppede",
+    "no": "Kompressoren stoppet"
+  },
+  "tokens": [
+    {
+      "name": "run_minutes",
+      "type": "number",
+      "title": {
+        "en": "Run time (minutes)",
+        "nl": "Looptijd (minuten)",
+        "sv": "Drifttid (minuter)",
+        "de": "Laufzeit (Minuten)",
+        "da": "Driftstid (minutter)",
+        "no": "Driftstid (minutter)"
+      },
+      "example": 42
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

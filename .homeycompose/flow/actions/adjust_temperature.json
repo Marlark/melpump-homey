@@ -1,0 +1,116 @@
+{
+  "id": "adjust_temperature",
+  "title": {
+    "en": "Raise or lower the room temperature for a while",
+    "nl": "Kamertemperatuur tijdelijk verhogen of verlagen",
+    "sv": "Höj eller sänk rumstemperaturen en stund",
+    "de": "Raumtemperatur eine Zeit lang erhöhen oder senken",
+    "da": "Hæv eller sænk rumtemperaturen i et stykke tid",
+    "no": "Øk eller senk romtemperaturen en stund"
+  },
+  "titleFormatted": {
+    "en": "Change the zone [[zone]] temperature by [[degrees]] °C for [[hours]] hours",
+    "nl": "Wijzig de temperatuur van zone [[zone]] met [[degrees]] °C gedurende [[hours]] uur",
+    "sv": "Ändra temperaturen i zon [[zone]] med [[degrees]] °C i [[hours]] timmar",
+    "de": "Temperatur von Zone [[zone]] um [[degrees]] °C für [[hours]] Stunden ändern",
+    "da": "Ændr temperaturen i zone [[zone]] med [[degrees]] °C i [[hours]] timer",
+    "no": "Endre temperaturen i sone [[zone]] med [[degrees]] °C i [[hours]] timer"
+  },
+  "hint": {
+    "en": "Raises (positive) or lowers (negative) the target temperature and sets it back afterwards, also after an app restart. Running the card again counts from the original temperature. Changing the temperature from Homey cancels the timer. If MelPump (for example saving or night mode) has changed the temperature at the end time, the app waits until that mode ends; if the temperature was changed by someone else, it is left as it is.",
+    "nl": "Verhoogt (positief) of verlaagt (negatief) de doeltemperatuur en zet deze daarna terug, ook na een herstart van de app. De kaart opnieuw uitvoeren telt vanaf de oorspronkelijke temperatuur. Het wijzigen van de temperatuur vanuit Homey annuleert de timer. Als MelPump (bijvoorbeeld bij sparen of nachtmodus) de temperatuur op de eindtijd heeft gewijzigd, wacht de app tot die modus eindigt; is de temperatuur door iemand anders gewijzigd, dan blijft die staan.",
+    "sv": "Höjer (positivt) eller sänker (negativt) måltemperaturen och återställer den sedan, även efter en omstart av appen. Kör du kortet igen räknar appen från den ursprungliga temperaturen. Om du ändrar temperaturen från Homey avbryts timern. Om MelPump (till exempel vid sparläge eller nattläge) har ändrat temperaturen vid sluttiden väntar appen tills det läget är slut; har någon annan ändrat temperaturen lämnas den som den är.",
+    "de": "Erhöht (positiv) oder senkt (negativ) die Solltemperatur und stellt sie danach wieder zurück, auch nach einem Neustart der App. Wird die Karte erneut ausgeführt, zählt dies ab der ursprünglichen Temperatur. Eine Änderung der Temperatur in Homey bricht den Timer ab. Hat MelPump (zum Beispiel beim Sparmodus oder Nachtmodus) die Temperatur zum Endzeitpunkt geändert, wartet die App, bis dieser Modus endet; wurde die Temperatur von jemand anderem geändert, bleibt sie unverändert.",
+    "da": "Hæver (positiv) eller sænker (negativ) måltemperaturen og sætter den tilbage bagefter, også efter en genstart af appen. Kører kortet igen, tælles der fra den oprindelige temperatur. Ændring af temperaturen fra Homey annullerer timeren. Hvis MelPump (for eksempel ved sparetilstand eller nattilstand) har ændret temperaturen ved sluttidspunktet, venter appen, til den tilstand er slut; er temperaturen ændret af en anden, lades den være.",
+    "no": "Øker (positivt) eller senker (negativt) måltemperaturen og setter den tilbake etterpå, også etter en omstart av appen. Kjører du kortet på nytt, telles det fra den opprinnelige temperaturen. Endring av temperaturen fra Homey avbryter tidtakeren. Hvis MelPump (for eksempel sparemodus eller nattmodus) har endret temperaturen ved sluttidspunktet, venter appen til den modusen er over; er temperaturen endret av noen andre, blir den stående."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "degrees",
+      "title": {
+        "en": "Degrees",
+        "nl": "Graden",
+        "sv": "Grader",
+        "de": "Grad",
+        "da": "Grader",
+        "no": "Grader"
+      },
+      "min": -5,
+      "max": 5,
+      "step": 0.5,
+      "placeholder": {
+        "en": "1",
+        "nl": "1",
+        "sv": "1",
+        "de": "1",
+        "da": "1",
+        "no": "1"
+      }
+    },
+    {
+      "type": "number",
+      "name": "hours",
+      "title": {
+        "en": "Hours",
+        "nl": "Uren",
+        "sv": "Timmar",
+        "de": "Stunden",
+        "da": "Timer",
+        "no": "Timer"
+      },
+      "min": 0.5,
+      "max": 48,
+      "step": 0.5,
+      "placeholder": {
+        "en": "2",
+        "nl": "2",
+        "sv": "2",
+        "de": "2",
+        "da": "2",
+        "no": "2"
+      }
+    }
+  ]
+}

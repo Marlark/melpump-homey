@@ -1,0 +1,132 @@
+{
+  "id": "yesterday_statistics",
+  "title": {
+    "en": "Yesterday's statistics are ready",
+    "nl": "Statistieken van gisteren zijn klaar",
+    "sv": "Gårdagens statistik är klar",
+    "de": "Statistik von gestern ist fertig",
+    "da": "Gårsdagens statistik er klar",
+    "no": "Gårsdagens statistikk er klar"
+  },
+  "hint": {
+    "en": "Once a day, when MelPump has published yesterday's final figures. COP is 0 when no energy was used. Compressor starts and hours are -1 when the app wasn't running yesterday. Outdoor temperature and cost are -999 when unknown (cost needs an electricity price, set with the \"Set the electricity price\" card).",
+    "nl": "Eén keer per dag, wanneer MelPump de definitieve cijfers van gisteren heeft gepubliceerd. COP is 0 wanneer er geen energie is gebruikt. Compressorstarts en -uren zijn -1 wanneer de app gisteren niet actief was. Buitentemperatuur en kosten zijn -999 wanneer ze onbekend zijn (kosten vragen om een elektriciteitsprijs, in te stellen met de kaart \"Stel de elektriciteitsprijs in\").",
+    "sv": "En gång per dygn, när MelPump har publicerat gårdagens slutliga siffror. COP är 0 när ingen energi användes. Kompressorstarter och timmar är -1 när appen inte kördes igår. Utetemperatur och kostnad är -999 när de är okända (kostnaden kräver ett elpris, som ställs in med kortet \"Ställ in elpriset\").",
+    "de": "Einmal am Tag, wenn MelPump die endgültigen Werte von gestern veröffentlicht hat. Der COP ist 0, wenn keine Energie verbraucht wurde. Verdichterstarts und -stunden sind -1, wenn die App gestern nicht lief. Außentemperatur und Kosten sind -999, wenn sie unbekannt sind (die Kosten brauchen einen Strompreis, der mit der Karte \"Strompreis festlegen\" eingestellt wird).",
+    "da": "Én gang om dagen, når MelPump har offentliggjort gårsdagens endelige tal. COP er 0, når der ikke er brugt energi. Kompressorstarter og -timer er -1, når appen ikke kørte i går. Udetemperatur og omkostninger er -999, når de er ukendte (omkostninger kræver en elpris, som indstilles med kortet \"Indstil elprisen\").",
+    "no": "Én gang per døgn, når MelPump har publisert gårsdagens endelige tall. COP er 0 når det ikke er brukt energi. Kompressorstarter og -timer er -1 når appen ikke kjørte i går. Utetemperatur og kostnad er -999 når de er ukjente (kostnad krever en strømpris, som settes med kortet \"Sett strømprisen\")."
+  },
+  "tokens": [
+    {
+      "name": "date",
+      "type": "string",
+      "title": {
+        "en": "Date",
+        "nl": "Datum",
+        "sv": "Datum",
+        "de": "Datum",
+        "da": "Dato",
+        "no": "Dato"
+      },
+      "example": "2026-01-15"
+    },
+    {
+      "name": "energy",
+      "type": "number",
+      "title": {
+        "en": "Energy used (kWh)",
+        "nl": "Gebruikte energie (kWh)",
+        "sv": "Använd energi (kWh)",
+        "de": "Verbrauchte Energie (kWh)",
+        "da": "Brugt energi (kWh)",
+        "no": "Brukt energi (kWh)"
+      },
+      "example": 24.3
+    },
+    {
+      "name": "heat",
+      "type": "number",
+      "title": {
+        "en": "Heat produced (kWh)",
+        "nl": "Geproduceerde warmte (kWh)",
+        "sv": "Producerad värme (kWh)",
+        "de": "Erzeugte Wärme (kWh)",
+        "da": "Produceret varme (kWh)",
+        "no": "Produsert varme (kWh)"
+      },
+      "example": 81.2
+    },
+    {
+      "name": "cop",
+      "type": "number",
+      "title": {
+        "en": "COP",
+        "nl": "COP",
+        "sv": "COP",
+        "de": "COP",
+        "da": "COP",
+        "no": "COP"
+      },
+      "example": 3.34
+    },
+    {
+      "name": "compressor_starts",
+      "type": "number",
+      "title": {
+        "en": "Compressor starts",
+        "nl": "Compressorstarts",
+        "sv": "Kompressorstarter",
+        "de": "Verdichterstarts",
+        "da": "Kompressorstarter",
+        "no": "Kompressorstarter"
+      },
+      "example": 12
+    },
+    {
+      "name": "compressor_hours",
+      "type": "number",
+      "title": {
+        "en": "Compressor hours",
+        "nl": "Compressoruren",
+        "sv": "Kompressortimmar",
+        "de": "Verdichterstunden",
+        "da": "Kompressortimer",
+        "no": "Kompressortimer"
+      },
+      "example": 9.5
+    },
+    {
+      "name": "outdoor",
+      "type": "number",
+      "title": {
+        "en": "Average outdoor temperature",
+        "nl": "Gemiddelde buitentemperatuur",
+        "sv": "Medeltemperatur ute",
+        "de": "Mittlere Außentemperatur",
+        "da": "Gennemsnitlig udetemperatur",
+        "no": "Gjennomsnittlig utetemperatur"
+      },
+      "example": -2.5
+    },
+    {
+      "name": "cost",
+      "type": "number",
+      "title": {
+        "en": "Cost",
+        "nl": "Kosten",
+        "sv": "Kostnad",
+        "de": "Kosten",
+        "da": "Omkostninger",
+        "no": "Kostnad"
+      },
+      "example": 36.4
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

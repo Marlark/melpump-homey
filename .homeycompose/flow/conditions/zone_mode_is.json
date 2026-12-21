@@ -1,0 +1,175 @@
+{
+  "id": "zone_mode_is",
+  "title": {
+    "en": "Zone mode !{{is|isn't}}",
+    "nl": "Zonemodus !{{is|is niet}}",
+    "sv": "Zonläget !{{är|är inte}}",
+    "de": "Zonenmodus !{{ist|ist nicht}}",
+    "da": "Zonetilstanden !{{er|er ikke}}",
+    "no": "Sonemodusen !{{er|er ikke}}"
+  },
+  "titleFormatted": {
+    "en": "Mode of zone [[zone]] !{{is|isn't}} [[mode]]",
+    "nl": "Modus van zone [[zone]] !{{is|is niet}} [[mode]]",
+    "sv": "Läget för zon [[zone]] !{{är|är inte}} [[mode]]",
+    "de": "Modus von Zone [[zone]] !{{ist|ist nicht}} [[mode]]",
+    "da": "Tilstanden for zone [[zone]] !{{er|er ikke}} [[mode]]",
+    "no": "Modusen for sone [[zone]] !{{er|er ikke}} [[mode]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Control mode",
+        "nl": "Regelmodus",
+        "sv": "Styrsätt",
+        "de": "Regelungsart",
+        "da": "Reguleringstilstand",
+        "no": "Reguleringsmodus"
+      },
+      "values": [
+        {
+          "id": "room_control",
+          "title": {
+            "en": "Room control",
+            "nl": "Ruimteregeling",
+            "sv": "Rumsstyrning",
+            "de": "Raumregelung",
+            "da": "Rumregulering",
+            "no": "Romregulering"
+          }
+        },
+        {
+          "id": "heat_curve",
+          "title": {
+            "en": "Heat curve",
+            "nl": "Stookcurve",
+            "sv": "Värmekurva",
+            "de": "Heizkurve",
+            "da": "Varmekurve",
+            "no": "Varmekurve"
+          }
+        },
+        {
+          "id": "online_curve",
+          "title": {
+            "en": "Online curve",
+            "nl": "Online curve",
+            "sv": "Onlinekurva",
+            "de": "Online-Kurve",
+            "da": "Online-kurve",
+            "no": "Online-kurve"
+          }
+        },
+        {
+          "id": "constant_flow",
+          "title": {
+            "en": "Constant flow",
+            "nl": "Constante aanvoer",
+            "sv": "Fast framledning",
+            "de": "Konstanter Vorlauf",
+            "da": "Konstant fremløb",
+            "no": "Konstant tur"
+          }
+        },
+        {
+          "id": "pool",
+          "title": {
+            "en": "Pool temperature",
+            "nl": "Zwembadtemperatuur",
+            "sv": "Pooltemperatur",
+            "de": "Pooltemperatur",
+            "da": "Pooltemperatur",
+            "no": "Bassengtemperatur"
+          }
+        },
+        {
+          "id": "cooling_room_control",
+          "title": {
+            "en": "Cooling room control",
+            "nl": "Koeling ruimteregeling",
+            "sv": "Kyla rumsstyrning",
+            "de": "Kühlung Raumregelung",
+            "da": "Køling rumregulering",
+            "no": "Kjøling romregulering"
+          }
+        },
+        {
+          "id": "cooling_flow",
+          "title": {
+            "en": "Cooling flow",
+            "nl": "Koelaanvoer",
+            "sv": "Kylframledning",
+            "de": "Kühlvorlauf",
+            "da": "Kølefremløb",
+            "no": "Kjøletur"
+          }
+        },
+        {
+          "id": "cooling_curve",
+          "title": {
+            "en": "Cooling curve",
+            "nl": "Koelcurve",
+            "sv": "Kylkurva",
+            "de": "Kühlkurve",
+            "da": "Kølekurve",
+            "no": "Kjølekurve"
+          }
+        },
+        {
+          "id": "cooling_dry_up",
+          "title": {
+            "en": "Cooling dry up",
+            "nl": "Koeling droogstoken",
+            "sv": "Kyla uttorkning",
+            "de": "Kühlung Estrichtrocknung",
+            "da": "Køling udtørring",
+            "no": "Kjøling uttørking"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "alarm_type_triggered",
+  "title": {
+    "en": "New MelPump alarm of a type",
+    "nl": "Nieuw MelPump-alarm van een type",
+    "sv": "Nytt MelPump-larm av en typ",
+    "de": "Neuer MelPump-Alarm eines Typs",
+    "da": "Ny MelPump-alarm af en type",
+    "no": "Ny MelPump-alarm av en type"
+  },
+  "titleFormatted": {
+    "en": "New MelPump alarm: [[type]]",
+    "nl": "Nieuw MelPump-alarm: [[type]]",
+    "sv": "Nytt MelPump-larm: [[type]]",
+    "de": "Neuer MelPump-Alarm: [[type]]",
+    "da": "Ny MelPump-alarm: [[type]]",
+    "no": "Ny MelPump-alarm: [[type]]"
+  },
+  "tokens": [
+    {
+      "name": "id",
+      "type": "number",
+      "title": {
+        "en": "Alarm id",
+        "nl": "Alarm-id",
+        "sv": "Larm-id",
+        "de": "Alarm-ID",
+        "da": "Alarm-id",
+        "no": "Alarm-id"
+      },
+      "example": 1234
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "nl": "Bericht",
+        "sv": "Meddelande",
+        "de": "Meldung",
+        "da": "Besked",
+        "no": "Melding"
+      },
+      "example": "COP dropped below 2.0"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "title": {
+        "en": "Measured value",
+        "nl": "Gemeten waarde",
+        "sv": "Uppmätt värde",
+        "de": "Messwert",
+        "da": "Målt værdi",
+        "no": "Målt verdi"
+      },
+      "example": 1.8
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "type",
+      "title": {
+        "en": "Alarm type",
+        "nl": "Alarmtype",
+        "sv": "Larmtyp",
+        "de": "Alarmtyp",
+        "da": "Alarmtype",
+        "no": "Alarmtype"
+      },
+      "values": [
+        {
+          "id": "short_cycling",
+          "title": {
+            "en": "Short cycling",
+            "nl": "Pendelen",
+            "sv": "Korta driftcykler",
+            "de": "Takten",
+            "da": "Korte driftscyklusser",
+            "no": "Korte driftssykluser"
+          }
+        },
+        {
+          "id": "cop",
+          "title": {
+            "en": "Low COP",
+            "nl": "Lage COP",
+            "sv": "Låg COP",
+            "de": "Niedriger COP",
+            "da": "Lav COP",
+            "no": "Lav COP"
+          }
+        },
+        {
+          "id": "device_offline",
+          "title": {
+            "en": "Heat pump offline",
+            "nl": "Warmtepomp offline",
+            "sv": "Värmepumpen offline",
+            "de": "Wärmepumpe offline",
+            "da": "Varmepumpe offline",
+            "no": "Varmepumpe frakoblet"
+          }
+        },
+        {
+          "id": "device_off",
+          "title": {
+            "en": "Heat pump switched off",
+            "nl": "Warmtepomp uitgeschakeld",
+            "sv": "Värmepumpen avstängd",
+            "de": "Wärmepumpe ausgeschaltet",
+            "da": "Varmepumpe slukket",
+            "no": "Varmepumpe slått av"
+          }
+        },
+        {
+          "id": "defrost",
+          "title": {
+            "en": "Defrost",
+            "nl": "Ontdooien",
+            "sv": "Avfrostning",
+            "de": "Abtauen",
+            "da": "Afrimning",
+            "no": "Avriming"
+          }
+        },
+        {
+          "id": "booster_heater",
+          "title": {
+            "en": "Booster heater",
+            "nl": "Bijverwarming",
+            "sv": "Tillskottsvärme",
+            "de": "Zusatzheizung",
+            "da": "Tilskudsvarme",
+            "no": "Tilleggsvarme"
+          }
+        },
+        {
+          "id": "booster_heater_daily",
+          "title": {
+            "en": "Booster heater per day",
+            "nl": "Bijverwarming per dag",
+            "sv": "Tillskottsvärme per dygn",
+            "de": "Zusatzheizung pro Tag",
+            "da": "Tilskudsvarme pr. dag",
+            "no": "Tilleggsvarme per døgn"
+          }
+        },
+        {
+          "id": "tank_temp",
+          "title": {
+            "en": "Hot water temperature",
+            "nl": "Warmwatertemperatuur",
+            "sv": "Varmvattentemperatur",
+            "de": "Warmwassertemperatur",
+            "da": "Varmtvandstemperatur",
+            "no": "Varmtvannstemperatur"
+          }
+        },
+        {
+          "id": "flow_temp",
+          "title": {
+            "en": "Flow temperature",
+            "nl": "Aanvoertemperatuur",
+            "sv": "Framledningstemperatur",
+            "de": "Vorlauftemperatur",
+            "da": "Fremløbstemperatur",
+            "no": "Turtemperatur"
+          }
+        },
+        {
+          "id": "flow_temp_1",
+          "title": {
+            "en": "Flow temperature zone 1",
+            "nl": "Aanvoertemperatuur zone 1",
+            "sv": "Framledningstemperatur zon 1",
+            "de": "Vorlauftemperatur Zone 1",
+            "da": "Fremløbstemperatur zone 1",
+            "no": "Turtemperatur sone 1"
+          }
+        },
+        {
+          "id": "flow_temp_2",
+          "title": {
+            "en": "Flow temperature zone 2",
+            "nl": "Aanvoertemperatuur zone 2",
+            "sv": "Framledningstemperatur zon 2",
+            "de": "Vorlauftemperatur Zone 2",
+            "da": "Fremløbstemperatur zone 2",
+            "no": "Turtemperatur sone 2"
+          }
+        },
+        {
+          "id": "return_temp",
+          "title": {
+            "en": "Return temperature",
+            "nl": "Retourtemperatuur",
+            "sv": "Returtemperatur",
+            "de": "Rücklauftemperatur",
+            "da": "Returtemperatur",
+            "no": "Returtemperatur"
+          }
+        },
+        {
+          "id": "return_temp_1",
+          "title": {
+            "en": "Return temperature zone 1",
+            "nl": "Retourtemperatuur zone 1",
+            "sv": "Returtemperatur zon 1",
+            "de": "Rücklauftemperatur Zone 1",
+            "da": "Returtemperatur zone 1",
+            "no": "Returtemperatur sone 1"
+          }
+        },
+        {
+          "id": "return_temp_2",
+          "title": {
+            "en": "Return temperature zone 2",
+            "nl": "Retourtemperatuur zone 2",
+            "sv": "Returtemperatur zon 2",
+            "de": "Rücklauftemperatur Zone 2",
+            "da": "Returtemperatur zone 2",
+            "no": "Returtemperatur sone 2"
+          }
+        },
+        {
+          "id": "indoor_temp_1",
+          "title": {
+            "en": "Room temperature zone 1",
+            "nl": "Kamertemperatuur zone 1",
+            "sv": "Rumstemperatur zon 1",
+            "de": "Raumtemperatur Zone 1",
+            "da": "Rumtemperatur zone 1",
+            "no": "Romtemperatur sone 1"
+          }
+        },
+        {
+          "id": "indoor_temp_2",
+          "title": {
+            "en": "Room temperature zone 2",
+            "nl": "Kamertemperatuur zone 2",
+            "sv": "Rumstemperatur zon 2",
+            "de": "Raumtemperatur Zone 2",
+            "da": "Rumtemperatur zone 2",
+            "no": "Romtemperatur sone 2"
+          }
+        },
+        {
+          "id": "outdoor_temp",
+          "title": {
+            "en": "Outdoor temperature",
+            "nl": "Buitentemperatuur",
+            "sv": "Utetemperatur",
+            "de": "Außentemperatur",
+            "da": "Udetemperatur",
+            "no": "Utetemperatur"
+          }
+        },
+        {
+          "id": "flow_rate",
+          "title": {
+            "en": "Flow rate",
+            "nl": "Debiet",
+            "sv": "Flöde",
+            "de": "Durchfluss",
+            "da": "Flow",
+            "no": "Gjennomstrømning"
+          }
+        },
+        {
+          "id": "energy_cost",
+          "title": {
+            "en": "Energy cost",
+            "nl": "Energiekosten",
+            "sv": "Energikostnad",
+            "de": "Energiekosten",
+            "da": "Energiomkostninger",
+            "no": "Energikostnad"
+          }
+        }
+      ]
+    }
+  ]
+}

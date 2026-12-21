@@ -1,0 +1,204 @@
+{
+  "id": "room_temperature_deviates",
+  "title": {
+    "en": "Room temperature differs from target",
+    "nl": "Kamertemperatuur wijkt af van doel",
+    "sv": "Rumstemperaturen avviker från målet",
+    "de": "Raumtemperatur weicht vom Sollwert ab",
+    "da": "Rumtemperaturen afviger fra målet",
+    "no": "Romtemperaturen avviker fra målet"
+  },
+  "titleFormatted": {
+    "en": "Room temperature zone [[zone]] is [[direction]] target by [[degrees]] °C for [[minutes]] minutes",
+    "nl": "Kamertemperatuur zone [[zone]] ligt [[minutes]] minuten [[degrees]] °C [[direction]] het doel",
+    "sv": "Rumstemperaturen i zon [[zone]] har legat [[degrees]] °C [[direction]] målet i [[minutes]] minuter",
+    "de": "Raumtemperatur Zone [[zone]] liegt seit [[minutes]] Minuten [[degrees]] °C [[direction]] dem Sollwert",
+    "da": "Rumtemperaturen i zone [[zone]] har ligget [[degrees]] °C [[direction]] målet i [[minutes]] minutter",
+    "no": "Romtemperaturen i sone [[zone]] har ligget [[degrees]] °C [[direction]] målet i [[minutes]] minutter"
+  },
+  "hint": {
+    "en": "Fires once when the room has stayed this far from its target temperature for this long, e.g. to warn before it gets cold. Up to 180 minutes.",
+    "nl": "Gaat één keer af wanneer de kamer zo lang zo ver van de doeltemperatuur blijft, bijv. om te waarschuwen voordat het koud wordt. Maximaal 180 minuten.",
+    "sv": "Triggas en gång när rummet har legat så här långt från måltemperaturen så här länge, t.ex. för att varna innan det blir kallt. Högst 180 minuter.",
+    "de": "Wird einmal ausgelöst, wenn der Raum so lange so weit vom Sollwert entfernt bleibt, z. B. um zu warnen, bevor es kalt wird. Bis zu 180 Minuten.",
+    "da": "Udløses én gang, når rummet har ligget så langt fra måltemperaturen så længe, f.eks. for at advare, før det bliver koldt. Højst 180 minutter.",
+    "no": "Utløses én gang når rommet har ligget så langt fra måltemperaturen så lenge, f.eks. for å varsle før det blir kaldt. Høyst 180 minutter."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "direction",
+      "title": {
+        "en": "Direction",
+        "nl": "Richting",
+        "sv": "Riktning",
+        "de": "Richtung",
+        "da": "Retning",
+        "no": "Retning"
+      },
+      "values": [
+        {
+          "id": "below",
+          "title": {
+            "en": "below",
+            "nl": "onder",
+            "sv": "under",
+            "de": "unter",
+            "da": "under",
+            "no": "under"
+          }
+        },
+        {
+          "id": "above",
+          "title": {
+            "en": "above",
+            "nl": "boven",
+            "sv": "över",
+            "de": "über",
+            "da": "over",
+            "no": "over"
+          }
+        },
+        {
+          "id": "either",
+          "title": {
+            "en": "below or above",
+            "nl": "onder of boven",
+            "sv": "under eller över",
+            "de": "unter oder über",
+            "da": "under eller over",
+            "no": "under eller over"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "degrees",
+      "title": {
+        "en": "Degrees",
+        "nl": "Graden",
+        "sv": "Grader",
+        "de": "Grad",
+        "da": "Grader",
+        "no": "Grader"
+      },
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "placeholder": {
+        "en": "1.5",
+        "nl": "1.5",
+        "sv": "1.5",
+        "de": "1.5",
+        "da": "1.5",
+        "no": "1.5"
+      }
+    },
+    {
+      "type": "number",
+      "name": "minutes",
+      "title": {
+        "en": "Minutes",
+        "nl": "Minuten",
+        "sv": "Minuter",
+        "de": "Minuten",
+        "da": "Minutter",
+        "no": "Minutter"
+      },
+      "min": 5,
+      "max": 180,
+      "step": 5,
+      "placeholder": {
+        "en": "60",
+        "nl": "60",
+        "sv": "60",
+        "de": "60",
+        "da": "60",
+        "no": "60"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur",
+        "sv": "Temperatur",
+        "de": "Temperatur",
+        "da": "Temperatur",
+        "no": "Temperatur"
+      },
+      "example": 21.5
+    },
+    {
+      "name": "target",
+      "type": "number",
+      "title": {
+        "en": "Target temperature",
+        "nl": "Doeltemperatuur",
+        "sv": "Måltemperatur",
+        "de": "Solltemperatur",
+        "da": "Måltemperatur",
+        "no": "Måltemperatur"
+      },
+      "example": 22
+    },
+    {
+      "name": "deviation",
+      "type": "number",
+      "title": {
+        "en": "Difference (°C)",
+        "nl": "Verschil (°C)",
+        "sv": "Skillnad (°C)",
+        "de": "Differenz (°C)",
+        "da": "Forskel (°C)",
+        "no": "Forskjell (°C)"
+      },
+      "example": -1.8
+    }
+  ]
+}

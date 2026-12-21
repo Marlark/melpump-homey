@@ -1,0 +1,129 @@
+{
+  "id": "set_flow_temperature",
+  "title": {
+    "en": "Set flow temperature",
+    "nl": "Zet aanvoertemperatuur",
+    "sv": "Ställ in framledningstemperatur",
+    "de": "Vorlauftemperatur einstellen",
+    "da": "Indstil fremløbstemperatur",
+    "no": "Still inn turtemperatur"
+  },
+  "titleFormatted": {
+    "en": "Set [[kind]] flow temperature for zone [[zone]] to [[temperature]] °C",
+    "nl": "Zet aanvoertemperatuur [[kind]] voor zone [[zone]] op [[temperature]] °C",
+    "sv": "Ställ in framledningstemperatur för [[kind]] i zon [[zone]] till [[temperature]] °C",
+    "de": "Vorlauftemperatur [[kind]] für Zone [[zone]] auf [[temperature]] °C einstellen",
+    "da": "Indstil fremløbstemperatur for [[kind]] i zone [[zone]] til [[temperature]] °C",
+    "no": "Still inn turtemperatur for [[kind]] i sone [[zone]] til [[temperature]] °C"
+  },
+  "hint": {
+    "en": "Only has effect when the zone uses Constant Flow (heating, 10–80 °C) or Cooling Flow (cooling, 5–25 °C) mode.",
+    "nl": "Werkt alleen als de zone de modus Constante aanvoer (verwarming, 10–80 °C) of Koelaanvoer (koeling, 5–25 °C) gebruikt.",
+    "sv": "Påverkar bara zoner som använder styrsättet Fast framledning (värme, 10–80 °C) eller Kylframledning (kyla, 5–25 °C).",
+    "de": "Wirkt nur, wenn die Zone den Modus Konstanter Vorlauf (Heizen, 10–80 °C) oder Kühlvorlauf (Kühlen, 5–25 °C) nutzt.",
+    "da": "Virker kun, når zonen bruger tilstanden Konstant fremløb (opvarmning, 10–80 °C) eller Kølefremløb (køling, 5–25 °C).",
+    "no": "Virker bare når sonen bruker modusen Konstant tur (oppvarming, 10–80 °C) eller Kjøletur (kjøling, 5–25 °C)."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "kind",
+      "title": {
+        "en": "Heating or cooling",
+        "nl": "Verwarming of koeling",
+        "sv": "Värme eller kyla",
+        "de": "Heizen oder Kühlen",
+        "da": "Opvarmning eller køling",
+        "no": "Oppvarming eller kjøling"
+      },
+      "values": [
+        {
+          "id": "heating",
+          "title": {
+            "en": "heating",
+            "nl": "verwarming",
+            "sv": "värme",
+            "de": "Heizen",
+            "da": "opvarmning",
+            "no": "oppvarming"
+          }
+        },
+        {
+          "id": "cooling",
+          "title": {
+            "en": "cooling",
+            "nl": "koeling",
+            "sv": "kyla",
+            "de": "Kühlen",
+            "da": "køling",
+            "no": "kjøling"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "temperature",
+      "title": {
+        "en": "Temperature",
+        "nl": "Temperatuur",
+        "sv": "Temperatur",
+        "de": "Temperatur",
+        "da": "Temperatur",
+        "no": "Temperatur"
+      },
+      "min": 5,
+      "max": 80,
+      "step": 0.5,
+      "placeholder": {
+        "en": "35",
+        "nl": "35",
+        "sv": "35",
+        "de": "35",
+        "da": "35",
+        "no": "35"
+      }
+    }
+  ]
+}

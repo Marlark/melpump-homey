@@ -1,0 +1,136 @@
+{
+  "id": "zone_mode_changed",
+  "title": {
+    "en": "Zone mode changed",
+    "nl": "Zonemodus gewijzigd",
+    "sv": "Zonläge ändrat",
+    "de": "Zonenmodus geändert",
+    "da": "Zonetilstand ændret",
+    "no": "Sonemodus endret"
+  },
+  "titleFormatted": {
+    "en": "Mode of zone [[zone]] changed",
+    "nl": "Modus van zone [[zone]] gewijzigd",
+    "sv": "Läget för zon [[zone]] ändrades",
+    "de": "Modus von Zone [[zone]] geändert",
+    "da": "Tilstand for zone [[zone]] ændret",
+    "no": "Modus for sone [[zone]] endret"
+  },
+  "hint": {
+    "en": "When the control mode of a zone changes, in MelPump, on the heat pump or from a Flow (e.g. from room control to heat curve).",
+    "nl": "Wanneer de regelmodus van een zone verandert, in MelPump, op de warmtepomp of via een Flow (bijv. van kamerregeling naar stooklijn).",
+    "sv": "När styrläget för en zon ändras, i MelPump, på värmepumpen eller från ett Flow (t.ex. från rumsstyrning till värmekurva).",
+    "de": "Wenn sich der Regelmodus einer Zone ändert, in MelPump, an der Wärmepumpe oder durch einen Flow (z. B. von Raumregelung auf Heizkurve).",
+    "da": "Når styretilstanden for en zone ændres, i MelPump, på varmepumpen eller fra et Flow (f.eks. fra rumstyring til varmekurve).",
+    "no": "Når styremodusen for en sone endres, i MelPump, på varmepumpen eller fra en Flow (f.eks. fra romstyring til varmekurve)."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    },
+    {
+      "type": "dropdown",
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "Any",
+            "nl": "Elke",
+            "sv": "Valfri",
+            "de": "Beliebig",
+            "da": "Enhver",
+            "no": "Hvilken som helst"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "1",
+            "nl": "1",
+            "sv": "1",
+            "de": "1",
+            "da": "1",
+            "no": "1"
+          }
+        },
+        {
+          "id": "2",
+          "title": {
+            "en": "2",
+            "nl": "2",
+            "sv": "2",
+            "de": "2",
+            "da": "2",
+            "no": "2"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "zone",
+      "type": "number",
+      "title": {
+        "en": "Zone",
+        "nl": "Zone",
+        "sv": "Zon",
+        "de": "Zone",
+        "da": "Zone",
+        "no": "Sone"
+      },
+      "example": 1
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "sv": "Läge",
+        "de": "Modus",
+        "da": "Tilstand",
+        "no": "Modus"
+      },
+      "example": {
+        "en": "Heat curve",
+        "nl": "Stooklijn",
+        "sv": "Värmekurva",
+        "de": "Heizkurve",
+        "da": "Varmekurve",
+        "no": "Varmekurve"
+      }
+    },
+    {
+      "name": "previous",
+      "type": "string",
+      "title": {
+        "en": "Previous mode",
+        "nl": "Vorige modus",
+        "sv": "Föregående läge",
+        "de": "Vorheriger Modus",
+        "da": "Forrige tilstand",
+        "no": "Forrige modus"
+      },
+      "example": {
+        "en": "Room control",
+        "nl": "Kamerregeling",
+        "sv": "Rumsstyrning",
+        "de": "Raumregelung",
+        "da": "Rumstyring",
+        "no": "Romstyring"
+      }
+    }
+  ]
+}
