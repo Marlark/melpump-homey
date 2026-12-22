@@ -866,7 +866,7 @@ widgets.solar = {
           const tiles = document.getElementById('tiles');
           tiles.textContent = '';
           if (typeof solar.energyToday === 'number') tiles.appendChild(tile(number(solar.energyToday, 1) + ' kWh', t('widget.solar_energy_today')));
-          if (typeof solar.timeToday === 'number') tiles.appendChild(tile(number(solar.timeToday, 0) + ' min', t('widget.solar_time_today')));
+          if (typeof solar.timeToday === 'number') tiles.appendChild(tile(number(solar.timeToday, 1) + ' h', t('widget.solar_time_today')));
           if (typeof solar.shareYesterday === 'number') tiles.appendChild(tile(number(solar.shareYesterday, 0) + ' %', t('widget.solar_share')));
         },
         actions(status) {

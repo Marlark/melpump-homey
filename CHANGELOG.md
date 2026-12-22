@@ -5,6 +5,21 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
+## [Unreleased]
+
+### Fixed
+
+- The solar widget showed the hours in solar mode today as minutes.
+- Values for today, yesterday and this month could keep the figure of an earlier day or month
+  when there was no new one, for example the average compressor run after midnight.
+- *Heater on for a long time* and the run time of *Compressor stopped* counted the time without
+  readings, for example while the heat pump was offline.
+- The quiet and holiday switches lost their value when switched on again in the device settings.
+- A web page from melpump.com (for example during maintenance) was read as "no data", which could
+  leave a day out of the energy meter.
+- Alarms are now also checked while the heat pump is offline. Before, the *device offline* alarm
+  came only when the heat pump was back, and was lost if the outage passed midnight.
+
 ## [1.4.0] - 2026-12-20
 
 ### Added

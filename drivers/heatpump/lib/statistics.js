@@ -131,6 +131,8 @@ class HeatPumpStatistics {
 
     if (previous && running !== null) {
       const elapsed = now - previous.time;
+      // Unknown whether it is the same run as before a gap in the readings.
+      if (elapsed > this.maxGapMs()) this.runStartedAt = null;
       if (elapsed > 0 && elapsed <= this.maxGapMs()) {
         if (previous.running) stats.hours += elapsed / 3600000;
         if (previous.defrost) stats.defrostMinutes += elapsed / 60000;
@@ -210,7 +212,7 @@ class HeatPumpStatistics {
     const stats = this.runStats[day];
     const past = this.runStats[shiftDate(day, -1)];
     const minutes = (key) => (stats && typeof stats[key] === 'number' ? Math.round(stats[key]) : null);
-    await this.updateCapabilities({
+    await this.replaceCapabilities({
       melpump_compressor_starts_today: stats ? stats.starts : null,
       melpump_compressor_hours_today: stats ? round(stats.hours, 1) : null,
       melpump_avg_run_minutes_today: stats ? averageRunMinutes(stats) : null,
@@ -234,6 +236,9 @@ class HeatPumpStatistics {
    */
   async trackHeaters(heaters) {
     const now = Date.now();
+    // After a gap in the readings (offline, no data) a heater's time starts over.
+    if (this.lastHeaterReading && now - this.lastHeaterReading > this.maxGapMs()) this.heaterOnSince = {};
+    this.lastHeaterReading = now;
     for (const [heater, on] of Object.entries(heaters)) {
       if (on !== true) {
         // Unknown (null) keeps the time, so a missing reading doesn't restart the count.
@@ -294,10 +299,7 @@ class HeatPumpStatistics {
     }
 
     await this.updateCapabilities(todayValues);
-    for (const [capability, value] of Object.entries(yesterdayValues)) {
-      if (!this.hasCapability(capability) || this.getCapabilityValue(capability) === value) continue;
-      await this.setCapabilityValue(capability, value).catch(this.error);
-    }
+    await this.replaceCapabilities(yesterdayValues);
   }
 
   /**
@@ -544,7 +546,7 @@ class HeatPumpStatistics {
         melpump_cop_this_year: ratio(total.heat, total.kWh),
       });
     }
-    await this.updateCapabilities(values);
+    await this.replaceCapabilities(values);
 
     if (yesterdayFinal && yearMonths.every((m) => cache[m]) && cache[lastMonth]) {
       this.forcePeriodStats = false;
@@ -574,7 +576,7 @@ class HeatPumpStatistics {
     if (!data.length) return;
 
     const outdoor = toNumber(data[0].OutdoorTemperature);
-    await this.updateCapabilities({
+    await this.replaceCapabilities({
       melpump_energy_cooling_yesterday: round(sum(data, 'Cooling'), 2),
       melpump_heat_cooling_yesterday: round(sum(data, 'ProducedCooling'), 2),
       melpump_cop_cooling_yesterday: ratio(sum(data, 'ProducedCooling'), sum(data, 'Cooling')),

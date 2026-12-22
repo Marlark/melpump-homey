@@ -91,6 +91,7 @@ class HeatPumpDevice extends Homey.Device {
     this.shortCyclingFiredAt = {};
     // Heater -> when it was switched on (live readings), for "Heater on for a long time".
     this.heaterOnSince = {};
+    this.lastHeaterReading = null;
     // Zone -> [timestamp, room minus target] of the last hours.
     this.flowHistory = [];
     this.deltaTHistory = [];
@@ -264,6 +265,11 @@ class HeatPumpDevice extends Homey.Device {
       // Values that come from the app, not from MelPump.
       await this.showHolidayUntil();
       await this.updateForcedSolar();
+      // MelPump doesn't report these two: show what was last set.
+      await this.updateCapabilities({
+        melpump_quiet_switch: this.getStoreValue('quietSet') ?? null,
+        melpump_holiday_switch: this.getStoreValue('holidaySet') ?? null,
+      });
       // Fill re-added values right away instead of waiting for their next interval.
       this.refreshDevice = true;
       this.catchUp = true;
@@ -362,6 +368,18 @@ class HeatPumpDevice extends Homey.Device {
       if (changes) changes.push(`${capability} ${JSON.stringify(previous)} -> ${JSON.stringify(value)}`);
     }
     if (changes && changes.length) this.debug(`Changed: ${changes.join(', ')}`);
+  }
+
+  /**
+   * Like updateCapabilities, but also writes null: for figures of a period (today,
+   * yesterday, this month), where an old value would pass for the new period's.
+   * @param {object} values capability -> value or null
+   */
+  async replaceCapabilities(values) {
+    for (const [capability, value] of Object.entries(values)) {
+      if (!this.hasCapability(capability) || this.getCapabilityValue(capability) === value) continue;
+      await this.setCapabilityValue(capability, value).catch(this.error);
+    }
   }
 
   /**

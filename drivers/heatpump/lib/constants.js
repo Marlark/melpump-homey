@@ -10,7 +10,7 @@ const { sensor, difference, toNumber, toBoolean } = require('./helpers');
 // state is fetched; device details every 5th, alarms every 15th and energy
 // (daily totals + today's state history) every 60th minute. That is ~78
 // requests/hour, leaving room for changes. While the heat pump is offline only
-// the device details are checked (12/hour). Device details are also fetched once
+// the device details and the alarms are checked (16/hour). Device details are also fetched once
 // just after each full hour, when Smart Energy usually starts or stops (at most
 // 1 extra request/hour), and on the next poll after a Flow changes a function.
 // The user can choose 2 or 5 minutes instead (setting poll_interval); the "every Nth" values

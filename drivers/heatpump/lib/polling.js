@@ -186,22 +186,29 @@ class HeatPumpPolling {
         || (this.subscriptionWarning && (recovering || this.isDue(tick, ALARM_POLL_EVERY)));
       if (accessDue && this.hasBudget()) await this.checkAccess();
 
-      // While offline the live state would be stale, so only the device is checked.
-      if (!this.offlineReason && this.hasBudget()) {
+      // While offline the live state would be stale and no new energy comes in, so only
+      // the device and the alarms are checked.
+      const online = !this.offlineReason;
+      if (online && this.hasBudget()) {
         const current = await this.api.getDeviceStatus(this.deviceId);
         await this.applyCurrentState(current);
         // The live statistics, saved together every few polls instead of separately.
         if (this.isDue(tick + 1, PERSIST_ESTIMATE_EVERY)) await this.persistStats();
+      }
 
+      // A check that is due but has no request budget is tried again at the next poll,
+      // not at its next regular interval (up to an hour later).
+      // Alarms also while offline: MelPump raises "device offline" then, and its alarm
+      // history only covers today.
+      const alarmsDue = this.isDue(tick, ALARM_POLL_EVERY) || this.catchUp || this.alarmsWaiting || this.isLastMinutesOfDay();
+      if (alarmsDue) {
+        this.alarmsWaiting = !this.hasBudget();
+        if (!this.alarmsWaiting) await this.pollAlarms();
+      }
+
+      if (online) {
         const catchUp = this.catchUp;
         this.catchUp = false;
-        // A check that is due but has no request budget is tried again at the next poll,
-        // not at its next regular interval (up to an hour later).
-        const alarmsDue = this.isDue(tick, ALARM_POLL_EVERY) || catchUp || this.alarmsWaiting || this.isLastMinutesOfDay();
-        if (alarmsDue) {
-          this.alarmsWaiting = !this.hasBudget();
-          if (!this.alarmsWaiting) await this.pollAlarms();
-        }
         const energyDue = this.isDue(tick, ENERGY_POLL_EVERY) || catchUp || this.energyWaiting;
         if (energyDue) {
           const wasWaiting = this.energyWaiting;
