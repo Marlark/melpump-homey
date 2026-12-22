@@ -182,6 +182,7 @@
     "eff_month": "Denne måneden",
     "eff_scop": "SCOP, 30 dager",
     "eff_chart": "COP per dag",
+    "eff_normal": "Stiplet linje: normal oppvarmings-COP ved denne utetemperaturen, __cop__",
     "eff_collecting": "Diagrammet vises når to dager har en COP.",
     "health_flow": "Gjennomstrømning",
     "health_delta": "Delta T",

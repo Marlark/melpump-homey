@@ -39,6 +39,7 @@ class HeatPumpInsights {
     const cop = ratio(sum(data, 'ProducedHeating'), kWh);
     if (outdoor === null || kWh < COP_MIN_HEATING_KWH || !cop) {
       await this.showCopVersusNormal(null);
+      await this.setStoreValue('copNormal', null).catch(this.error);
       await this.setStoreValue('copCheckedDay', day).catch(this.error);
       return;
     }
@@ -56,6 +57,8 @@ class HeatPumpInsights {
       await this.setStoreValue('copHistory', history).catch(this.error);
     }
     await this.setStoreValue('copCheckedDay', day).catch(this.error);
+    // For the efficiency widget's dashed line.
+    await this.setStoreValue('copNormal', normal ? { day, cop: round(normal, 2) } : null).catch(this.error);
 
     await this.showCopVersusNormal(percent === null ? null : -percent);
     if (percent !== null && percent >= COP_MIN_PERCENT_BELOW) {

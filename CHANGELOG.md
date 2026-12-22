@@ -19,6 +19,9 @@ All notable changes to MelPump for Homey are documented here. The format is base
   leave a day out of the energy meter.
 - Alarms are now also checked while the heat pump is offline. Before, the *device offline* alarm
   came only when the heat pump was back, and was lost if the outage passed midnight.
+- The dashed line in the efficiency widget showed yesterday's COP without saving and solar mode.
+  It now shows the normal heating COP for the outdoor temperature, with a text that says so. The
+  line appears after the next day's figures.
 
 ## [1.4.0] - 2026-12-20
 

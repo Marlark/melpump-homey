@@ -103,10 +103,15 @@ test('control and solar buttons call their own methods only', async () => {
 test('efficiency widget: COP now, yesterday, against normal, and the month', async () => {
   const d = await device();
   set(d, {
-    measure_cop: 3.2, melpump_cop_yesterday: 3.4, melpump_cop_normal_yesterday: 3.6, melpump_cop_vs_normal: -5.5, melpump_scop_30d: 3.1,
+    measure_cop: 3.2, melpump_cop_yesterday: 3.4, melpump_cop_vs_normal: -5.5, melpump_scop_30d: 3.1,
   });
+  const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  d.deviceTimezone = 'UTC';
+  d.store.copNormal = { day: daysAgo(3), cop: 3.6 };
+  assert.strictEqual(d.getWidgetStatus().efficiency.normal, null, 'an old normal is not drawn');
+  d.store.copNormal = { day: daysAgo(1), cop: 3.6 };
   assert.deepStrictEqual(d.getWidgetStatus().efficiency, {
-    cop: 3.2, yesterday: 3.4, normalYesterday: 3.6, vsNormal: -5.5, month: null, scop30: 3.1, starts: null,
+    cop: 3.2, yesterday: 3.4, normal: 3.6, vsNormal: -5.5, month: null, scop30: 3.1, starts: null,
   });
 });
 

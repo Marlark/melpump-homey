@@ -210,6 +210,7 @@ test('COP: compared once there are enough days at the same outdoor temperature',
   });
   assert.deepStrictEqual(fired.state, { percent: 20 });
   assert.strictEqual(device.getCapabilityValue('melpump_cop_vs_normal'), -20);
+  assert.deepStrictEqual(device.store.copNormal, { day: dateOf(9), cop: 3 });
   assert.strictEqual(device.store.copHistory['0'].length, 8, '20 % below is still learned');
 
   // The same day again counts only once.

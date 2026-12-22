@@ -182,6 +182,7 @@
     "eff_month": "Dieser Monat",
     "eff_scop": "SCOP, 30 Tage",
     "eff_chart": "COP pro Tag",
+    "eff_normal": "Gestrichelte Linie: normaler Heiz-COP bei dieser Außentemperatur, __cop__",
     "eff_collecting": "Das Diagramm erscheint, wenn zwei Tage einen COP haben.",
     "health_flow": "Durchfluss",
     "health_delta": "Delta T",

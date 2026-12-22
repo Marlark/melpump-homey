@@ -182,6 +182,7 @@
     "eff_month": "Deze maand",
     "eff_scop": "SCOP, 30 dagen",
     "eff_chart": "COP per dag",
+    "eff_normal": "Stippellijn: normale verwarmings-COP bij deze buitentemperatuur, __cop__",
     "eff_collecting": "De grafiek verschijnt zodra twee dagen een COP hebben.",
     "health_flow": "Debiet",
     "health_delta": "Delta T",

@@ -134,10 +134,13 @@ class HeatPumpWidget {
    */
   getWidgetEfficiency(today) {
     const run = this.runStats[today];
+    const normal = this.getStoreValue('copNormal');
     return {
       cop: this.widgetValue('measure_cop'),
       yesterday: this.widgetValue('melpump_cop_yesterday'),
-      normalYesterday: this.widgetValue('melpump_cop_normal_yesterday'),
+      // Normal heating COP at the outdoor temperature of the last compared day; not an old
+      // one, e.g. from before the summer.
+      normal: normal && normal.day >= shiftDate(today, -2) ? normal.cop : null,
       vsNormal: this.widgetValue('melpump_cop_vs_normal'),
       month: this.widgetValue('melpump_cop_this_month'),
       scop30: this.widgetValue('melpump_scop_30d'),

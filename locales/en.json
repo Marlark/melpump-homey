@@ -182,6 +182,7 @@
     "eff_month": "This month",
     "eff_scop": "SCOP, 30 days",
     "eff_chart": "COP per day",
+    "eff_normal": "Dashed line: normal heating COP at this outdoor temperature, __cop__",
     "eff_collecting": "The chart appears when two days have a COP.",
     "health_flow": "Flow rate",
     "health_delta": "Delta T",

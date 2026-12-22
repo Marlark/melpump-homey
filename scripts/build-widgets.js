@@ -630,6 +630,7 @@ widgets.efficiency = {
         <div id="chartWrap" class="chart-wrap hidden">
           <div class="muted homey-text-small" data-label="widget.eff_chart"></div>
           <svg id="copChart" role="img"></svg>
+          <div id="normalNote" class="muted homey-text-small hidden"></div>
           <div id="readout" class="readout homey-text-small" aria-live="polite"></div>
           <table id="copTable" class="sr-only"></table>
         </div>
@@ -695,6 +696,9 @@ widgets.efficiency = {
             d: 'M' + x + ',' + (AREA - 1) + ' V' + (top + r) + ' Q' + x + ',' + top + ' ' + (x + r) + ',' + top + ' H' + (x + barWidth - r) + ' Q' + (x + barWidth) + ',' + top + ' ' + (x + barWidth) + ',' + (top + r) + ' V' + (AREA - 1) + ' Z',
           }));
         });
+        const note = document.getElementById('normalNote');
+        note.classList.toggle('hidden', typeof normal !== 'number');
+        note.textContent = typeof normal === 'number' ? t('widget.eff_normal', { cop: normal.toFixed(2) }) : '';
         if (typeof normal === 'number') {
           chart.appendChild(svgEl('line', { class: 'normal', x1: 0, x2: width, y1: y(normal), y2: y(normal) }));
         }
@@ -746,7 +750,7 @@ widgets.efficiency = {
           tiles.appendChild(tile(number(eff.yesterday, 2), t('widget.cop_yesterday')));
           if (typeof eff.month === 'number') tiles.appendChild(tile(number(eff.month, 2), t('widget.eff_month')));
           if (typeof eff.scop30 === 'number') tiles.appendChild(tile(number(eff.scop30, 2), t('widget.eff_scop')));
-          drawChart(status.history, eff.normalYesterday);
+          drawChart(status.history, eff.normal);
         },
       };`,
 };
