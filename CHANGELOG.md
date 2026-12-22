@@ -5,7 +5,7 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
-## [Unreleased]
+## [1.4.1] - 2026-12-22
 
 ### Fixed
 

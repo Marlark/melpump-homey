@@ -54,5 +54,13 @@
     "de": "Neu: acht kleine Dashboard-Widgets, ein Energiediagramm über 30 Tage, Flow-Karten für niedrigen Durchfluss, Delta T, Abtauvorgänge, Legionellen und Service, Leisemodus bis zu einer Uhrzeit, ein Abfrageintervall und eine dunkle Einstellungsseite. Alarmnamen folgen jetzt der Sprache von Homey.",
     "da": "Nyt: otte små widgets, energidiagram over 30 dage, Flow-kort for lavt flow, Delta T, afrimninger, legionella og service, stille tilstand til et tidspunkt, indstilling for hentningsinterval og mørk indstillingsside. Alarmnavne vises nu på Homeys sprog.",
     "no": "Nytt: åtte små widgeter, energidiagram for 30 dager, Flow-kort for lav gjennomstrømning, Delta T, avisinger, legionella og service, stillemodus til et tidspunkt, innstilling for hentintervall og mørk innstillingsside. Alarmnavn vises nå på Homeys språk."
+  },
+  "1.4.1": {
+    "en": "Fixes: values for today and this month no longer keep old figures, alarms are checked while the heat pump is offline, and the solar and efficiency widgets show correct values.",
+    "nl": "Oplossingen: waarden voor vandaag en deze maand houden geen oude cijfers meer vast, alarmen worden ook gecontroleerd als de warmtepomp offline is, en de zonne- en rendementwidgets tonen de juiste waarden.",
+    "sv": "Rättningar: värden för idag och denna månad visar inte längre gamla siffror, larm hämtas även när värmepumpen är offline, och sol- och effektivitetswidgetarna visar rätt värden.",
+    "de": "Fehlerbehebungen: Werte für heute und diesen Monat behalten keine alten Zahlen mehr, Alarme werden auch abgefragt, wenn die Wärmepumpe offline ist, und die Solar- und Effizienz-Widgets zeigen die richtigen Werte.",
+    "da": "Rettelser: værdier for i dag og denne måned beholder ikke længere gamle tal, alarmer hentes også, når varmepumpen er offline, og sol- og effektivitetswidgetterne viser de rigtige værdier.",
+    "no": "Feilrettinger: verdier for i dag og denne måneden beholder ikke lenger gamle tall, alarmer hentes også når varmepumpen er frakoblet, og sol- og effektivitetswidgetene viser riktige verdier."
   }
 }
