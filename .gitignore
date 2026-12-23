@@ -5,3 +5,6 @@ env.json
 
 # Local idea bank
 docs/IDEBANK.md
+
+# Private Claude Code instructions and settings
+.claude/
