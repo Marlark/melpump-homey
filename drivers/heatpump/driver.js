@@ -148,6 +148,7 @@ class HeatPumpDriver extends Homey.Driver {
       force_solar_until: ({ device, time }) => device.forceSolarUntil(time),
       quiet_until: ({ device, time }) => device.turnOnQuietUntil(time),
       clear_solar_mode: ({ device }) => device.clearSolarMode(),
+      reset_cop_history: ({ device }) => device.resetCopHistory(),
       set_hot_water_temperature: ({ device, temperature }) => device.setHotWaterTemperature(temperature),
       apply_preset: ({ device, preset }) => device.applyPreset(preset),
       apply_hot_water_preset: ({ device, preset }) => device.applyHotWaterPreset(preset),
@@ -211,6 +212,8 @@ class HeatPumpDriver extends Homey.Driver {
       return true;
     });
 
+    session.setHandler('warnings', async () => this.pairWarnings(apiKey, devices || []));
+
     session.setHandler('list_devices', async () => {
       if (!apiKey) {
         throw new Error(this.homey.__('pair.not_logged_in'));
@@ -227,6 +230,30 @@ class HeatPumpDriver extends Homey.Driver {
         },
       }));
     });
+  }
+
+  /**
+   * What the user should know before adding: a token that can only read, or an inactive
+   * subscription. One request per heat pump; a failed check gives no warning.
+   * @param {string} apiKey
+   * @param {Array<{ id: string, name: string, writeAccess: boolean }>} devices
+   * @returns {Promise<string[]>}
+   */
+  async pairWarnings(apiKey, devices) {
+    const api = new MelPumpApi({ apiKey, log: (...args) => this.log('[pair]', ...args) });
+    const warnings = [];
+    for (const { id, name, writeAccess } of devices) {
+      if (!writeAccess) warnings.push(this.homey.__('pair.warning_read_only', { name }));
+      try {
+        const access = await api.getDeviceAccess(id);
+        if (access && access.subscriptionActive === false) {
+          warnings.push(this.homey.__('pair.warning_subscription', { name }));
+        }
+      } catch (err) {
+        this.error('Subscription check failed:', err.message);
+      }
+    }
+    return warnings;
   }
 
   /**

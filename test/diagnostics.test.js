@@ -61,6 +61,8 @@ test('short cycling: starts in the last hour, the trigger fires once per Flow li
     await device.trackRuns(0, false);
     clock.advance(MINUTE);
     await device.trackRuns(40, false);
+    clock.advance(MINUTE);
+    await device.trackRuns(40, false);
     assert.strictEqual(device.fired.filter((f) => f.trigger === 'shortCyclingTrigger').pop().state.starts, 1);
   } finally {
     clock.restore();
@@ -342,7 +344,7 @@ test('short cycling: steady cycling at a Flow\'s limit fires it once an hour, no
       if (fired && fired.state.starts === 4) atLimit.push(minute);
       clock.advance(MINUTE);
     }
-    assert.deepStrictEqual(atLimit, [46, 106, 166]);
+    assert.deepStrictEqual(atLimit, [47, 107, 167]);
   } finally {
     clock.restore();
   }

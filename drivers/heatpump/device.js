@@ -61,6 +61,8 @@ class HeatPumpDevice extends Homey.Device {
     this.lastPowerSample = null;
     // Per day: total energy and heat, and hours / energy / heat per MODE_STATS mode.
     this.modeStats = this.getStoreValue('modeStats') || {};
+    // Per month: energy of the live readings, and of those in saving / solar mode.
+    this.monthModes = this.getStoreValue('monthModes') || {};
     // DeviceSettings.smartEnergyActive as last seen; null until the first reading.
     this.smartEnergySwitchedOn = null;
     // SOLAR_FUNCTIONS key -> on/off as last seen.
@@ -109,6 +111,8 @@ class HeatPumpDevice extends Homey.Device {
     this.runStats = this.getStoreValue('runStats') || {};
     this.lastRunSample = null;
     this.runStartedAt = null;
+    // When a start not yet confirmed by a second reading was seen, see trackRuns.
+    this.startPendingAt = null;
     // [timestamp, kW] of the last hour, and 5-minute averages of the last 24 hours,
     // for the dashboard widget's chart. In memory only.
     this.powerHistory = [];

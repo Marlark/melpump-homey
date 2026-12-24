@@ -2,9 +2,11 @@
 
 const {
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
-  COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE,
+  COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN,
 } = require('./constants');
-const { toNumber, round, sum, ratio, median } = require('./helpers');
+const {
+  toNumber, round, sum, ratio, median, shiftMonth,
+} = require('./helpers');
 
 /**
  * What happens once a day, when MelPump has published yesterday's final figures: the COP
@@ -83,6 +85,55 @@ class HeatPumpInsights {
     }
     if (this.getCapabilityValue(capability) === percent) return;
     await this.setCapabilityValue(capability, percent).catch(this.error);
+  }
+
+  /**
+   * The monthly report (device setting "month_report"): a timeline notification about last
+   * month, once, in the first days of the month when MelPump has its final figures.
+   * @param {string} today YYYY-MM-DD
+   * @param {object} months YYYY-MM -> { kWh, heat }
+   */
+  async reportMonth(today, months) {
+    const month = today.slice(0, 7);
+    const last = shiftMonth(month, -1);
+    if (Number(today.slice(8, 10)) > MONTH_REPORT_DAYS || this.getStoreValue('monthReportSent') === last) return;
+    const figures = months[last];
+    if (!figures || !(figures.kWh > 0)) return;
+    await this.setStoreValue('monthReportSent', last).catch(this.error);
+
+    const name = new Intl.DateTimeFormat(this.homey.i18n.getLanguage(), { month: 'long', timeZone: 'UTC' })
+      .format(new Date(`${last}-15T00:00:00Z`));
+    const parts = [this.homey.__('device.month_report', {
+      name: this.getName(),
+      month: name,
+      kwh: round(figures.kWh, 0),
+      heat: round(figures.heat, 0),
+      cop: ratio(figures.heat, figures.kWh),
+    })];
+    const before = months[shiftMonth(month, -2)];
+    if (before && before.kWh > 0) {
+      parts.push(this.homey.__('device.month_report_compare', { kwh: round(before.kWh, 0), cop: ratio(before.heat, before.kWh) }));
+    }
+    // The shares are measured by the app, so only when it saw most of the month.
+    const modes = this.monthModes[last];
+    if (modes && modes.kWh >= MONTH_REPORT_MIN_SEEN * figures.kWh) {
+      parts.push(this.homey.__('device.month_report_modes', {
+        saving: Math.round((modes.saving / modes.kWh) * 100),
+        solar: Math.round((modes.solar / modes.kWh) * 100),
+      }));
+    }
+    await this.homey.notifications.createNotification({ excerpt: parts.join(' ') }).catch(this.error);
+  }
+
+  /**
+   * The "Reset the normal COP" Flow action: forgets the earlier days, e.g. after a new heat
+   * curve, so that they are learned again.
+   */
+  async resetCopHistory() {
+    await this.setStoreValue('copHistory', {});
+    await this.setStoreValue('copNormal', null);
+    await this.showCopVersusNormal(null);
+    this.log('Normal COP: history reset');
   }
 
   /**

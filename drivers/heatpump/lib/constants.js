@@ -541,6 +541,11 @@ const COP_MIN_PERCENT_BELOW = 5;
 // Days further below normal than this aren't added to the history.
 const COP_LEARN_MAX_PERCENT_BELOW = 25;
 
+// The monthly report is sent in the first days of a month, when MelPump has the last day's
+// final figures; the saving / solar shares when the app measured this much of the month.
+const MONTH_REPORT_DAYS = 5;
+const MONTH_REPORT_MIN_SEEN = 0.8;
+
 // Number tokens of "Yesterday's statistics are ready" when a value isn't known. A
 // temperature or cost can be negative or 0, so those use a value neither can have.
 const UNKNOWN_COUNT = -1;
@@ -582,5 +587,5 @@ module.exports = {
   ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES, COST_CAPABILITIES,
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
   COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, TARGET_CAPABILITIES, TARGET_LIMITS,
-  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS, DAY_HISTORY_DAYS, ALARM_TYPES, HELD_MAX_MINUTES, SERVICE_KINDS,
+  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS, DAY_HISTORY_DAYS, ALARM_TYPES, HELD_MAX_MINUTES, SERVICE_KINDS, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN,
 };

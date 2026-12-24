@@ -213,6 +213,27 @@
         }
       },
       {
+        "id": "month_report",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Monthly report in the timeline",
+          "nl": "Maandrapport in de tijdlijn",
+          "sv": "Månadsrapport i tidslinjen",
+          "de": "Monatsbericht in der Timeline",
+          "da": "Månedsrapport i tidslinjen",
+          "no": "Månedsrapport i tidslinjen"
+        },
+        "hint": {
+          "en": "At the start of each month: a notification with last month's energy, heat and COP, compared with the month before.",
+          "nl": "Aan het begin van elke maand: een melding met de energie, warmte en COP van vorige maand, vergeleken met de maand ervoor.",
+          "sv": "I början av varje månad: en notis med förra månadens energi, värme och COP, jämfört med månaden innan.",
+          "de": "Zu Beginn jedes Monats: eine Benachrichtigung mit Energie, Wärme und COP des letzten Monats im Vergleich zum Monat davor.",
+          "da": "I starten af hver måned: en notifikation med sidste måneds energi, varme og COP, sammenlignet med måneden før.",
+          "no": "I starten av hver måned: et varsel med forrige måneds energi, varme og COP, sammenlignet med måneden før."
+        }
+      },
+      {
         "id": "legionella_notify_days",
         "type": "number",
         "value": 0,

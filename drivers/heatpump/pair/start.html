@@ -11,6 +11,8 @@
     </div>
   </fieldset>
 
+  <ul id="melpump-warnings" style="display: none;"></ul>
+
   <p id="melpump-error" style="color: var(--homey-color-danger, #e53935); display: none;"></p>
 
   <button id="melpump-submit" type="submit" class="homey-button-primary-full" data-i18n="pair.login"></button>
@@ -23,6 +25,36 @@
     const submitButton = document.getElementById('melpump-submit');
     const errorText = document.getElementById('melpump-error');
 
+    const warningList = document.getElementById('melpump-warnings');
+    // Set once warnings are shown: the button then continues to the list.
+    let warned = false;
+
+    // A changed token is checked again.
+    apiKeyInput.addEventListener('input', function () {
+      warned = false;
+      warningList.style.display = 'none';
+      submitButton.textContent = Homey.__('pair.login');
+    });
+
+    async function showWarnings() {
+      let warnings = [];
+      try {
+        warnings = await Homey.emit('warnings');
+      } catch (err) {
+        warnings = [];
+      }
+      if (!warnings || !warnings.length) return false;
+      warningList.textContent = '';
+      warnings.forEach(function (text) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        warningList.appendChild(item);
+      });
+      warningList.style.display = 'block';
+      submitButton.textContent = Homey.__('pair.continue');
+      return true;
+    }
+
     function showError(message) {
       errorText.textContent = message;
       errorText.style.display = message ? 'block' : 'none';
@@ -31,6 +63,10 @@
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
       showError('');
+      if (warned) {
+        Homey.showView('list_devices');
+        return;
+      }
 
       const apiKey = apiKeyInput.value.trim();
 
@@ -44,7 +80,8 @@
 
       try {
         await Homey.emit('login', { apiKey: apiKey });
-        Homey.showView('list_devices');
+        warned = await showWarnings();
+        if (!warned) Homey.showView('list_devices');
       } catch (err) {
         showError(err && err.message ? err.message : String(err));
       } finally {

@@ -2,7 +2,7 @@
 
 const {
   REQUEST_WINDOW_MS, MAX_ENERGY_DAYS_PER_POLL, MAX_HISTORY_GAP_MS, SCOP_DAYS,
-  MIN_KWH_FOR_COP, HEATERS, MODE_STATS, ENERGY_STATS_VERSION, MAX_MONTH_FETCHES_PER_POLL, MONTH_STATS_VERSION,
+  MIN_KWH_FOR_COP, POLL_INTERVAL_MS, HEATERS, MODE_STATS, ENERGY_STATS_VERSION, MAX_MONTH_FETCHES_PER_POLL, MONTH_STATS_VERSION,
   WIDGET_DAY_MS, WIDGET_DAY_BUCKET_MS, DAY_HISTORY_DAYS,
 } = require('./constants');
 const {
@@ -77,10 +77,27 @@ class HeatPumpStatistics {
     }
     stats.normal = normal;
     this.modeStats[day] = stats;
+    this.addMonthModes(day.slice(0, 7), kWh, previous.modes);
 
     await this.updateMeter();
     await this.updateModeStats(day);
     await this.updateCost(day);
+  }
+
+  /**
+   * For the monthly report: kept for this month and the one before.
+   * @param {string} month YYYY-MM
+   * @param {number} kWh
+   * @param {string[]} modes MODE_STATS keys that were on
+   */
+  addMonthModes(month, kWh, modes) {
+    const total = this.monthModes[month] || { kWh: 0, saving: 0, solar: 0 };
+    total.kWh += kWh;
+    for (const mode of modes) total[mode] += kWh;
+    this.monthModes[month] = total;
+    for (const key of Object.keys(this.monthModes)) {
+      if (key < shiftMonth(month, -1)) delete this.monthModes[key];
+    }
   }
 
   /**
@@ -132,7 +149,10 @@ class HeatPumpStatistics {
     if (previous && running !== null) {
       const elapsed = now - previous.time;
       // Unknown whether it is the same run as before a gap in the readings.
-      if (elapsed > this.maxGapMs()) this.runStartedAt = null;
+      if (elapsed > this.maxGapMs()) {
+        this.runStartedAt = null;
+        this.startPendingAt = null;
+      }
       if (elapsed > 0 && elapsed <= this.maxGapMs()) {
         if (previous.running) stats.hours += elapsed / 3600000;
         if (previous.defrost) stats.defrostMinutes += elapsed / 60000;
@@ -141,9 +161,22 @@ class HeatPumpStatistics {
       }
       if (!previous.defrost && defrost === true) stats.defrosts += 1;
 
+      // Read every minute, a start counts once the next reading still shows it running, so a
+      // start attempt of one reading isn't a run. With longer between the readings that would
+      // lose real runs, so there it counts at once.
+      const confirm = this.pollIntervalMs() <= POLL_INTERVAL_MS;
+      let startedAt = null;
       if (!previous.running && running) {
+        if (confirm) this.startPendingAt = now;
+        else startedAt = now;
+      } else if (previous.running && running) {
+        startedAt = this.startPendingAt;
+      }
+
+      if (startedAt) {
+        this.startPendingAt = null;
         stats.starts += 1;
-        this.runStartedAt = now;
+        this.runStartedAt = startedAt;
         await this.driver.compressorStartedTrigger
           .trigger(this, { starts_today: stats.starts })
           .catch(this.error);
@@ -166,12 +199,17 @@ class HeatPumpStatistics {
             .catch(this.error);
         }
       } else if (previous.running && !running) {
-        // Unknown when the run started if it was already running when the app started.
-        const minutes = this.runStartedAt ? Math.round((now - this.runStartedAt) / 60000) : 0;
-        this.runStartedAt = null;
-        await this.driver.compressorStoppedTrigger
-          .trigger(this, { run_minutes: minutes })
-          .catch(this.error);
+        // Stopped before it was confirmed: neither a start nor a stop.
+        if (this.startPendingAt) {
+          this.startPendingAt = null;
+        } else {
+          // Unknown when the run started if it was already running when the app started.
+          const minutes = this.runStartedAt ? Math.round((now - this.runStartedAt) / 60000) : 0;
+          this.runStartedAt = null;
+          await this.driver.compressorStoppedTrigger
+            .trigger(this, { run_minutes: minutes })
+            .catch(this.error);
+        }
       }
     }
     this.runStats[day] = stats;
@@ -482,7 +520,8 @@ class HeatPumpStatistics {
    * @param {boolean} [yesterdayFinal] whether MelPump has yesterday's final figures
    */
   async updatePeriodStats(today, yesterdayFinal = true) {
-    if (!this.hasCapability('melpump_energy_this_month')) return;
+    const report = this.getSetting('month_report') === true;
+    if (!this.hasCapability('melpump_energy_this_month') && !report) return;
     const yesterday = shiftDate(today, -1);
     if (this.getStoreValue('periodStatsDay') === yesterday && !this.forcePeriodStats) return;
 
@@ -496,7 +535,8 @@ class HeatPumpStatistics {
     const months = { ...cache };
 
     // Completed months needed: last month, and every earlier month of this year.
-    const needed = [lastMonth];
+    // The report also compares with the month before last.
+    const needed = report ? [lastMonth, shiftMonth(month, -2)] : [lastMonth];
     for (let m = `${year}-01`; m < month; m = shiftMonth(m, 1)) {
       if (!needed.includes(m)) needed.push(m);
     }
@@ -547,6 +587,7 @@ class HeatPumpStatistics {
       });
     }
     await this.replaceCapabilities(values);
+    if (report && yesterdayFinal && cache[lastMonth]) await this.reportMonth(today, months);
 
     if (yesterdayFinal && yearMonths.every((m) => cache[m]) && cache[lastMonth]) {
       this.forcePeriodStats = false;
@@ -640,6 +681,7 @@ class HeatPumpStatistics {
       energyEstimates: this.energyEstimates,
       heatEstimates: this.heatEstimates,
       modeStats: this.modeStats,
+      monthModes: this.monthModes,
       runStats: this.runStats,
       costDays: this.costDays,
       dayHistory: this.dayHistory,

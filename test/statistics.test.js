@@ -84,7 +84,7 @@ test('compressor starts, running hours and defrosts', async () => {
     const device = await createDevice();
     device.deviceTimezone = 'Europe/Stockholm';
     // [compressor frequency, defrosting], one reading per minute.
-    const readings = [[0, false], [40, false], [40, false], [40, true], [40, true], [40, false], [0, false], [35, false]];
+    const readings = [[0, false], [40, false], [40, false], [40, true], [40, true], [40, false], [0, false], [35, false], [35, false]];
     for (const [frequency, defrost] of readings) {
       await device.trackRuns(frequency, defrost);
       clock.advance(MINUTE);
@@ -93,7 +93,7 @@ test('compressor starts, running hours and defrosts', async () => {
     assert.strictEqual(device.getCapabilityValue('melpump_compressor_starts_today'), 2);
     assert.strictEqual(device.getCapabilityValue('melpump_defrosts_today'), 1);
     assert.strictEqual(device.getCapabilityValue('melpump_defrost_minutes_today'), 2);
-    assert.strictEqual(device.runStats['2026-10-31'].hours, 5 / 60);
+    assert.ok(Math.abs(device.runStats['2026-10-31'].hours - 6 / 60) < 1e-9);
 
     const triggers = device.fired.filter((f) => f.trigger && f.trigger.startsWith('compressor'));
     assert.deepStrictEqual(triggers.map((f) => f.trigger), [

@@ -4159,6 +4159,32 @@
         ]
       },
       {
+        "id": "reset_cop_history",
+        "title": {
+          "en": "Start learning the normal COP over",
+          "nl": "Normale COP opnieuw leren",
+          "sv": "Börja om inlärningen av normal COP",
+          "de": "Normalen COP neu lernen",
+          "da": "Lær normal COP forfra",
+          "no": "Lær normal COP på nytt"
+        },
+        "hint": {
+          "en": "Use after a lasting change, such as a new heat curve. The comparison with normal returns after 7 days at about the same outdoor temperature.",
+          "nl": "Gebruik dit na een blijvende wijziging, zoals een nieuwe stooklijn. De vergelijking met normaal komt terug na 7 dagen met ongeveer dezelfde buitentemperatuur.",
+          "sv": "Använd efter en bestående ändring, till exempel en ny värmekurva. Jämförelsen med det normala kommer tillbaka efter 7 dagar med ungefär samma utetemperatur.",
+          "de": "Nach einer dauerhaften Änderung verwenden, etwa einer neuen Heizkurve. Der Vergleich mit dem Normalwert erscheint wieder nach 7 Tagen mit ähnlicher Außentemperatur.",
+          "da": "Bruges efter en varig ændring, for eksempel en ny varmekurve. Sammenligningen med det normale kommer igen efter 7 dage med omtrent samme udetemperatur.",
+          "no": "Brukes etter en varig endring, for eksempel en ny varmekurve. Sammenligningen med det normale kommer tilbake etter 7 dager med omtrent samme utetemperatur."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          }
+        ]
+      },
+      {
         "id": "service_done",
         "title": {
           "en": "Mark service done today",
@@ -5507,6 +5533,27 @@
                 "de": "Zeigt eine Benachrichtigung in der Homey-Timeline, wenn der Solarmodus startet oder endet.",
                 "da": "Vis en notifikation i Homeys tidslinje, når soltilstand starter eller stopper.",
                 "no": "Vis et varsel i Homeys tidslinje når solmodus starter eller stopper."
+              }
+            },
+            {
+              "id": "month_report",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Monthly report in the timeline",
+                "nl": "Maandrapport in de tijdlijn",
+                "sv": "Månadsrapport i tidslinjen",
+                "de": "Monatsbericht in der Timeline",
+                "da": "Månedsrapport i tidslinjen",
+                "no": "Månedsrapport i tidslinjen"
+              },
+              "hint": {
+                "en": "At the start of each month: a notification with last month's energy, heat and COP, compared with the month before.",
+                "nl": "Aan het begin van elke maand: een melding met de energie, warmte en COP van vorige maand, vergeleken met de maand ervoor.",
+                "sv": "I början av varje månad: en notis med förra månadens energi, värme och COP, jämfört med månaden innan.",
+                "de": "Zu Beginn jedes Monats: eine Benachrichtigung mit Energie, Wärme und COP des letzten Monats im Vergleich zum Monat davor.",
+                "da": "I starten af hver måned: en notifikation med sidste måneds energi, varme og COP, sammenlignet med måneden før.",
+                "no": "I starten av hver måned: et varsel med forrige måneds energi, varme og COP, sammenlignet med måneden før."
               }
             },
             {

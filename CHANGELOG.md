@@ -5,6 +5,22 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
+## [Unreleased]
+
+### Added
+
+- Flow action *Start learning the normal COP over*, for use after a lasting change such as a new
+  heat curve.
+- Device setting *Monthly report in the timeline* (off by default): last month's energy, heat and
+  COP, compared with the month before, with the share of saving and solar mode.
+- Pairing warns when the token can only read or the MelPump subscription is not active.
+
+### Changed
+
+- With the one minute interval, a compressor start counts when two readings in a row show the
+  compressor running, so short start attempts are not counted. *Compressor started* therefore fires
+  about a minute later.
+
 ## [1.4.1] - 2026-12-22
 
 ### Fixed

@@ -1,0 +1,26 @@
+{
+  "id": "reset_cop_history",
+  "title": {
+    "en": "Start learning the normal COP over",
+    "nl": "Normale COP opnieuw leren",
+    "sv": "Börja om inlärningen av normal COP",
+    "de": "Normalen COP neu lernen",
+    "da": "Lær normal COP forfra",
+    "no": "Lær normal COP på nytt"
+  },
+  "hint": {
+    "en": "Use after a lasting change, such as a new heat curve. The comparison with normal returns after 7 days at about the same outdoor temperature.",
+    "nl": "Gebruik dit na een blijvende wijziging, zoals een nieuwe stooklijn. De vergelijking met normaal komt terug na 7 dagen met ongeveer dezelfde buitentemperatuur.",
+    "sv": "Använd efter en bestående ändring, till exempel en ny värmekurva. Jämförelsen med det normala kommer tillbaka efter 7 dagar med ungefär samma utetemperatur.",
+    "de": "Nach einer dauerhaften Änderung verwenden, etwa einer neuen Heizkurve. Der Vergleich mit dem Normalwert erscheint wieder nach 7 Tagen mit ähnlicher Außentemperatur.",
+    "da": "Bruges efter en varig ændring, for eksempel en ny varmekurve. Sammenligningen med det normale kommer igen efter 7 dage med omtrent samme udetemperatur.",
+    "no": "Brukes etter en varig endring, for eksempel en ny varmekurve. Sammenligningen med det normale kommer tilbake etter 7 dager med omtrent samme utetemperatur."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ]
+}

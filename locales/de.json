@@ -6,7 +6,10 @@
     "login": "Verbinden",
     "invalid_key_format": "Das sieht nicht wie ein MelPump-API-Token aus. Tokens beginnen mit \"api_\".",
     "invalid_key": "melpump.com hat dieses API-Token abgelehnt. Prüfe, ob es vollständig ist und nicht widerrufen wurde.",
-    "not_logged_in": "Bitte gib zuerst dein API-Token ein."
+    "not_logged_in": "Bitte gib zuerst dein API-Token ein.",
+    "continue": "Weiter",
+    "warning_read_only": "__name__: dieses Token kann nur lesen. Du kannst die Wärmepumpe beobachten, aber nicht steuern.",
+    "warning_subscription": "__name__: das MelPump-Abonnement ist nicht aktiv, daher können Werte fehlen."
   },
   "repair": {
     "title": "MelPump-API-Token aktualisieren",
@@ -85,7 +88,10 @@
     "legionella_overdue": "**__name__**: Seit __days__ Tagen keine Legionellenschaltung",
     "service_due_service": "**__name__**: Wartung ist fällig",
     "service_due_filter": "**__name__**: Filterreinigung ist fällig",
-    "invalid_service_date": "Gib das Datum als YYYY-MM-DD ein, zum Beispiel 2026-12-18."
+    "invalid_service_date": "Gib das Datum als YYYY-MM-DD ein, zum Beispiel 2026-12-18.",
+    "month_report": "__name__, __month__: __kwh__ kWh Strom, __heat__ kWh Wärme, COP __cop__.",
+    "month_report_compare": "Im Monat davor: __kwh__ kWh, COP __cop__.",
+    "month_report_modes": "Sparmodus __saving__ %, Solarmodus __solar__ % der Energie."
   },
   "widget": {
     "cop": "COP",

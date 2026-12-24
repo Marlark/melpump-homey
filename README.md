@@ -80,7 +80,7 @@ This app brings that data and control into Homey using the [MelPump API](https:/
 | Energy, heat produced and COP this month / last month / this year | Completed days; see [How data is fetched](#how-data-is-fetched) |
 | SCOP last 30 days | Seasonal COP over the last 30 completed days |
 | Compressor frequency, flow rate | |
-| Compressor starts today / yesterday | Many short starts point to short cycling. After a restart, today is recalculated from MelPump's history (see below). |
+| Compressor starts today / yesterday | With the one minute interval a start counts when two readings in a row show the compressor running. Many short starts point to short cycling. After a restart, today is recalculated from MelPump's history (see below). |
 | Compressor running today / yesterday | Hours the compressor has been running |
 | Average compressor run today | Running time per start, in minutes. Short runs mean short cycling. |
 | Defrosts today, defrost time today | Number of defrost cycles and total minutes |
@@ -385,6 +385,8 @@ When melpump.com can't be reached, the app retries once after a minute and then 
 - **The device adapts to your heat pump.** If MelPump reports that the heat pump can't cool, the cooling values and the *Cooling* mode are left out, and Flow cards asking for cooling stop with a clear message. Without a room thermostat, room temperature and target temperature are left out.
 - **Estimated days are refreshed.** When MelPump marks yesterday's figures as an estimate, the app shows them but fetches them again every hour until the final figures are in.
 - **Temporary temperature changes.** The end time is kept across restarts. Running the card again counts from the original temperature, so a repeating Flow doesn't add up. Changing the temperature from Homey (or *Apply temperature preset*) cancels the timer. While the heat pump is offline the app waits. If the temperature at the end time isn't the one the app set, the app waits while saving, night, solar or summer eco mode is running (after reading the modes again); otherwise someone else changed it, and it is left as it is.
+- **After a new heat curve or another lasting change**, use the Flow action *Start learning the normal COP over*.
+- **Monthly report:** switch on *Monthly report in the timeline* in the device settings. It comes in the first days of a month, when MelPump has the final figures.
 - **COP compared with normal looks at heating only,** because the share of hot water changes with the season. Days with less than 2 kWh of heating aren't counted, and days more than 25 % below normal aren't learned. The history starts when the app is updated.
 - **Month and year count completed days.** Today is added once the day is over, like the other daily figures.
 - **Values are MelPump's estimates.** Power, heat output and COP are estimated by MelPump, not measured by a meter.

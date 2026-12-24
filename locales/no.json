@@ -6,7 +6,10 @@
     "login": "Koble til",
     "invalid_key_format": "Det ser ikke ut som et MelPump API-token. Tokens starter med \"api_\".",
     "invalid_key": "melpump.com avviste dette API-tokenet. Kontroller at det er komplett og ikke tilbakekalt.",
-    "not_logged_in": "Skriv inn API-tokenet ditt først."
+    "not_logged_in": "Skriv inn API-tokenet ditt først.",
+    "continue": "Fortsett",
+    "warning_read_only": "__name__: dette tokenet kan bare lese. Du kan følge varmepumpen, men ikke styre den.",
+    "warning_subscription": "__name__: MelPump-abonnementet er ikke aktivt, så verdier kan mangle."
   },
   "repair": {
     "title": "Oppdater MelPump API-token",
@@ -85,7 +88,10 @@
     "legionella_overdue": "**__name__**: Ingen legionellakjøring på __days__ dager",
     "service_due_service": "**__name__**: Service er på tide",
     "service_due_filter": "**__name__**: Filterrensing er på tide",
-    "invalid_service_date": "Skriv datoen som YYYY-MM-DD, for eksempel 2026-12-18."
+    "invalid_service_date": "Skriv datoen som YYYY-MM-DD, for eksempel 2026-12-18.",
+    "month_report": "__name__, __month__: __kwh__ kWh strøm, __heat__ kWh varme, COP __cop__.",
+    "month_report_compare": "Måneden før: __kwh__ kWh, COP __cop__.",
+    "month_report_modes": "Sparemodus __saving__ %, solmodus __solar__ % av energien."
   },
   "widget": {
     "cop": "COP",
