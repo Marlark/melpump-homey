@@ -209,7 +209,11 @@
 
     <div class="mp-bar">
       <span id="updated"></span>
-      <button id="refresh" class="mp-link" type="button" data-i18n="settings.refresh"></button>
+      <span>
+        <button id="fetch" class="mp-link" type="button" data-i18n="settings.fetch_now"></button>
+        &nbsp;
+        <button id="refresh" class="mp-link" type="button" data-i18n="settings.refresh"></button>
+      </span>
     </div>
 
     <p id="message" class="mp-note hidden"></p>
@@ -379,6 +383,19 @@
         });
       }
 
+      // Asks the app to fetch from melpump.com right away, then shows the result.
+      function fetchNow() {
+        const button = document.getElementById('fetch');
+        button.disabled = true;
+        button.textContent = t('settings.fetching');
+        H.api('POST', '/refresh', {}, (err, overview) => {
+          button.disabled = false;
+          button.textContent = t('settings.fetch_now');
+          if (err) showMessage(t('settings.error', { message: err.message || String(err) }));
+          else render(overview);
+        });
+      }
+
       function schedule() {
         clearTimeout(timer);
         if (document.visibilityState === 'hidden') return;
@@ -423,6 +440,7 @@
           node.textContent = H.__(node.dataset.i18n);
         }
         document.getElementById('refresh').addEventListener('click', () => load().finally(schedule));
+        document.getElementById('fetch').addEventListener('click', fetchNow);
         document.getElementById('copy').addEventListener('click', copy);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') load().finally(schedule);

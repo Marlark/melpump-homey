@@ -1,0 +1,41 @@
+{
+  "id": "change_accepted",
+  "title": {
+    "en": "MelPump accepted a change from a Flow",
+    "nl": "MelPump heeft een wijziging uit een Flow geaccepteerd",
+    "sv": "MelPump har tagit emot en ändring från ett flöde",
+    "de": "MelPump hat eine Änderung aus einem Flow angenommen",
+    "da": "MelPump har modtaget en ændring fra et Flow",
+    "no": "MelPump har mottatt en endring fra en Flow"
+  },
+  "hint": {
+    "en": "Fires after an action card has changed something. It doesn’t mean the heat pump has applied it yet. Don’t change the heat pump again in the same Flow: that can loop.",
+    "nl": "Gaat af nadat een actiekaart iets heeft gewijzigd. Dat betekent nog niet dat de warmtepomp het heeft uitgevoerd. Wijzig de warmtepomp niet opnieuw in dezelfde Flow: dat kan een lus geven.",
+    "sv": "Körs när ett åtgärdskort har ändrat något. Det betyder inte att värmepumpen har verkställt ändringen ännu. Ändra inte värmepumpen igen i samma flöde: det kan bli en oändlig slinga.",
+    "de": "Wird ausgelöst, nachdem eine Aktionskarte etwas geändert hat. Das heißt noch nicht, dass die Wärmepumpe es umgesetzt hat. Ändere die Wärmepumpe nicht erneut im selben Flow: das kann eine Schleife ergeben.",
+    "da": "Udløses, når et handlingskort har ændret noget. Det betyder ikke, at varmepumpen har udført ændringen endnu. Lav ikke en ny ændring i samme Flow: det kan give en løkke.",
+    "no": "Utløses når et handlingskort har endret noe. Det betyr ikke at varmepumpen har utført endringen ennå. Ikke endre varmepumpen igjen i samme Flow: det kan gi en løkke."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "change",
+      "type": "string",
+      "title": {
+        "en": "Change",
+        "nl": "Wijziging",
+        "sv": "Ändring",
+        "de": "Änderung",
+        "da": "Ændring",
+        "no": "Endring"
+      },
+      "example": "Turn a function on or off"
+    }
+  ]
+}

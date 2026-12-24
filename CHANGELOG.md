@@ -9,6 +9,13 @@ All notable changes to MelPump for Homey are documented here. The format is base
 
 ### Added
 
+- Last month's energy and COP compared with the same month a year before, also in the monthly
+  report.
+- *Fetch now* button on the app settings page.
+- Flow actions *Read yesterday's statistics* and *Read the status*, which give their values as
+  tags.
+- Flow trigger *MelPump accepted a change from a Flow*.
+- `npm run release` raises the version for developers.
 - Flow action *Start learning the normal COP over*, for use after a lasting change such as a new
   heat curve.
 - Device setting *Monthly report in the timeline* (off by default): last month's energy, heat and

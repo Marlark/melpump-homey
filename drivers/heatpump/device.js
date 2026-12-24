@@ -52,6 +52,7 @@ class HeatPumpDevice extends Homey.Device {
     // A due energy / alarm check that had no request budget, tried again at the next poll.
     this.energyWaiting = false;
     this.alarmsWaiting = false;
+    this.accessWaiting = false;
     // Estimated kWh per not-yet-reported day, from integrating measure_power.
     this.energyEstimates = this.getStoreValue('energyEstimates') || {};
     // The same for heat produced today, for the widget's figures for today.

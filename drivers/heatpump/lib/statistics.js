@@ -7,7 +7,7 @@ const {
 } = require('./constants');
 const {
   toNumber, toBoolean, toWatt, round, sum, ratio, averageRunMinutes, dateInZone, shiftMonth, isEstimated,
-  shiftDate,
+  shiftDate, comparableMonth, percentChange,
 } = require('./helpers');
 
 /**
@@ -523,20 +523,21 @@ class HeatPumpStatistics {
     const report = this.getSetting('month_report') === true;
     if (!this.hasCapability('melpump_energy_this_month') && !report) return;
     const yesterday = shiftDate(today, -1);
-    if (this.getStoreValue('periodStatsDay') === yesterday && !this.forcePeriodStats) return;
-
     const month = today.slice(0, 7);
     const year = today.slice(0, 4);
     const lastMonth = shiftMonth(month, -1);
+    // Last month is compared with the same month a year before.
+    const yearAgo = shiftMonth(lastMonth, -12);
     // Months cached before MONTH_STATS_VERSION may be missing their last day.
     const fresh = this.getStoreValue('monthStatsVersion') === MONTH_STATS_VERSION;
     const cache = (fresh && this.getStoreValue('monthStats')) || {};
+    if (this.getStoreValue('periodStatsDay') === yesterday && cache[yearAgo] && !this.forcePeriodStats) return;
     // Figures for months that aren't final yet: used now, not kept.
     const months = { ...cache };
 
     // Completed months needed: last month, and every earlier month of this year.
     // The report also compares with the month before last.
-    const needed = report ? [lastMonth, shiftMonth(month, -2)] : [lastMonth];
+    const needed = report ? [lastMonth, yearAgo, shiftMonth(month, -2)] : [lastMonth, yearAgo];
     for (let m = `${year}-01`; m < month; m = shiftMonth(m, 1)) {
       if (!needed.includes(m)) needed.push(m);
     }
@@ -544,9 +545,18 @@ class HeatPumpStatistics {
     for (const m of needed) {
       if (cache[m] || fetches >= MAX_MONTH_FETCHES_PER_POLL) continue;
       const lastDay = shiftDate(`${shiftMonth(m, 1)}-01`, -1);
-      const items = await this.api.getDailyEnergy(this.deviceId, `${m}-01`, lastDay);
+      let items;
+      try {
+        items = await this.api.getDailyEnergy(this.deviceId, `${m}-01`, lastDay);
+      } catch (err) {
+        // A year ago may be before MelPump knew the heat pump: then there is nothing to compare with.
+        if (m !== yearAgo || !(err.status >= 400 && err.status < 500) || [401, 403, 429].includes(err.status)) throw err;
+        items = [];
+      }
       fetches += 1;
       months[m] = { kWh: sum(items, 'Total'), heat: sum(items, 'ProducedTotal') };
+      // How much of the month there is, see comparableMonth.
+      if (m === yearAgo) months[m].days = items.length;
       if (lastDay < yesterday || yesterdayFinal) cache[m] = months[m];
     }
 
@@ -575,6 +585,12 @@ class HeatPumpStatistics {
         melpump_cop_last_month: ratio(months[lastMonth].heat, months[lastMonth].kWh),
       });
     }
+    const last = months[lastMonth];
+    const before = comparableMonth(months[yearAgo], yearAgo);
+    Object.assign(values, {
+      melpump_energy_vs_last_year: percentChange(last && last.kWh, before && before.kWh),
+      melpump_cop_vs_last_year: percentChange(last && ratio(last.heat, last.kWh), before && ratio(before.heat, before.kWh)),
+    });
     // The year total waits until every earlier month of the year is cached.
     const yearMonths = needed.filter((m) => m.startsWith(year));
     const complete = yearMonths.every((m) => months[m]);
@@ -589,7 +605,7 @@ class HeatPumpStatistics {
     await this.replaceCapabilities(values);
     if (report && yesterdayFinal && cache[lastMonth]) await this.reportMonth(today, months);
 
-    if (yesterdayFinal && yearMonths.every((m) => cache[m]) && cache[lastMonth]) {
+    if (yesterdayFinal && yearMonths.every((m) => cache[m]) && cache[lastMonth] && cache[yearAgo]) {
       this.forcePeriodStats = false;
       await this.setStoreValue('periodStatsDay', yesterday).catch(this.error);
     }

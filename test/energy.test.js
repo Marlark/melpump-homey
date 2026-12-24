@@ -28,8 +28,10 @@ test('month and year totals: completed months are fetched once and cached', asyn
   const device = await createDevice({ api: energyApi(calls) });
   await device.updatePeriodStats('2026-03-15');
 
-  // February (last month) and January, then March 1-14.
-  assert.deepStrictEqual(calls, ['2026-02-01..2026-02-28', '2026-01-01..2026-01-31', '2026-03-01..2026-03-14']);
+  // February (last month), February a year before and January, then March 1-14.
+  assert.deepStrictEqual(calls, [
+    '2026-02-01..2026-02-28', '2025-02-01..2025-02-28', '2026-01-01..2026-01-31', '2026-03-01..2026-03-14',
+  ]);
   const value = (id) => device.getCapabilityValue(id);
   assert.strictEqual(value('melpump_energy_this_month'), 140);
   assert.strictEqual(value('melpump_energy_last_month'), 280);

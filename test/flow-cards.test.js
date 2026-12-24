@@ -35,6 +35,8 @@ async function flowDriver({ debugMode = false } = {}) {
   driver.homey = {
     __: (key) => key,
     app: { debugMode },
+    manifest,
+    i18n: { getLanguage: () => 'sv' },
     flow: { getDeviceTriggerCard: card('trigger'), getConditionCard: card('condition'), getActionCard: card('action') },
   };
   driver.getDevices = () => [];
@@ -139,6 +141,8 @@ test('every action card calls the right device method with the right arguments',
     quiet_until: [{ time: '07:00' }, ['turnOnQuietUntil', '07:00']],
     clear_solar_mode: [{}, ['clearSolarMode']],
     reset_cop_history: [{}, ['resetCopHistory']],
+    read_yesterday_statistics: [{}, ['readYesterdayStatistics']],
+    read_status: [{}, ['readStatus']],
     set_hot_water_temperature: [{ temperature: 52 }, ['setHotWaterTemperature', 52]],
     apply_preset: [{ preset: 'away' }, ['applyPreset', 'away']],
     apply_hot_water_preset: [{ preset: 'comfort' }, ['applyHotWaterPreset', 'comfort']],
@@ -174,6 +178,30 @@ test('an action that fails passes the error on to the Flow', async () => {
   const { cards } = await flowDriver();
   const device = { getName: () => 'Home', setMode: async () => { throw new Error('device.no_write_access'); } };
   await assert.rejects(cards['action:set_melpump_mode'].listener({ device, mode: 'off' }), /no_write_access/);
+});
+
+test('the read cards give their tokens to the Flow', async () => {
+  const { cards } = await flowDriver();
+  const result = await cards['action:read_status'].listener({ device: recordingDevice([]) });
+  assert.strictEqual(result, 'readStatus result');
+});
+
+test('"MelPump accepted a change" fires once after a card that changes something, not when it fails', async () => {
+  const { driver, cards } = await flowDriver();
+  const changes = [];
+  driver.changeAcceptedTrigger.trigger = async (device, tokens) => { changes.push(tokens.change); };
+
+  // applyMode can send two requests; the trigger still fires once.
+  await cards['action:set_melpump_mode'].listener({ device: recordingDevice([]), mode: 'heating' });
+  const title = manifest.flow.actions.find((c) => c.id === 'set_melpump_mode').title.sv;
+  assert.deepStrictEqual(changes, [title]);
+
+  for (const id of ['read_status', 'reset_cop_history', 'set_electricity_price', 'acknowledge_alarms', 'service_done']) {
+    await cards[`action:${id}`].listener({ device: recordingDevice([]) });
+  }
+  const failing = { getName: () => 'Home', setMode: async () => { throw new Error('nope'); } };
+  await assert.rejects(cards['action:set_melpump_mode'].listener({ device: failing, mode: 'off' }), /nope/);
+  assert.strictEqual(changes.length, 1);
 });
 
 test('debug mode logs every Flow action and every trigger', async () => {

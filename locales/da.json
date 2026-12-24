@@ -91,7 +91,9 @@
     "invalid_service_date": "Angiv datoen som YYYY-MM-DD, for eksempel 2026-12-18.",
     "month_report": "__name__, __month__: __kwh__ kWh el, __heat__ kWh varme, COP __cop__.",
     "month_report_compare": "Måneden før: __kwh__ kWh, COP __cop__.",
-    "month_report_modes": "Sparetilstand __saving__ %, soltilstand __solar__ % af energien."
+    "month_report_modes": "Sparetilstand __saving__ %, soltilstand __solar__ % af energien.",
+    "month_report_last_year": "Året før: __kwh__ kWh, COP __cop__.",
+    "statistics_not_ready": "Gårsdagens tal er ikke klar endnu."
   },
   "widget": {
     "cop": "COP",
@@ -253,6 +255,8 @@
     "log_title": "Log (__count__ linjer)",
     "log_text": "Appens seneste loglinjer, nyeste sidst. De er også med i diagnostikken.",
     "temperature_until": "Zone __zone__ på __temperature__ °C indtil __time__",
-    "changes": "Ændringer (sendt af appen og zonetilstande fra MelPump)"
+    "changes": "Ændringer (sendt af appen og zonetilstande fra MelPump)",
+    "fetch_now": "Hent nu",
+    "fetching": "Henter…"
   }
 }

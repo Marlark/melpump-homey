@@ -138,6 +138,9 @@ class HeatPumpPolling {
       return;
     }
     this.polling = true;
+    // For refreshNow, which waits for a poll that is already running.
+    let done;
+    this.pollDone = new Promise((resolve) => { done = resolve; });
     this.homey.clearTimeout(this.pollTimer);
     try {
       do {
@@ -157,7 +160,26 @@ class HeatPumpPolling {
       this.scheduleNextPoll(delay);
       // Push the new values to open dashboard widgets right away.
       if (!this.stopped) this.homey.app.emitWidgetStatus(this);
+      done();
     }
+  }
+
+  /**
+   * "Fetch now" on the app settings page: the device, the live state, the alarms and the access
+   * check, without waiting for their intervals. Not while paused by the rate limit.
+   */
+  async refreshNow() {
+    if (this.stopped || !this.getStoreValue('apiKey') || Date.now() < this.pausedUntil) return;
+    this.refreshDevice = true;
+    this.alarmsWaiting = true;
+    this.accessWaiting = true;
+    // A poll running now only queues another one, so wait for both to end.
+    if (this.polling) {
+      this.pollQueued = true;
+      await this.pollDone;
+      return;
+    }
+    await this.poll();
   }
 
   async pollOnce() {
@@ -182,9 +204,12 @@ class HeatPumpPolling {
       // Subscription status and write access, every 6 hours (and after a 403, see handlePollError).
       // While the subscription warning is shown, also when MelPump answers again and every
       // ALARM_POLL_EVERY polls, so it goes soon after the subscription is renewed.
-      const accessDue = this.isDue(tick, ACCESS_POLL_EVERY)
+      const accessDue = this.isDue(tick, ACCESS_POLL_EVERY) || this.accessWaiting
         || (this.subscriptionWarning && (recovering || this.isDue(tick, ALARM_POLL_EVERY)));
-      if (accessDue && this.hasBudget()) await this.checkAccess();
+      if (accessDue && this.hasBudget()) {
+        this.accessWaiting = false;
+        await this.checkAccess();
+      }
 
       // While offline the live state would be stale and no new energy comes in, so only
       // the device and the alarms are checked.

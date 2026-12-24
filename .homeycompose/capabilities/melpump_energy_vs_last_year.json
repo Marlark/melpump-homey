@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Last month’s energy vs. a year before",
+    "nl": "Energie vorige maand t.o.v. jaar eerder",
+    "sv": "Förra månadens el mot året före",
+    "de": "Energie im Vormonat zum Vorjahr",
+    "da": "Forrige måneds el mod året før",
+    "no": "Forrige måneds strøm mot året før"
+  },
+  "units": {
+    "en": "%"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}

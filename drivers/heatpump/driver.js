@@ -3,6 +3,14 @@
 const Homey = require('homey');
 const MelPumpApi = require('../../lib/melpump_api');
 
+// Action cards that change something at MelPump, for "MelPump accepted a change".
+const WRITE_CARDS = new Set([
+  'set_melpump_mode', 'set_function', 'set_saving_mode', 'force_solar_mode', 'force_solar_until', 'quiet_until',
+  'clear_solar_mode', 'set_hot_water_temperature', 'apply_preset', 'apply_hot_water_preset', 'boost_hot_water',
+  'holiday_until', 'adjust_temperature', 'block_function', 'set_curve_correction', 'set_flow_temperature',
+  'set_zone_mode',
+]);
+
 class HeatPumpDriver extends Homey.Driver {
 
   async onInit() {
@@ -82,6 +90,8 @@ class HeatPumpDriver extends Homey.Driver {
       }
     }
 
+    this.changeAcceptedTrigger = this.homey.flow.getDeviceTriggerCard('change_accepted');
+
     this.registerConditions();
     this.registerActions();
     if (this.homey.app.debugMode) this.logTriggers();
@@ -149,6 +159,8 @@ class HeatPumpDriver extends Homey.Driver {
       quiet_until: ({ device, time }) => device.turnOnQuietUntil(time),
       clear_solar_mode: ({ device }) => device.clearSolarMode(),
       reset_cop_history: ({ device }) => device.resetCopHistory(),
+      read_yesterday_statistics: ({ device }) => device.readYesterdayStatistics(),
+      read_status: ({ device }) => device.readStatus(),
       set_hot_water_temperature: ({ device, temperature }) => device.setHotWaterTemperature(temperature),
       apply_preset: ({ device, preset }) => device.applyPreset(preset),
       apply_hot_water_preset: ({ device, preset }) => device.applyHotWaterPreset(preset),
@@ -176,9 +188,23 @@ class HeatPumpDriver extends Homey.Driver {
             const { device, ...rest } = args;
             this.log('[debug]', `${device.getName()}: Flow action ${cardId}`, JSON.stringify(rest));
           }
-          await run(args);
+          const result = await run(args);
+          if (WRITE_CARDS.has(cardId)) await this.triggerChangeAccepted(args.device, cardId);
+          // The tokens of the "Read" cards.
+          return result;
         });
     }
+  }
+
+  /**
+   * @param {object} device
+   * @param {string} cardId the action card that made the change; its title is the token
+   */
+  async triggerChangeAccepted(device, cardId) {
+    const { title } = this.homey.manifest.flow.actions.find((card) => card.id === cardId);
+    await this.changeAcceptedTrigger
+      .trigger(device, { change: title[this.homey.i18n.getLanguage()] || title.en })
+      .catch(this.error);
   }
 
   /**

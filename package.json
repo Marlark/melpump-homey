@@ -10,7 +10,8 @@
     "test:translations": "node scripts/check-translations.js",
     "test:unit": "node --test \"test/*.test.js\"",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" --test-coverage-lines=94 --test-coverage-branches=88 --test-coverage-functions=82 \"test/*.test.js\"",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "release": "node scripts/release.js"
   },
   "engines": {
     "node": ">=22"

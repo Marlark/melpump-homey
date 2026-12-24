@@ -91,7 +91,9 @@
     "invalid_service_date": "Vul de datum in als YYYY-MM-DD, bijvoorbeeld 2026-12-18.",
     "month_report": "__name__, __month__: __kwh__ kWh elektriciteit, __heat__ kWh warmte, COP __cop__.",
     "month_report_compare": "De maand ervoor: __kwh__ kWh, COP __cop__.",
-    "month_report_modes": "Spaarmodus __saving__ %, zonnemodus __solar__ % van de energie."
+    "month_report_modes": "Spaarmodus __saving__ %, zonnemodus __solar__ % van de energie.",
+    "month_report_last_year": "Een jaar eerder: __kwh__ kWh, COP __cop__.",
+    "statistics_not_ready": "De cijfers van gisteren zijn nog niet klaar."
   },
   "widget": {
     "cop": "COP",
@@ -253,6 +255,8 @@
     "log_title": "Logboek (__count__ regels)",
     "log_text": "De laatste logregels van de app, nieuwste onderaan. Ze staan ook in de diagnose.",
     "temperature_until": "Zone __zone__ op __temperature__ °C tot __time__",
-    "changes": "Wijzigingen (verzonden door de app en zonemodi van MelPump)"
+    "changes": "Wijzigingen (verzonden door de app en zonemodi van MelPump)",
+    "fetch_now": "Nu ophalen",
+    "fetching": "Ophalen…"
   }
 }

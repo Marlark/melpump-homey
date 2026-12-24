@@ -48,6 +48,10 @@
     "getOverview": {
       "method": "GET",
       "path": "/overview"
+    },
+    "postRefresh": {
+      "method": "POST",
+      "path": "/refresh"
     }
   },
   "flow": {
@@ -424,6 +428,47 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "change_accepted",
+        "title": {
+          "en": "MelPump accepted a change from a Flow",
+          "nl": "MelPump heeft een wijziging uit een Flow geaccepteerd",
+          "sv": "MelPump har tagit emot en ändring från ett flöde",
+          "de": "MelPump hat eine Änderung aus einem Flow angenommen",
+          "da": "MelPump har modtaget en ændring fra et Flow",
+          "no": "MelPump har mottatt en endring fra en Flow"
+        },
+        "hint": {
+          "en": "Fires after an action card has changed something. It doesn’t mean the heat pump has applied it yet. Don’t change the heat pump again in the same Flow: that can loop.",
+          "nl": "Gaat af nadat een actiekaart iets heeft gewijzigd. Dat betekent nog niet dat de warmtepomp het heeft uitgevoerd. Wijzig de warmtepomp niet opnieuw in dezelfde Flow: dat kan een lus geven.",
+          "sv": "Körs när ett åtgärdskort har ändrat något. Det betyder inte att värmepumpen har verkställt ändringen ännu. Ändra inte värmepumpen igen i samma flöde: det kan bli en oändlig slinga.",
+          "de": "Wird ausgelöst, nachdem eine Aktionskarte etwas geändert hat. Das heißt noch nicht, dass die Wärmepumpe es umgesetzt hat. Ändere die Wärmepumpe nicht erneut im selben Flow: das kann eine Schleife ergeben.",
+          "da": "Udløses, når et handlingskort har ændret noget. Det betyder ikke, at varmepumpen har udført ændringen endnu. Lav ikke en ny ændring i samme Flow: det kan give en løkke.",
+          "no": "Utløses når et handlingskort har endret noe. Det betyr ikke at varmepumpen har utført endringen ennå. Ikke endre varmepumpen igjen i samme Flow: det kan gi en løkke."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "change",
+            "type": "string",
+            "title": {
+              "en": "Change",
+              "nl": "Wijziging",
+              "sv": "Ändring",
+              "de": "Änderung",
+              "da": "Ændring",
+              "no": "Endring"
+            },
+            "example": "Turn a function on or off"
           }
         ]
       },
@@ -4159,6 +4204,309 @@
         ]
       },
       {
+        "id": "read_status",
+        "title": {
+          "en": "Read the status",
+          "nl": "Lees de status",
+          "sv": "Läs status",
+          "de": "Den Status lesen",
+          "da": "Læs status",
+          "no": "Les status"
+        },
+        "hint": {
+          "en": "Unknown values are -999.",
+          "nl": "Onbekende waarden zijn -999.",
+          "sv": "Okända värden är -999.",
+          "de": "Unbekannte Werte sind -999.",
+          "da": "Ukendte værdier er -999.",
+          "no": "Ukjente verdier er -999."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus",
+              "sv": "Läge",
+              "de": "Modus",
+              "da": "Tilstand",
+              "no": "Modus"
+            },
+            "example": "Heating"
+          },
+          {
+            "name": "operation",
+            "type": "string",
+            "title": {
+              "en": "Operation state",
+              "nl": "Bedrijfstoestand",
+              "sv": "Driftläge",
+              "de": "Betriebszustand",
+              "da": "Driftstilstand",
+              "no": "Driftstilstand"
+            },
+            "example": "Hot water"
+          },
+          {
+            "name": "room",
+            "type": "number",
+            "title": {
+              "en": "Room temperature",
+              "nl": "Kamertemperatuur",
+              "sv": "Rumstemperatur",
+              "de": "Raumtemperatur",
+              "da": "Rumtemperatur",
+              "no": "Romtemperatur"
+            },
+            "example": 21.5
+          },
+          {
+            "name": "tank",
+            "type": "number",
+            "title": {
+              "en": "Hot water temperature",
+              "nl": "Warmwatertemperatuur",
+              "sv": "Varmvattentemperatur",
+              "de": "Warmwassertemperatur",
+              "da": "Varmtvandstemperatur",
+              "no": "Varmtvannstemperatur"
+            },
+            "example": 48
+          },
+          {
+            "name": "flow",
+            "type": "number",
+            "title": {
+              "en": "Flow temperature",
+              "nl": "Aanvoertemperatuur",
+              "sv": "Framledningstemperatur",
+              "de": "Vorlauftemperatur",
+              "da": "Fremløbstemperatur",
+              "no": "Turtemperatur"
+            },
+            "example": 35
+          },
+          {
+            "name": "return",
+            "type": "number",
+            "title": {
+              "en": "Return temperature",
+              "nl": "Retourtemperatuur",
+              "sv": "Returtemperatur",
+              "de": "Rücklauftemperatur",
+              "da": "Returtemperatur",
+              "no": "Returtemperatur"
+            },
+            "example": 30
+          },
+          {
+            "name": "outdoor",
+            "type": "number",
+            "title": {
+              "en": "Outdoor temperature",
+              "nl": "Buitentemperatuur",
+              "sv": "Utetemperatur",
+              "de": "Außentemperatur",
+              "da": "Udetemperatur",
+              "no": "Utetemperatur"
+            },
+            "example": 3.5
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Power (W)",
+              "nl": "Vermogen (W)",
+              "sv": "Effekt (W)",
+              "de": "Leistung (W)",
+              "da": "Effekt (W)",
+              "no": "Effekt (W)"
+            },
+            "example": 850
+          },
+          {
+            "name": "cop",
+            "type": "number",
+            "title": {
+              "en": "COP",
+              "nl": "COP",
+              "sv": "COP",
+              "de": "COP",
+              "da": "COP",
+              "no": "COP"
+            },
+            "example": 3.8
+          },
+          {
+            "name": "compressor",
+            "type": "boolean",
+            "title": {
+              "en": "Compressor running",
+              "nl": "Compressor draait",
+              "sv": "Kompressorn går",
+              "de": "Verdichter läuft",
+              "da": "Kompressoren kører",
+              "no": "Kompressoren går"
+            },
+            "example": true
+          },
+          {
+            "name": "online",
+            "type": "boolean",
+            "title": {
+              "en": "Online",
+              "nl": "Online",
+              "sv": "Online",
+              "de": "Online",
+              "da": "Online",
+              "no": "Tilkoblet"
+            },
+            "example": true
+          }
+        ]
+      },
+      {
+        "id": "read_yesterday_statistics",
+        "title": {
+          "en": "Read yesterday’s statistics",
+          "nl": "Lees de statistieken van gisteren",
+          "sv": "Läs gårdagens statistik",
+          "de": "Die Statistik von gestern lesen",
+          "da": "Læs gårsdagens statistik",
+          "no": "Les gårsdagens statistikk"
+        },
+        "hint": {
+          "en": "Once a day, when MelPump has published yesterday's final figures. COP is 0 when no energy was used. Compressor starts and hours are -1 when the app wasn't running yesterday. Outdoor temperature and cost are -999 when unknown (cost needs an electricity price, set with the \"Set the electricity price\" card).",
+          "nl": "Eén keer per dag, wanneer MelPump de definitieve cijfers van gisteren heeft gepubliceerd. COP is 0 wanneer er geen energie is gebruikt. Compressorstarts en -uren zijn -1 wanneer de app gisteren niet actief was. Buitentemperatuur en kosten zijn -999 wanneer ze onbekend zijn (kosten vragen om een elektriciteitsprijs, in te stellen met de kaart \"Stel de elektriciteitsprijs in\").",
+          "sv": "En gång per dygn, när MelPump har publicerat gårdagens slutliga siffror. COP är 0 när ingen energi användes. Kompressorstarter och timmar är -1 när appen inte kördes igår. Utetemperatur och kostnad är -999 när de är okända (kostnaden kräver ett elpris, som ställs in med kortet \"Ställ in elpriset\").",
+          "de": "Einmal am Tag, wenn MelPump die endgültigen Werte von gestern veröffentlicht hat. Der COP ist 0, wenn keine Energie verbraucht wurde. Verdichterstarts und -stunden sind -1, wenn die App gestern nicht lief. Außentemperatur und Kosten sind -999, wenn sie unbekannt sind (die Kosten brauchen einen Strompreis, der mit der Karte \"Strompreis festlegen\" eingestellt wird).",
+          "da": "Én gang om dagen, når MelPump har offentliggjort gårsdagens endelige tal. COP er 0, når der ikke er brugt energi. Kompressorstarter og -timer er -1, når appen ikke kørte i går. Udetemperatur og omkostninger er -999, når de er ukendte (omkostninger kræver en elpris, som indstilles med kortet \"Indstil elprisen\").",
+          "no": "Én gang per døgn, når MelPump har publisert gårsdagens endelige tall. COP er 0 når det ikke er brukt energi. Kompressorstarter og -timer er -1 når appen ikke kjørte i går. Utetemperatur og kostnad er -999 når de er ukjente (kostnad krever en strømpris, som settes med kortet \"Sett strømprisen\")."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=heatpump"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "date",
+            "type": "string",
+            "title": {
+              "en": "Date",
+              "nl": "Datum",
+              "sv": "Datum",
+              "de": "Datum",
+              "da": "Dato",
+              "no": "Dato"
+            },
+            "example": "2026-01-15"
+          },
+          {
+            "name": "energy",
+            "type": "number",
+            "title": {
+              "en": "Energy used (kWh)",
+              "nl": "Gebruikte energie (kWh)",
+              "sv": "Använd energi (kWh)",
+              "de": "Verbrauchte Energie (kWh)",
+              "da": "Brugt energi (kWh)",
+              "no": "Brukt energi (kWh)"
+            },
+            "example": 24.3
+          },
+          {
+            "name": "heat",
+            "type": "number",
+            "title": {
+              "en": "Heat produced (kWh)",
+              "nl": "Geproduceerde warmte (kWh)",
+              "sv": "Producerad värme (kWh)",
+              "de": "Erzeugte Wärme (kWh)",
+              "da": "Produceret varme (kWh)",
+              "no": "Produsert varme (kWh)"
+            },
+            "example": 81.2
+          },
+          {
+            "name": "cop",
+            "type": "number",
+            "title": {
+              "en": "COP",
+              "nl": "COP",
+              "sv": "COP",
+              "de": "COP",
+              "da": "COP",
+              "no": "COP"
+            },
+            "example": 3.34
+          },
+          {
+            "name": "compressor_starts",
+            "type": "number",
+            "title": {
+              "en": "Compressor starts",
+              "nl": "Compressorstarts",
+              "sv": "Kompressorstarter",
+              "de": "Verdichterstarts",
+              "da": "Kompressorstarter",
+              "no": "Kompressorstarter"
+            },
+            "example": 12
+          },
+          {
+            "name": "compressor_hours",
+            "type": "number",
+            "title": {
+              "en": "Compressor hours",
+              "nl": "Compressoruren",
+              "sv": "Kompressortimmar",
+              "de": "Verdichterstunden",
+              "da": "Kompressortimer",
+              "no": "Kompressortimer"
+            },
+            "example": 9.5
+          },
+          {
+            "name": "outdoor",
+            "type": "number",
+            "title": {
+              "en": "Average outdoor temperature",
+              "nl": "Gemiddelde buitentemperatuur",
+              "sv": "Medeltemperatur ute",
+              "de": "Mittlere Außentemperatur",
+              "da": "Gennemsnitlig udetemperatur",
+              "no": "Gjennomsnittlig utetemperatur"
+            },
+            "example": -2.5
+          },
+          {
+            "name": "cost",
+            "type": "number",
+            "title": {
+              "en": "Cost",
+              "nl": "Kosten",
+              "sv": "Kostnad",
+              "de": "Kosten",
+              "da": "Omkostninger",
+              "no": "Kostnad"
+            },
+            "example": 36.4
+          }
+        ]
+      },
+      {
         "id": "reset_cop_history",
         "title": {
           "en": "Start learning the normal COP over",
@@ -5143,6 +5491,8 @@
         "melpump_energy_last_month",
         "melpump_heat_last_month",
         "melpump_cop_last_month",
+        "melpump_energy_vs_last_year",
+        "melpump_cop_vs_last_year",
         "melpump_energy_this_year",
         "melpump_heat_this_year",
         "melpump_cop_this_year",
@@ -7032,6 +7382,26 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
     },
+    "melpump_cop_vs_last_year": {
+      "type": "number",
+      "title": {
+        "en": "Last month’s COP vs. a year before",
+        "nl": "COP vorige maand t.o.v. jaar eerder",
+        "sv": "Förra månadens COP mot året före",
+        "de": "COP im Vormonat zum Vorjahr",
+        "da": "Forrige måneds COP mod året før",
+        "no": "Forrige måneds COP mot året før"
+      },
+      "units": {
+        "en": "%"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cop.svg"
+    },
     "melpump_cop_vs_normal": {
       "type": "number",
       "title": {
@@ -7340,6 +7710,26 @@
       },
       "units": {
         "en": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
+    "melpump_energy_vs_last_year": {
+      "type": "number",
+      "title": {
+        "en": "Last month’s energy vs. a year before",
+        "nl": "Energie vorige maand t.o.v. jaar eerder",
+        "sv": "Förra månadens el mot året före",
+        "de": "Energie im Vormonat zum Vorjahr",
+        "da": "Forrige måneds el mod året før",
+        "no": "Forrige måneds strøm mot året før"
+      },
+      "units": {
+        "en": "%"
       },
       "getable": true,
       "setable": false,

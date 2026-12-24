@@ -242,6 +242,8 @@ async function createDevice({ store = {}, settings = {}, api = {} } = {}) {
     homey: {
       __: translate,
       app: { debugMode: false },
+      manifest,
+      i18n: { getLanguage: () => 'en' },
       flow: {
         getDeviceTriggerCard: (id) => createFlowCard('trigger', id, cardContext),
         getConditionCard: (id) => createFlowCard('condition', id, cardContext),

@@ -91,7 +91,9 @@
     "invalid_service_date": "Gib das Datum als YYYY-MM-DD ein, zum Beispiel 2026-12-18.",
     "month_report": "__name__, __month__: __kwh__ kWh Strom, __heat__ kWh Wärme, COP __cop__.",
     "month_report_compare": "Im Monat davor: __kwh__ kWh, COP __cop__.",
-    "month_report_modes": "Sparmodus __saving__ %, Solarmodus __solar__ % der Energie."
+    "month_report_modes": "Sparmodus __saving__ %, Solarmodus __solar__ % der Energie.",
+    "month_report_last_year": "Im Vorjahr: __kwh__ kWh, COP __cop__.",
+    "statistics_not_ready": "Die Zahlen von gestern sind noch nicht fertig."
   },
   "widget": {
     "cop": "COP",
@@ -253,6 +255,8 @@
     "log_title": "Protokoll (__count__ Zeilen)",
     "log_text": "Die letzten Protokollzeilen der App, neueste zuletzt. Sie sind auch in der Diagnose enthalten.",
     "temperature_until": "Zone __zone__ auf __temperature__ °C bis __time__",
-    "changes": "Änderungen (von der App gesendet und Zonenmodi von MelPump)"
+    "changes": "Änderungen (von der App gesendet und Zonenmodi von MelPump)",
+    "fetch_now": "Jetzt abrufen",
+    "fetching": "Wird abgerufen…"
   }
 }

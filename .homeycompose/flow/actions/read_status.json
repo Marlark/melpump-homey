@@ -1,0 +1,171 @@
+{
+  "id": "read_status",
+  "title": {
+    "en": "Read the status",
+    "nl": "Lees de status",
+    "sv": "Läs status",
+    "de": "Den Status lesen",
+    "da": "Læs status",
+    "no": "Les status"
+  },
+  "hint": {
+    "en": "Unknown values are -999.",
+    "nl": "Onbekende waarden zijn -999.",
+    "sv": "Okända värden är -999.",
+    "de": "Unbekannte Werte sind -999.",
+    "da": "Ukendte værdier er -999.",
+    "no": "Ukjente verdier er -999."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=heatpump"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "mode",
+      "type": "string",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "sv": "Läge",
+        "de": "Modus",
+        "da": "Tilstand",
+        "no": "Modus"
+      },
+      "example": "Heating"
+    },
+    {
+      "name": "operation",
+      "type": "string",
+      "title": {
+        "en": "Operation state",
+        "nl": "Bedrijfstoestand",
+        "sv": "Driftläge",
+        "de": "Betriebszustand",
+        "da": "Driftstilstand",
+        "no": "Driftstilstand"
+      },
+      "example": "Hot water"
+    },
+    {
+      "name": "room",
+      "type": "number",
+      "title": {
+        "en": "Room temperature",
+        "nl": "Kamertemperatuur",
+        "sv": "Rumstemperatur",
+        "de": "Raumtemperatur",
+        "da": "Rumtemperatur",
+        "no": "Romtemperatur"
+      },
+      "example": 21.5
+    },
+    {
+      "name": "tank",
+      "type": "number",
+      "title": {
+        "en": "Hot water temperature",
+        "nl": "Warmwatertemperatuur",
+        "sv": "Varmvattentemperatur",
+        "de": "Warmwassertemperatur",
+        "da": "Varmtvandstemperatur",
+        "no": "Varmtvannstemperatur"
+      },
+      "example": 48
+    },
+    {
+      "name": "flow",
+      "type": "number",
+      "title": {
+        "en": "Flow temperature",
+        "nl": "Aanvoertemperatuur",
+        "sv": "Framledningstemperatur",
+        "de": "Vorlauftemperatur",
+        "da": "Fremløbstemperatur",
+        "no": "Turtemperatur"
+      },
+      "example": 35
+    },
+    {
+      "name": "return",
+      "type": "number",
+      "title": {
+        "en": "Return temperature",
+        "nl": "Retourtemperatuur",
+        "sv": "Returtemperatur",
+        "de": "Rücklauftemperatur",
+        "da": "Returtemperatur",
+        "no": "Returtemperatur"
+      },
+      "example": 30
+    },
+    {
+      "name": "outdoor",
+      "type": "number",
+      "title": {
+        "en": "Outdoor temperature",
+        "nl": "Buitentemperatuur",
+        "sv": "Utetemperatur",
+        "de": "Außentemperatur",
+        "da": "Udetemperatur",
+        "no": "Utetemperatur"
+      },
+      "example": 3.5
+    },
+    {
+      "name": "power",
+      "type": "number",
+      "title": {
+        "en": "Power (W)",
+        "nl": "Vermogen (W)",
+        "sv": "Effekt (W)",
+        "de": "Leistung (W)",
+        "da": "Effekt (W)",
+        "no": "Effekt (W)"
+      },
+      "example": 850
+    },
+    {
+      "name": "cop",
+      "type": "number",
+      "title": {
+        "en": "COP",
+        "nl": "COP",
+        "sv": "COP",
+        "de": "COP",
+        "da": "COP",
+        "no": "COP"
+      },
+      "example": 3.8
+    },
+    {
+      "name": "compressor",
+      "type": "boolean",
+      "title": {
+        "en": "Compressor running",
+        "nl": "Compressor draait",
+        "sv": "Kompressorn går",
+        "de": "Verdichter läuft",
+        "da": "Kompressoren kører",
+        "no": "Kompressoren går"
+      },
+      "example": true
+    },
+    {
+      "name": "online",
+      "type": "boolean",
+      "title": {
+        "en": "Online",
+        "nl": "Online",
+        "sv": "Online",
+        "de": "Online",
+        "da": "Online",
+        "no": "Tilkoblet"
+      },
+      "example": true
+    }
+  ]
+}

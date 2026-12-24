@@ -6,6 +6,9 @@ const MelPumpApi = require('./lib/melpump_api');
 // The widget asks for data when it opens and every few minutes after; without a
 // request for this long, no widget is open and realtime updates aren't sent.
 const WIDGET_ACTIVE_MS = 10 * 60 * 1000;
+// "Fetch now" on the settings page: at most this often, and it answers within this time.
+const REFRESH_COOLDOWN_MS = 30 * 1000;
+const REFRESH_WAIT_MS = 8 * 1000;
 
 // Log lines kept in memory for the settings page and the diagnostics text. Users can
 // rarely read the app's log themselves, so these go along with a bug report.
@@ -190,6 +193,23 @@ class MelPumpApp extends Homey.App {
     }
     await device.runWidgetAction(action, value);
     return device.getWidgetStatus();
+  }
+
+  /**
+   * "Fetch now" on the app settings page. Returns the overview when the heat pumps have
+   * answered, or after REFRESH_WAIT_MS with what is known then.
+   */
+  async refreshNow() {
+    if (!(this.refreshedAt > Date.now() - REFRESH_COOLDOWN_MS)) {
+      this.refreshedAt = Date.now();
+      let timer;
+      await Promise.race([
+        Promise.all(this.heatPumps().map((device) => device.refreshNow().catch((err) => this.error(err.message)))),
+        new Promise((resolve) => { timer = this.homey.setTimeout(resolve, REFRESH_WAIT_MS); }),
+      ]);
+      this.homey.clearTimeout(timer);
+    }
+    return this.getOverview();
   }
 
   /**

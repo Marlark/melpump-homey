@@ -78,6 +78,7 @@ This app brings that data and control into Homey using the [MelPump API](https:/
 | Heat produced for heating / hot water yesterday | kWh of heat delivered for each |
 | Energy cooling, cooling produced, COP cooling yesterday | Only for heat pumps that can cool |
 | Energy, heat produced and COP this month / last month / this year | Completed days; see [How data is fetched](#how-data-is-fetched) |
+| Last month's energy and COP compared with the same month a year before (%) | Empty when MelPump has too few days for that month a year ago |
 | SCOP last 30 days | Seasonal COP over the last 30 completed days |
 | Compressor frequency, flow rate | |
 | Compressor starts today / yesterday | With the one minute interval a start counts when two readings in a row show the compressor running. Many short starts point to short cycling. After a restart, today is recalculated from MelPump's history (see below). |
@@ -178,6 +179,7 @@ These figures are measured by the app from the live readings, because MelPump's 
 | Service or filter cleaning is due (*any / service / filter*) | Kind, due date |
 | Yesterday's statistics are ready (once a day, when MelPump has the final figures) | Date, energy, heat, COP, compressor starts and hours, outdoor temperature, cost. Starts and hours are −1 when unknown; outdoor temperature and cost are −999 |
 | Heating COP was at least *x* % lower than normal | COP, normal COP, percent below, outdoor temperature |
+| MelPump accepted a change from a Flow (after an action card that changes something; the heat pump may not have applied it yet) | The card that made the change. Changing the heat pump again in the same Flow can loop |
 | The heat pump has been offline for *x* minutes (according to MelPump, checked every 5 minutes) | Minutes offline |
 | The heat pump is online again after at least *x* minutes offline | Minutes offline |
 | MelPump mode changed (auto, heating, cooling, off) | New mode, previous mode |
@@ -206,6 +208,8 @@ Homey's standard cards for the system capabilities (temperatures, target tempera
 
 | Card | What it does |
 |---|---|
+| Read yesterday's statistics | The same values as the trigger, as tags for use later in an Advanced Flow |
+| Read the status | Mode, temperatures, power, COP, compressor and online, as tags |
 | Set MelPump mode | Auto, heating, cooling or off |
 | Turn saving mode on or off | Saving mode = MelPump's Smart Energy |
 | Turn a function on or off | Holiday mode, quiet mode, forced hot water, Smart Energy, night mode, summer eco, eco hot water, solar mode for hot water / zone 1 / zone 2 |
@@ -387,6 +391,7 @@ When melpump.com can't be reached, the app retries once after a minute and then 
 - **Temporary temperature changes.** The end time is kept across restarts. Running the card again counts from the original temperature, so a repeating Flow doesn't add up. Changing the temperature from Homey (or *Apply temperature preset*) cancels the timer. While the heat pump is offline the app waits. If the temperature at the end time isn't the one the app set, the app waits while saving, night, solar or summer eco mode is running (after reading the modes again); otherwise someone else changed it, and it is left as it is.
 - **After a new heat curve or another lasting change**, use the Flow action *Start learning the normal COP over*.
 - **Monthly report:** switch on *Monthly report in the timeline* in the device settings. It comes in the first days of a month, when MelPump has the final figures.
+- **Fetch now** on the app settings page asks MelPump for new values at once. It works at most twice a minute, and not while the app waits because of the request limit.
 - **COP compared with normal looks at heating only,** because the share of hot water changes with the season. Days with less than 2 kWh of heating aren't counted, and days more than 25 % below normal aren't learned. The history starts when the app is updated.
 - **Month and year count completed days.** Today is added once the day is over, like the other daily figures.
 - **Values are MelPump's estimates.** Power, heat output and COP are estimated by MelPump, not measured by a meter.
@@ -442,6 +447,8 @@ The app uses [Homey Compose](https://apps.developer.homey.app/advanced/homey-com
 | `widget.js` | The dashboard widget's status and buttons |
 | `diagnostics.js` | Token status and diagnostics for the app settings page |
 | `constants.js`, `helpers.js` | Shared limits and mappings, and helpers for numbers and dates |
+
+**Release:** write the App Store text for the new version in `.homeychangelog.json`, then run `npm run release 1.5.0`. It raises the version and dates the changelog; run `npx homey app validate --level publish` and `npm test` afterwards.
 
 **Tests:** `npm test` checks the translations (see below), runs ESLint and runs the unit tests in `test/` with Node's built-in test runner. `npm run test:unit` runs only the unit tests, `npm run lint` only ESLint, and `npm run test:coverage` the unit tests with a coverage report that fails below 94 % of lines, 88 % of branches or 82 % of functions. They use a stand-in for the Homey SDK (`test/helpers.js`) and a local server instead of melpump.com, and cover the API client, polling and back-off, statistics, solar mode, energy and month / year totals, capability groups and features, the widget, and debug logging. GitHub Actions runs the translation check, ESLint, the unit tests with coverage and `homey app validate --level publish` on every push and pull request.
 

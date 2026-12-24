@@ -5,7 +5,7 @@ const {
   COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN,
 } = require('./constants');
 const {
-  toNumber, round, sum, ratio, median, shiftMonth,
+  toNumber, round, sum, ratio, median, shiftMonth, shiftDate, dateInZone, comparableMonth,
 } = require('./helpers');
 
 /**
@@ -114,6 +114,11 @@ class HeatPumpInsights {
     if (before && before.kWh > 0) {
       parts.push(this.homey.__('device.month_report_compare', { kwh: round(before.kWh, 0), cop: ratio(before.heat, before.kWh) }));
     }
+    const yearAgo = shiftMonth(last, -12);
+    const lastYear = comparableMonth(months[yearAgo], yearAgo);
+    if (lastYear) {
+      parts.push(this.homey.__('device.month_report_last_year', { kwh: round(lastYear.kWh, 0), cop: ratio(lastYear.heat, lastYear.kWh) }));
+    }
     // The shares are measured by the app, so only when it saw most of the month.
     const modes = this.monthModes[last];
     if (modes && modes.kWh >= MONTH_REPORT_MIN_SEEN * figures.kWh) {
@@ -149,23 +154,65 @@ class HeatPumpInsights {
     // The day before the heat pump was added: not news to report.
     if (this.getStoreValue('statsFirstDay') === day) return;
 
-    const used = sum(data, 'Total');
-    const heat = sum(data, 'ProducedTotal');
+    await this.driver.yesterdayStatisticsTrigger
+      .trigger(this, this.statisticsTokens(day, sum(data, 'Total'), sum(data, 'ProducedTotal'), outdoor))
+      .catch(this.error);
+  }
+
+  /**
+   * The tokens of one day's statistics, for the trigger and the "Read" action card.
+   * @param {string} day YYYY-MM-DD
+   * @param {number} used kWh
+   * @param {number} heat kWh
+   * @param {number|null} outdoor
+   */
+  statisticsTokens(day, used, heat, outdoor) {
     const runs = this.runStats[day];
     const cost = this.dayCost(day, used);
+    return {
+      date: day,
+      energy: round(used, 2),
+      heat: round(heat, 2),
+      cop: ratio(heat, used) ?? 0,
+      compressor_starts: runs ? runs.starts : UNKNOWN_COUNT,
+      compressor_hours: runs ? round(runs.hours, 1) : UNKNOWN_COUNT,
+      outdoor: outdoor === null ? UNKNOWN_VALUE : round(outdoor, 1),
+      cost: cost === null ? UNKNOWN_VALUE : round(cost, 2),
+    };
+  }
 
-    await this.driver.yesterdayStatisticsTrigger
-      .trigger(this, {
-        date: day,
-        energy: round(used, 2),
-        heat: round(heat, 2),
-        cop: ratio(heat, used) ?? 0,
-        compressor_starts: runs ? runs.starts : UNKNOWN_COUNT,
-        compressor_hours: runs ? round(runs.hours, 1) : UNKNOWN_COUNT,
-        outdoor: outdoor === null ? UNKNOWN_VALUE : round(outdoor, 1),
-        cost: cost === null ? UNKNOWN_VALUE : round(cost, 2),
-      })
-      .catch(this.error);
+  /**
+   * The "Read yesterday's statistics" Flow action. No request: the figures the app already has.
+   */
+  async readYesterdayStatistics() {
+    const day = shiftDate(dateInZone(new Date(), this.deviceTimezone), -1);
+    const figures = this.dayHistory[day];
+    if (!figures) throw new Error(this.homey.__('device.statistics_not_ready'));
+    return this.statisticsTokens(day, figures.kWh, figures.heat, this.getCapabilityValue('melpump_outdoor_avg_yesterday'));
+  }
+
+  /**
+   * The "Read the status" Flow action. Number tokens can't be empty, see UNKNOWN_VALUE.
+   */
+  async readStatus() {
+    const number = (capability) => this.getCapabilityValue(capability) ?? UNKNOWN_VALUE;
+    const title = (capability) => {
+      const value = this.getCapabilityValue(capability);
+      return value === null ? '-' : this.enumTitle(capability, value);
+    };
+    return {
+      mode: title('melpump_mode'),
+      operation: title('melpump_operation_state'),
+      room: number('measure_temperature'),
+      tank: number('melpump_tank_temperature'),
+      flow: number('measure_temperature.flow'),
+      return: number('measure_temperature.return'),
+      outdoor: number('measure_temperature.outdoor'),
+      power: number('measure_power'),
+      cop: number('measure_cop'),
+      compressor: (this.getCapabilityValue('melpump_compressor_frequency') || 0) > 0,
+      online: !this.offlineReason && this.getAvailable(),
+    };
   }
 
 }

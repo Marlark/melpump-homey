@@ -47,6 +47,10 @@
     "getOverview": {
       "method": "GET",
       "path": "/overview"
+    },
+    "postRefresh": {
+      "method": "POST",
+      "path": "/refresh"
     }
   }
 }

@@ -251,6 +251,7 @@ const CAPABILITY_GROUPS = {
   show_period_stats: [
     'melpump_energy_this_month', 'melpump_heat_this_month', 'melpump_cop_this_month',
     'melpump_energy_last_month', 'melpump_heat_last_month', 'melpump_cop_last_month',
+    'melpump_energy_vs_last_year', 'melpump_cop_vs_last_year',
     'melpump_energy_this_year', 'melpump_heat_this_year', 'melpump_cop_this_year',
   ],
   show_alarm_info: ['melpump_last_alarm', 'melpump_alarms_today', 'melpump_alarms_unacknowledged', 'melpump_alarms_7d'],

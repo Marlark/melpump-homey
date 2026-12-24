@@ -155,6 +155,24 @@ function shiftMonth(isoMonth, months) {
   return d.toISOString().slice(0, 7);
 }
 
+/**
+ * A month's totals, when there are enough days to compare another month with (a heat pump
+ * added in the middle of a month would otherwise look like an enormous change).
+ * @param {{ kWh: number, heat: number, days: number }|undefined} figures
+ * @param {string} month YYYY-MM
+ * @returns {object|null}
+ */
+function comparableMonth(figures, month) {
+  if (!figures || !(figures.kWh > 0)) return null;
+  const length = new Date(`${shiftMonth(month, 1)}-01T00:00:00Z`) - new Date(`${month}-01T00:00:00Z`);
+  return figures.days >= 0.8 * (length / 86400000) ? figures : null;
+}
+
+/** Change from `before` to `now` in whole percent, or null when either is missing. */
+function percentChange(now, before) {
+  return now > 0 && before > 0 ? Math.round((now / before - 1) * 100) : null;
+}
+
 // Daily energy items MelPump marks as an estimate (final figures may follow).
 function isEstimated(items) {
   return items.some((item) => item && item.isEstimation === true);
@@ -187,5 +205,5 @@ function shiftDate(isoDate, days) {
 
 module.exports = {
   sensor, difference, toNumber, toBoolean, toWatt, round, sum, ratio, withinDeadband, averageRunMinutes,
-  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median, isValidDate, addMonths,
+  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median, isValidDate, addMonths, comparableMonth, percentChange,
 };
