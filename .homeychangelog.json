@@ -62,5 +62,13 @@
     "de": "Fehlerbehebungen: Werte für heute und diesen Monat behalten keine alten Zahlen mehr, Alarme werden auch abgefragt, wenn die Wärmepumpe offline ist, und die Solar- und Effizienz-Widgets zeigen die richtigen Werte.",
     "da": "Rettelser: værdier for i dag og denne måned beholder ikke længere gamle tal, alarmer hentes også, når varmepumpen er offline, og sol- og effektivitetswidgetterne viser de rigtige værdier.",
     "no": "Feilrettinger: verdier for i dag og denne måneden beholder ikke lenger gamle tall, alarmer hentes også når varmepumpen er frakoblet, og sol- og effektivitetswidgetene viser riktige verdier."
+  },
+  "1.5.0": {
+    "en": "Compare last month with the year before, an optional monthly report, a Fetch now button, new Flow cards, warnings while pairing and more accurate counting of compressor starts.",
+    "nl": "Vergelijk vorige maand met een jaar eerder, een optioneel maandrapport, een knop Nu ophalen, nieuwe Flow-kaarten, waarschuwingen bij het koppelen en nauwkeuriger tellen van compressorstarts.",
+    "sv": "Jämför förra månaden med året före, valbar månadsrapport, knappen Hämta nu, nya Flow-kort, varningar vid parkoppling och säkrare räkning av kompressorstarter.",
+    "de": "Vergleich des Vormonats mit dem Vorjahr, ein optionaler Monatsbericht, die Schaltfläche Jetzt abrufen, neue Flow-Karten, Warnungen beim Koppeln und genauere Zählung der Verdichterstarts.",
+    "da": "Sammenlign forrige måned med året før, valgfri månedsrapport, knappen Hent nu, nye Flow-kort, advarsler ved parring og mere præcis optælling af kompressorstarter.",
+    "no": "Sammenlign forrige måned med året før, valgfri månedsrapport, knappen Hent nå, nye Flow-kort, advarsler ved paring og mer nøyaktig telling av kompressorstarter."
   }
 }
