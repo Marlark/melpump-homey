@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "SCOP this heating season",
+    "nl": "SCOP dit stookseizoen",
+    "sv": "SCOP denna eldningssäsong",
+    "de": "SCOP diese Heizsaison",
+    "da": "SCOP denne fyringssæson",
+    "no": "SCOP denne fyringssesongen"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "decimals": 2,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/cop.svg"
+}

@@ -13,7 +13,7 @@
   },
   "getable": true,
   "setable": false,
-  "insights": true,
+  "insights": false,
   "decimals": 1,
   "uiComponent": "sensor",
   "icon": "/assets/capabilities/heat.svg"

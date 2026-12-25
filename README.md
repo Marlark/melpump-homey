@@ -80,6 +80,9 @@ This app brings that data and control into Homey using the [MelPump API](https:/
 | Energy, heat produced and COP this month / last month / this year | Completed days; see [How data is fetched](#how-data-is-fetched) |
 | Last month's energy and COP compared with the same month a year before (%) | Empty when MelPump has too few days for that month a year ago |
 | SCOP last 30 days | Seasonal COP over the last 30 completed days |
+| Heating per degree day, 7 days | Energy signature: electricity for heating (not hot water) over the last 7 completed days, divided by the degree days below 17 °C outdoors. Lower is better, whatever the weather. Empty in mild weather. |
+| Energy and SCOP this / last heating season | September to May. This season includes this month so far; in June to August it is the season that just ended. Last season is empty unless MelPump has all nine months. |
+| Season's energy and SCOP compared with last season (%) | Completed months of this season against the same months of last season |
 | Compressor frequency, flow rate | |
 | Compressor starts today / yesterday | With the one minute interval a start counts when two readings in a row show the compressor running. Many short starts point to short cycling. After a restart, today is recalculated from MelPump's history (see below). |
 | Compressor running today / yesterday | Hours the compressor has been running |
@@ -341,7 +344,7 @@ The meter never goes backwards, as Homey Energy requires. If the estimate for a 
 
 ## Device settings
 
-- **Shown on the device:** hide groups of values you don't need: toggles, saving / solar mode statistics, compressor and defrost statistics, heating and hot water separately, month and year, and alarm details. Compressor and defrost statistics and heating and hot water separately are off by default for newly added heat pumps. Hidden values are removed from the device, including their Insights history, and come back (filled at the next update) when you turn the group on again.
+- **Shown on the device:** hide groups of values you don't need: toggles, saving / solar mode statistics, compressor and defrost statistics, heating and hot water separately, month, year and heating season, and alarm details. Compressor and defrost statistics and heating and hot water separately are off by default for newly added heat pumps. Hidden values are removed from the device, including their Insights history, and come back (filled at the next update) when you turn the group on again.
 - **Notifications:** turn Homey timeline notifications for new MelPump alarms (on by default) and for saving mode and solar mode starting / stopping (off by default) on or off, and get a notification when there has been no legionella run for a number of days (0 = off).
 - **Service and filter:** enter the date of the last service and of the last filter cleaning (YYYY-MM-DD) and an interval in months (0 = off). The app shows a notification and fires the trigger *Service or filter cleaning is due* once per due date. The Flow action *Mark service done today* sets the date to today. No requests to MelPump are used for this.
 - **Night mode and summer eco (from MelPump):** read-only: when night mode runs and its temperatures, and the summer eco schedule.
@@ -373,7 +376,7 @@ The MelPump API allows **100 requests per hour per device**. The app stays well 
 | Alarms | every 15 minutes | 4 |
 | Energy (daily totals, and today's history after a gap in the live readings) | every hour | 1–2 |
 | Subscription status and token access | every 6 hours, and at once when MelPump refuses access | < 1 |
-| Month and year totals | once a day (completed months are cached; filling the cache after pairing takes a few hours) | ~1 |
+| Month, year and heating season totals | once a day (completed months are cached; filling the cache after pairing takes a few hours) | ~1 |
 
 That is about 75–80 requests per hour, which leaves room for changes made from Homey. After Homey restarts, each heat pump makes its first (largest) poll within 20 seconds, spread out instead of all at once. The app also counts its own requests: above 90 in the last hour (e.g. when many Flows change settings), it skips reads until there is room again, so changes from Homey still get through. If MelPump ever answers with *Too Many Requests*, the app pauses for 10 minutes. While the heat pump is offline, only the device details and the alarms are checked (16 requests/hour).
 
@@ -393,6 +396,8 @@ When melpump.com can't be reached, the app retries once after a minute and then 
 - **Monthly report:** switch on *Monthly report in the timeline* in the device settings. It comes in the first days of a month, when MelPump has the final figures.
 - **Fetch now** on the app settings page asks MelPump for new values at once. It works at most twice a minute, and not while the app waits because of the request limit.
 - **COP compared with normal looks at heating only,** because the share of hot water changes with the season. Days with less than 2 kWh of heating aren't counted, and days more than 25 % below normal aren't learned. The history starts when the app is updated.
+- **The heating season figures take a few hours to appear** after the update or after pairing, because the app fetches a few months at a time.
+- **Not every value is kept in Insights.** Running totals for the month and year, season figures, the comparisons with a year or season before, heat produced per type yesterday and heater minutes yesterday are shown on the device only.
 - **Month and year count completed days.** Today is added once the day is over, like the other daily figures.
 - **Values are MelPump's estimates.** Power, heat output and COP are estimated by MelPump, not measured by a meter.
 - **The MelPump API is under active development.** Fields may change; please [open an issue](../../issues) if a value looks wrong.

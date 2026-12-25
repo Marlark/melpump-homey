@@ -4,10 +4,11 @@ const {
   REQUEST_WINDOW_MS, MAX_ENERGY_DAYS_PER_POLL, MAX_HISTORY_GAP_MS, SCOP_DAYS,
   MIN_KWH_FOR_COP, POLL_INTERVAL_MS, HEATERS, MODE_STATS, ENERGY_STATS_VERSION, MAX_MONTH_FETCHES_PER_POLL, MONTH_STATS_VERSION,
   WIDGET_DAY_MS, WIDGET_DAY_BUCKET_MS, DAY_HISTORY_DAYS,
+  SIGNATURE_DAYS, DEGREE_DAY_BASE, MIN_SIGNATURE_DAYS, MIN_SIGNATURE_DEGREE_DAYS,
 } = require('./constants');
 const {
   toNumber, toBoolean, toWatt, round, sum, ratio, averageRunMinutes, dateInZone, shiftMonth, isEstimated,
-  shiftDate, comparableMonth, percentChange,
+  shiftDate, comparableMonth, percentChange, heatingSeason,
 } = require('./helpers');
 
 /**
@@ -507,12 +508,13 @@ class HeatPumpStatistics {
     // so a month isn't kept without its last day.
     const yesterdayFinal = this.getStoreValue('energyStatsDay') === `${yesterday}:v${ENERGY_STATS_VERSION}`;
     await this.updateScop(yesterday, yesterdayFinal);
+    await this.updateEnergySignature(yesterday, yesterdayFinal);
     await this.updatePeriodStats(today, yesterdayFinal);
   }
 
   /**
-   * Energy, heat produced and COP for this month, last month and this year
-   * (completed days). Completed months are fetched once (per day, with the daily
+   * Energy, heat produced and COP for this month, last month, this year and this and last
+   * heating season (completed days). Completed months are fetched once (per day, with the daily
    * endpoint) and cached; this month is refreshed once a day.
    * A month ending yesterday is only cached when yesterday's figures are final; until
    * then everything is shown and fetched again at the next energy check.
@@ -531,7 +533,13 @@ class HeatPumpStatistics {
     // Months cached before MONTH_STATS_VERSION may be missing their last day.
     const fresh = this.getStoreValue('monthStatsVersion') === MONTH_STATS_VERSION;
     const cache = (fresh && this.getStoreValue('monthStats')) || {};
-    if (this.getStoreValue('periodStatsDay') === yesterday && cache[yearAgo] && !this.forcePeriodStats) return;
+    // The heating season's completed months, and all of the season before.
+    const { season, lastSeason } = heatingSeason(month);
+    const seasonDone = season.filter((m) => m < month);
+    const wantsSeason = this.hasCapability('melpump_energy_this_season');
+    const seasonMonths = wantsSeason ? [...seasonDone, ...lastSeason] : [];
+    if (this.getStoreValue('periodStatsDay') === yesterday && cache[yearAgo]
+      && seasonMonths.every((m) => cache[m]) && !this.forcePeriodStats) return;
     // Figures for months that aren't final yet: used now, not kept.
     const months = { ...cache };
 
@@ -539,6 +547,10 @@ class HeatPumpStatistics {
     // The report also compares with the month before last.
     const needed = report ? [lastMonth, yearAgo, shiftMonth(month, -2)] : [lastMonth, yearAgo];
     for (let m = `${year}-01`; m < month; m = shiftMonth(m, 1)) {
+      if (!needed.includes(m)) needed.push(m);
+    }
+    // Last, so that the month and year figures aren't delayed by them.
+    for (const m of seasonMonths) {
       if (!needed.includes(m)) needed.push(m);
     }
     let fetches = 0;
@@ -549,14 +561,15 @@ class HeatPumpStatistics {
       try {
         items = await this.api.getDailyEnergy(this.deviceId, `${m}-01`, lastDay);
       } catch (err) {
-        // A year ago may be before MelPump knew the heat pump: then there is nothing to compare with.
-        if (m !== yearAgo || !(err.status >= 400 && err.status < 500) || [401, 403, 429].includes(err.status)) throw err;
+        // A year ago or an earlier season may be before MelPump knew the heat pump: then
+        // there is nothing to compare with.
+        const mayBeUnknown = m === yearAgo || (m !== lastMonth && seasonMonths.includes(m) && m < `${year}-01`);
+        if (!mayBeUnknown || !(err.status >= 400 && err.status < 500) || [401, 403, 429].includes(err.status)) throw err;
         items = [];
       }
       fetches += 1;
-      months[m] = { kWh: sum(items, 'Total'), heat: sum(items, 'ProducedTotal') };
-      // How much of the month there is, see comparableMonth.
-      if (m === yearAgo) months[m].days = items.length;
+      // days: how much of the month there is, see comparableMonth.
+      months[m] = { kWh: sum(items, 'Total'), heat: sum(items, 'ProducedTotal'), days: items.length };
       if (lastDay < yesterday || yesterdayFinal) cache[m] = months[m];
     }
 
@@ -602,13 +615,81 @@ class HeatPumpStatistics {
         melpump_cop_this_year: ratio(total.heat, total.kWh),
       });
     }
+    if (wantsSeason && seasonMonths.every((m) => months[m])) {
+      Object.assign(values, this.seasonValues(months, season, month, current));
+    }
     await this.replaceCapabilities(values);
     if (report && yesterdayFinal && cache[lastMonth]) await this.reportMonth(today, months);
 
-    if (yesterdayFinal && yearMonths.every((m) => cache[m]) && cache[lastMonth] && cache[yearAgo]) {
+    if (yesterdayFinal && yearMonths.every((m) => cache[m]) && cache[lastMonth] && cache[yearAgo]
+      && seasonMonths.every((m) => cache[m])) {
       this.forcePeriodStats = false;
       await this.setStoreValue('periodStatsDay', yesterday).catch(this.error);
     }
+  }
+
+  /**
+   * The heating season's figures. "This season" includes this month so far; the change from
+   * last season only counts completed months that both seasons have enough days of. Last
+   * season's totals need all of its months.
+   * @param {object} months YYYY-MM -> { kWh, heat, days }, all completed months of both seasons
+   * @param {string[]} season the season's months
+   * @param {string} month this month, YYYY-MM
+   * @param {{ kWh: number, heat: number }} current this month so far
+   */
+  seasonValues(months, season, month, current) {
+    const total = (list) => list.reduce((acc, f) => ({ kWh: acc.kWh + f.kWh, heat: acc.heat + f.heat }), { kWh: 0, heat: 0 });
+    const soFar = season.filter((m) => m < month).map((m) => months[m]);
+    if (season.includes(month)) soFar.push(current);
+    const now = total(soFar);
+
+    const before = season.map((m) => shiftMonth(m, -12));
+    const last = before.every((m) => comparableMonth(months[m], m)) ? total(before.map((m) => months[m])) : null;
+
+    const pairs = season.filter((m) => m < month)
+      .map((m) => [comparableMonth(months[m], m), comparableMonth(months[shiftMonth(m, -12)], shiftMonth(m, -12))])
+      .filter(([a, b]) => a && b);
+    const these = total(pairs.map(([a]) => a));
+    const those = total(pairs.map(([, b]) => b));
+
+    return {
+      melpump_energy_this_season: now.kWh > 0 ? round(now.kWh, 0) : null,
+      melpump_cop_this_season: ratio(now.heat, now.kWh),
+      melpump_energy_last_season: last ? round(last.kWh, 0) : null,
+      melpump_cop_last_season: last ? ratio(last.heat, last.kWh) : null,
+      melpump_energy_vs_last_season: percentChange(these.kWh, those.kWh),
+      melpump_cop_vs_last_season: percentChange(ratio(these.heat, these.kWh), ratio(those.heat, those.kWh)),
+    };
+  }
+
+  /**
+   * Energy signature: electricity for heating per degree day over the last SIGNATURE_DAYS
+   * completed days. A lower figure means the house needs less for the same weather, e.g. after
+   * a new heat curve or better sealing. Hot water isn't counted. Once per day when yesterday
+   * is final; before that it is shown and fetched again at the next energy check.
+   * @param {string} yesterday
+   * @param {boolean} [yesterdayFinal] whether MelPump has yesterday's final figures
+   */
+  async updateEnergySignature(yesterday, yesterdayFinal = true) {
+    const capability = 'melpump_energy_signature';
+    if (!this.hasCapability(capability) || this.getStoreValue('signatureDay') === yesterday) return;
+
+    const items = await this.api.getDailyEnergy(this.deviceId, shiftDate(yesterday, -(SIGNATURE_DAYS - 1)), yesterday);
+    if (!items.length) return;
+
+    let kWh = 0;
+    let degreeDays = 0;
+    let days = 0;
+    for (const item of items) {
+      const outdoor = toNumber(item.OutdoorTemperature);
+      if (outdoor === null) continue;
+      days += 1;
+      kWh += toNumber(item.Heating) || 0;
+      degreeDays += Math.max(0, DEGREE_DAY_BASE - outdoor);
+    }
+    const enough = days >= MIN_SIGNATURE_DAYS && degreeDays >= MIN_SIGNATURE_DEGREE_DAYS && kWh > 0;
+    await this.replaceCapabilities({ [capability]: enough ? round(kWh / degreeDays, 2) : null });
+    if (yesterdayFinal) await this.setStoreValue('signatureDay', yesterday).catch(this.error);
   }
 
   /**

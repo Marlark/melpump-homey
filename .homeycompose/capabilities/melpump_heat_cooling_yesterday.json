@@ -13,7 +13,7 @@
   },
   "getable": true,
   "setable": false,
-  "insights": true,
+  "insights": false,
   "decimals": 2,
   "uiComponent": "sensor",
   "icon": "/assets/capabilities/cooling.svg"

@@ -5485,6 +5485,7 @@
         "melpump_heat_cooling_yesterday",
         "melpump_cop_cooling_yesterday",
         "melpump_scop_30d",
+        "melpump_energy_signature",
         "melpump_energy_this_month",
         "melpump_heat_this_month",
         "melpump_cop_this_month",
@@ -5496,6 +5497,12 @@
         "melpump_energy_this_year",
         "melpump_heat_this_year",
         "melpump_cop_this_year",
+        "melpump_energy_this_season",
+        "melpump_cop_this_season",
+        "melpump_energy_last_season",
+        "melpump_cop_last_season",
+        "melpump_energy_vs_last_season",
+        "melpump_cop_vs_last_season",
         "melpump_outdoor_avg_yesterday",
         "measure_temperature.outdoor",
         "melpump_tank_temperature",
@@ -5772,20 +5779,20 @@
               "type": "checkbox",
               "value": true,
               "label": {
-                "en": "Month and year",
-                "nl": "Maand en jaar",
-                "sv": "Månad och år",
-                "de": "Monat und Jahr",
-                "da": "Måned og år",
-                "no": "Måned og år"
+                "en": "Month, year and heating season",
+                "nl": "Maand, jaar en stookseizoen",
+                "sv": "Månad, år och eldningssäsong",
+                "de": "Monat, Jahr und Heizsaison",
+                "da": "Måned, år og fyringssæson",
+                "no": "Måned, år og fyringssesong"
               },
               "hint": {
-                "en": "Energy, heat produced and COP this month, last month and this year (completed days). Hidden values are removed from the device, including their Insights history.",
-                "nl": "Energie, geproduceerde warmte en COP deze maand, vorige maand en dit jaar (afgeronde dagen). Verborgen waarden worden van het apparaat verwijderd, inclusief hun Insights-geschiedenis.",
-                "sv": "Energi, producerad värme och COP denna månad, förra månaden och i år (avslutade dygn). Dolda värden tas bort från enheten, inklusive deras historik i Insights.",
-                "de": "Energie, erzeugte Wärme und COP diesen Monat, letzten Monat und dieses Jahr (abgeschlossene Tage). Ausgeblendete Werte werden vom Gerät entfernt, einschließlich ihres Insights-Verlaufs.",
-                "da": "Energi, produceret varme og COP denne måned, sidste måned og i år (afsluttede dage). Skjulte værdier fjernes fra enheden, inklusive deres Insights-historik.",
-                "no": "Energi, produsert varme og COP denne måneden, forrige måned og i år (avsluttede døgn). Skjulte verdier fjernes fra enheten, inkludert historikken i Insights."
+                "en": "Energy, heat produced and COP this month, last month, this year and this and last heating season (completed days). Hidden values are removed from the device, including their Insights history.",
+                "nl": "Energie, geproduceerde warmte en COP deze maand, vorige maand, dit jaar en dit en vorig stookseizoen (afgeronde dagen). Verborgen waarden worden van het apparaat verwijderd, inclusief hun Insights-geschiedenis.",
+                "sv": "Energi, producerad värme och COP denna månad, förra månaden, i år samt denna och förra eldningssäsongen (avslutade dygn). Dolda värden tas bort från enheten, inklusive deras historik i Insights.",
+                "de": "Energie, erzeugte Wärme und COP diesen Monat, letzten Monat, dieses Jahr sowie diese und letzte Heizsaison (abgeschlossene Tage). Ausgeblendete Werte werden vom Gerät entfernt, einschließlich ihres Insights-Verlaufs.",
+                "da": "Energi, produceret varme og COP denne måned, sidste måned, i år samt denne og sidste fyringssæson (afsluttede dage). Skjulte værdier fjernes fra enheden, inklusive deres Insights-historik.",
+                "no": "Energi, produsert varme og COP denne måneden, forrige måned, i år samt denne og forrige fyringssesong (avsluttede døgn). Skjulte verdier fjernes fra enheten, inkludert historikken i Insights."
               }
             },
             {
@@ -7052,7 +7059,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/heater.svg"
@@ -7287,6 +7294,23 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
     },
+    "melpump_cop_last_season": {
+      "type": "number",
+      "title": {
+        "en": "SCOP last heating season",
+        "nl": "SCOP vorig stookseizoen",
+        "sv": "SCOP förra eldningssäsongen",
+        "de": "SCOP letzte Heizsaison",
+        "da": "SCOP sidste fyringssæson",
+        "no": "SCOP forrige fyringssesong"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "decimals": 2,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cop.svg"
+    },
     "melpump_cop_normal_yesterday": {
       "type": "number",
       "title": {
@@ -7356,10 +7380,27 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 2,
       "min": 0,
       "max": 15,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cop.svg"
+    },
+    "melpump_cop_this_season": {
+      "type": "number",
+      "title": {
+        "en": "SCOP this heating season",
+        "nl": "SCOP dit stookseizoen",
+        "sv": "SCOP denna eldningssäsong",
+        "de": "SCOP diese Heizsaison",
+        "da": "SCOP denne fyringssæson",
+        "no": "SCOP denne fyringssesongen"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "decimals": 2,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
     },
@@ -7375,10 +7416,30 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 2,
       "min": 0,
       "max": 15,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/cop.svg"
+    },
+    "melpump_cop_vs_last_season": {
+      "type": "number",
+      "title": {
+        "en": "Season’s SCOP vs. last season",
+        "nl": "SCOP t.o.v. vorig seizoen",
+        "sv": "Säsongens SCOP mot förra",
+        "de": "Saison-SCOP zur Vorsaison",
+        "da": "Sæsonens SCOP mod sidste",
+        "no": "Sesongens SCOP mot forrige"
+      },
+      "units": {
+        "en": "%"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
     },
@@ -7397,7 +7458,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cop.svg"
@@ -7453,7 +7514,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 2,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/energy.svg"
@@ -7678,6 +7739,51 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/energy.svg"
     },
+    "melpump_energy_last_season": {
+      "type": "number",
+      "title": {
+        "en": "Energy last heating season",
+        "nl": "Energie vorig stookseizoen",
+        "sv": "Energi förra eldningssäsongen",
+        "de": "Energie letzte Heizsaison",
+        "da": "Energi sidste fyringssæson",
+        "no": "Energi forrige fyringssesong"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
+    "melpump_energy_signature": {
+      "type": "number",
+      "title": {
+        "en": "Heating per degree day, 7 days",
+        "nl": "Verwarming per graaddag, 7 dagen",
+        "sv": "Värme per graddag, 7 dagar",
+        "de": "Heizen pro Gradtag, 7 Tage",
+        "da": "Varme pr. graddag, 7 dage",
+        "no": "Oppvarming per graddag, 7 dager"
+      },
+      "units": {
+        "en": "kWh/degree day",
+        "nl": "kWh/graaddag",
+        "sv": "kWh/graddag",
+        "de": "kWh/Gradtag",
+        "da": "kWh/graddag",
+        "no": "kWh/graddag"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "decimals": 2,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
     "melpump_energy_this_month": {
       "type": "number",
       "title": {
@@ -7693,8 +7799,28 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 1,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
+    "melpump_energy_this_season": {
+      "type": "number",
+      "title": {
+        "en": "Energy this heating season",
+        "nl": "Energie dit stookseizoen",
+        "sv": "Energi denna eldningssäsong",
+        "de": "Energie diese Heizsaison",
+        "da": "Energi denne fyringssæson",
+        "no": "Energi denne fyringssesongen"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/energy.svg"
     },
@@ -7713,7 +7839,27 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
+      "decimals": 0,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy.svg"
+    },
+    "melpump_energy_vs_last_season": {
+      "type": "number",
+      "title": {
+        "en": "Season’s energy vs. last season",
+        "nl": "Energie t.o.v. vorig seizoen",
+        "sv": "Säsongens energi mot förra",
+        "de": "Saisonenergie zur Vorsaison",
+        "da": "Sæsonens energi mod sidste",
+        "no": "Sesongens energi mot forrige"
+      },
+      "units": {
+        "en": "%"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
       "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/energy.svg"
@@ -7733,7 +7879,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/energy.svg"
@@ -7793,7 +7939,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 2,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/cooling.svg"
@@ -7813,7 +7959,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 2,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/heat.svg"
@@ -7833,7 +7979,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 2,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/hot_water.svg"
@@ -7913,7 +8059,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 1,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/heat.svg"
@@ -7933,7 +8079,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/heat.svg"
@@ -8037,7 +8183,7 @@
       },
       "getable": true,
       "setable": false,
-      "insights": true,
+      "insights": false,
       "decimals": 0,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/heater.svg"

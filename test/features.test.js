@@ -136,11 +136,12 @@ test('the comparison is fetched right after an update, although the figures are 
   const device = await createDevice({
     api: monthApi(calls),
     store: {
-      monthStatsVersion: 2,
+      monthStatsVersion: 3,
       periodStatsDay: '2026-03-14',
       monthStats: { '2026-02': { kWh: 280, heat: 840 }, '2026-01': { kWh: 310, heat: 930 } },
     },
   });
+  await device.removeCapability('melpump_energy_this_season');
   await device.updatePeriodStats('2026-03-15');
   assert.deepStrictEqual(calls, ['2025-02-01..2025-02-28', '2026-03-01..2026-03-14']);
   assert.strictEqual(device.getCapabilityValue('melpump_energy_vs_last_year'), 25);

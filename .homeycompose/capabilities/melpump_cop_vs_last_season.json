@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Season’s SCOP vs. last season",
+    "nl": "SCOP t.o.v. vorig seizoen",
+    "sv": "Säsongens SCOP mot förra",
+    "de": "Saison-SCOP zur Vorsaison",
+    "da": "Sæsonens SCOP mod sidste",
+    "no": "Sesongens SCOP mot forrige"
+  },
+  "units": {
+    "en": "%"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/cop.svg"
+}

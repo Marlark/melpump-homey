@@ -5,6 +5,20 @@ All notable changes to MelPump for Homey are documented here. The format is base
 [Semantic Versioning](https://semver.org/). The short texts shown in the Homey App Store are in
 `.homeychangelog.json`.
 
+## [Unreleased]
+
+### Added
+
+- Energy signature: electricity for heating per degree day over the last 7 days.
+- Heating season (September to May): energy and SCOP this season and last season, and the change
+  for the same months.
+
+### Changed
+
+- Fewer values are kept in Insights: month and year totals, cost this month, the comparisons with a
+  year before, heat produced per type yesterday and heater minutes yesterday are shown on the
+  device only.
+
 ## [1.5.0] - 2026-12-24
 
 ### Added

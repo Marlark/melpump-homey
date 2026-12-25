@@ -168,6 +168,18 @@ function comparableMonth(figures, month) {
   return figures.days >= 0.8 * (length / 86400000) ? figures : null;
 }
 
+/**
+ * The heating season (September to May) the month belongs to, as its months. In June to
+ * August it is the season that just ended. lastSeason has the same months a year earlier.
+ * @param {string} month YYYY-MM
+ */
+function heatingSeason(month) {
+  const year = Number(month.slice(0, 4));
+  const first = `${Number(month.slice(5, 7)) >= 9 ? year : year - 1}-09`;
+  const season = Array.from({ length: 9 }, (_, i) => shiftMonth(first, i));
+  return { season, lastSeason: season.map((m) => shiftMonth(m, -12)) };
+}
+
 /** Change from `before` to `now` in whole percent, or null when either is missing. */
 function percentChange(now, before) {
   return now > 0 && before > 0 ? Math.round((now / before - 1) * 100) : null;
@@ -205,5 +217,5 @@ function shiftDate(isoDate, days) {
 
 module.exports = {
   sensor, difference, toNumber, toBoolean, toWatt, round, sum, ratio, withinDeadband, averageRunMinutes,
-  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median, isValidDate, addMonths, comparableMonth, percentChange,
+  clockTime, zonedParts, dateInZone, zonedTime, dateTimeInZone, shiftMonth, isEstimated, shiftDate, median, isValidDate, addMonths, comparableMonth, percentChange, heatingSeason,
 };

@@ -178,7 +178,16 @@ const MAX_MONTH_FETCHES_PER_POLL = 3;
 
 // Bump to fetch the cached months again, e.g. after a fix to how they're counted.
 // 2: a month is only cached once its last day has MelPump's final figures.
-const MONTH_STATS_VERSION = 2;
+// 3: every cached month keeps its number of days, for the heating season comparison.
+const MONTH_STATS_VERSION = 3;
+
+// Energy signature: heating kWh per degree day over this many days. A degree day is one degree
+// below the base temperature for one day. Below the minimums (summer, too little data) there
+// is no figure.
+const SIGNATURE_DAYS = 7;
+const DEGREE_DAY_BASE = 17;
+const MIN_SIGNATURE_DAYS = 5;
+const MIN_SIGNATURE_DEGREE_DAYS = 10;
 
 // TemperatureDTO.operationMode: 2=Heating, 3=Cooling, 10=Auto. "off" uses change-state power.
 const MODE_TO_OPERATION_MODE = { heating: 2, cooling: 3, auto: 10 };
@@ -253,6 +262,9 @@ const CAPABILITY_GROUPS = {
     'melpump_energy_last_month', 'melpump_heat_last_month', 'melpump_cop_last_month',
     'melpump_energy_vs_last_year', 'melpump_cop_vs_last_year',
     'melpump_energy_this_year', 'melpump_heat_this_year', 'melpump_cop_this_year',
+    'melpump_energy_this_season', 'melpump_cop_this_season',
+    'melpump_energy_last_season', 'melpump_cop_last_season',
+    'melpump_energy_vs_last_season', 'melpump_cop_vs_last_season',
   ],
   show_alarm_info: ['melpump_last_alarm', 'melpump_alarms_today', 'melpump_alarms_unacknowledged', 'melpump_alarms_7d'],
 };
@@ -588,5 +600,5 @@ module.exports = {
   ZONE2_CAPABILITIES, OPTIONAL_CAPABILITIES, INSTALLATION_TYPES, REMOVED_CAPABILITIES, COST_CAPABILITIES,
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
   COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, TARGET_CAPABILITIES, TARGET_LIMITS,
-  ADJUST_DEGREES, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS, DAY_HISTORY_DAYS, ALARM_TYPES, HELD_MAX_MINUTES, SERVICE_KINDS, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN,
+  ADJUST_DEGREES, SIGNATURE_DAYS, DEGREE_DAY_BASE, MIN_SIGNATURE_DAYS, MIN_SIGNATURE_DEGREE_DAYS, ADJUST_HOURS, TARGET_CHANGING_MODES, CHANGE_HISTORY_MAX, API_WRITE_METHODS, DAY_HISTORY_DAYS, ALARM_TYPES, HELD_MAX_MINUTES, SERVICE_KINDS, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN,
 };

@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Energy last heating season",
+    "nl": "Energie vorig stookseizoen",
+    "sv": "Energi förra eldningssäsongen",
+    "de": "Energie letzte Heizsaison",
+    "da": "Energi sidste fyringssæson",
+    "no": "Energi forrige fyringssesong"
+  },
+  "units": {
+    "en": "kWh"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "decimals": 0,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}

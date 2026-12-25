@@ -99,20 +99,20 @@
         "type": "checkbox",
         "value": true,
         "label": {
-          "en": "Month and year",
-          "nl": "Maand en jaar",
-          "sv": "Månad och år",
-          "de": "Monat und Jahr",
-          "da": "Måned og år",
-          "no": "Måned og år"
+          "en": "Month, year and heating season",
+          "nl": "Maand, jaar en stookseizoen",
+          "sv": "Månad, år och eldningssäsong",
+          "de": "Monat, Jahr und Heizsaison",
+          "da": "Måned, år og fyringssæson",
+          "no": "Måned, år og fyringssesong"
         },
         "hint": {
-          "en": "Energy, heat produced and COP this month, last month and this year (completed days). Hidden values are removed from the device, including their Insights history.",
-          "nl": "Energie, geproduceerde warmte en COP deze maand, vorige maand en dit jaar (afgeronde dagen). Verborgen waarden worden van het apparaat verwijderd, inclusief hun Insights-geschiedenis.",
-          "sv": "Energi, producerad värme och COP denna månad, förra månaden och i år (avslutade dygn). Dolda värden tas bort från enheten, inklusive deras historik i Insights.",
-          "de": "Energie, erzeugte Wärme und COP diesen Monat, letzten Monat und dieses Jahr (abgeschlossene Tage). Ausgeblendete Werte werden vom Gerät entfernt, einschließlich ihres Insights-Verlaufs.",
-          "da": "Energi, produceret varme og COP denne måned, sidste måned og i år (afsluttede dage). Skjulte værdier fjernes fra enheden, inklusive deres Insights-historik.",
-          "no": "Energi, produsert varme og COP denne måneden, forrige måned og i år (avsluttede døgn). Skjulte verdier fjernes fra enheten, inkludert historikken i Insights."
+          "en": "Energy, heat produced and COP this month, last month, this year and this and last heating season (completed days). Hidden values are removed from the device, including their Insights history.",
+          "nl": "Energie, geproduceerde warmte en COP deze maand, vorige maand, dit jaar en dit en vorig stookseizoen (afgeronde dagen). Verborgen waarden worden van het apparaat verwijderd, inclusief hun Insights-geschiedenis.",
+          "sv": "Energi, producerad värme och COP denna månad, förra månaden, i år samt denna och förra eldningssäsongen (avslutade dygn). Dolda värden tas bort från enheten, inklusive deras historik i Insights.",
+          "de": "Energie, erzeugte Wärme und COP diesen Monat, letzten Monat, dieses Jahr sowie diese und letzte Heizsaison (abgeschlossene Tage). Ausgeblendete Werte werden vom Gerät entfernt, einschließlich ihres Insights-Verlaufs.",
+          "da": "Energi, produceret varme og COP denne måned, sidste måned, i år samt denne og sidste fyringssæson (afsluttede dage). Skjulte værdier fjernes fra enheden, inklusive deres Insights-historik.",
+          "no": "Energi, produsert varme og COP denne måneden, forrige måned, i år samt denne og forrige fyringssesong (avsluttede døgn). Skjulte verdier fjernes fra enheten, inkludert historikken i Insights."
         }
       },
       {

@@ -26,6 +26,8 @@ function energyApi(calls, { estimated = () => false } = {}) {
 test('month and year totals: completed months are fetched once and cached', async () => {
   const calls = [];
   const device = await createDevice({ api: energyApi(calls) });
+  // The heating season has its own tests (season.test.js).
+  await device.removeCapability('melpump_energy_this_season');
   await device.updatePeriodStats('2026-03-15');
 
   // February (last month), February a year before and January, then March 1-14.
@@ -67,6 +69,7 @@ test('last month is only cached once its last day is published', async () => {
     });
     device.deviceTimezone = 'UTC';
     device.historyNeeded = false;
+    await device.removeCapability('melpump_energy_this_season');
 
     await device.pollEnergy();
     assert.strictEqual(device.getCapabilityValue('melpump_energy_last_month'), 300, 'shown without March 31');
@@ -78,7 +81,7 @@ test('last month is only cached once its last day is published', async () => {
     clock.advance(60 * 60 * 1000);
     await device.pollEnergy();
     assert.strictEqual(device.getCapabilityValue('melpump_energy_last_month'), 310, 'March 31 included');
-    assert.deepStrictEqual(device.store.monthStats['2026-03'], { kWh: 310, heat: 930 });
+    assert.deepStrictEqual(device.store.monthStats['2026-03'], { kWh: 310, heat: 930, days: 31 });
     assert.strictEqual(device.store.periodStatsDay, '2026-03-31');
     assert.strictEqual(device.store.scopDay, '2026-03-31');
     assert.strictEqual(device.getCapabilityValue('melpump_energy_this_year'), 900, 'Jan 310 + Feb 280 + Mar 310');
@@ -98,6 +101,8 @@ test('months cached by an earlier version are fetched again', async () => {
     api: energyApi(calls),
     store: { monthStats: { '2026-02': { kWh: 1, heat: 1 }, '2026-01': { kWh: 1, heat: 1 } } },
   });
+  // The heating season has its own tests (season.test.js).
+  await device.removeCapability('melpump_energy_this_season');
   await device.updatePeriodStats('2026-03-15');
   assert.strictEqual(device.getCapabilityValue('melpump_energy_last_month'), 280, 'not the old cached 1');
   assert.ok(device.store.monthStatsVersion > 1);

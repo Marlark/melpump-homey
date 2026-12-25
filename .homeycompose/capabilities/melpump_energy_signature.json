@@ -1,0 +1,25 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heating per degree day, 7 days",
+    "nl": "Verwarming per graaddag, 7 dagen",
+    "sv": "Värme per graddag, 7 dagar",
+    "de": "Heizen pro Gradtag, 7 Tage",
+    "da": "Varme pr. graddag, 7 dage",
+    "no": "Oppvarming per graddag, 7 dager"
+  },
+  "units": {
+    "en": "kWh/degree day",
+    "nl": "kWh/graaddag",
+    "sv": "kWh/graddag",
+    "de": "kWh/Gradtag",
+    "da": "kWh/graddag",
+    "no": "kWh/graddag"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "decimals": 2,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}
