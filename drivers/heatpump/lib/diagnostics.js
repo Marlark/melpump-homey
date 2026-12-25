@@ -3,12 +3,15 @@
 const { REQUEST_BUDGET, ALARM_HISTORY_DAYS } = require('./constants');
 const { dateTimeInZone } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Diagnostics: the state of a heat pump for the app settings page and the text users can
  * copy into a bug report. Never includes the API token.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpDiagnostics {
+class HeatPumpDiagnostics extends Base {
 
   /**
    * How the token works for this heat pump, from the last answers of melpump.com.

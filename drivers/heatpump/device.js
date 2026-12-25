@@ -24,7 +24,10 @@ const PARTS = [
   require('./lib/service'),
 ];
 
-class HeatPumpDevice extends Homey.Device {
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('./types').HeatPumpBase} */ (/** @type {unknown} */ (Homey.Device));
+
+class HeatPumpDevice extends Base {
 
   async onInit() {
     this.failedPolls = 0;
@@ -302,7 +305,7 @@ class HeatPumpDevice extends Homey.Device {
             this.requestTimes.push(Date.now());
             const request = value.apply(target, args);
             // Changes also go into the change history (without the device id).
-            return API_WRITE_METHODS.includes(prop) ? this.recordWrite(prop, args.slice(1), request) : request;
+            return API_WRITE_METHODS.includes(String(prop)) ? this.recordWrite(String(prop), args.slice(1), request) : request;
           };
         }
         return counted[prop];
@@ -329,7 +332,7 @@ class HeatPumpDevice extends Homey.Device {
 
     // poll() only marks the device available when the request succeeds.
     this.startPolling();
-    this.log('API token updated via repair');
+    this.log('API token updated');
   }
 
   /**

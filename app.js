@@ -126,13 +126,11 @@ class MelPumpApp extends Homey.App {
     super.error(...args);
   }
 
+  /** @returns {import('./drivers/heatpump/device')[]} */
   heatPumps() {
-    return this.homey.drivers.getDriver('heatpump').getDevices();
+    return /** @type {any} */ (this.homey.drivers.getDriver('heatpump').getDevices());
   }
 
-  /**
-   * @param {string} [deviceId] MelPump device id from the widget setting; the first heat pump if empty
-   */
   /**
    * The heat pump chosen in a widget's settings; the first one when none is chosen.
    * A chosen heat pump that has been removed gives null, not another heat pump.
@@ -161,7 +159,7 @@ class MelPumpApp extends Homey.App {
    * Sends a heat pump's new values to open widgets (realtime event "status"), so
    * they update right after each poll. Skipped when no widget has asked for data
    * for a while, i.e. none is open.
-   * @param {Homey.Device} device
+   * @param {import('./drivers/heatpump/types').HeatPumpBase} device
    */
   emitWidgetStatus(device) {
     if (!(this.widgetSeenAt > Date.now() - WIDGET_ACTIVE_MS)) return;
@@ -193,6 +191,39 @@ class MelPumpApp extends Homey.App {
     }
     await device.runWidgetAction(action, value);
     return device.getWidgetStatus();
+  }
+
+  /**
+   * A new token from the app settings page, for every heat pump it has access to. A heat pump
+   * that can be changed from Homey keeps its token when the new one can only read.
+   * @param {string} enteredKey
+   * @returns {Promise<{ changed: string[], readOnly: string[], noAccess: string[], failed: string[] }>} names
+   */
+  async changeToken(enteredKey) {
+    const key = String(enteredKey || '').trim();
+    const driver = /** @type {import('./drivers/heatpump/driver')} */ (this.homey.drivers.getDriver('heatpump'));
+    const accessible = await driver.fetchDevicesWithKey(key);
+    const result = {
+      changed: [], readOnly: [], noAccess: [], failed: [],
+    };
+    for (const device of this.heatPumps()) {
+      const name = device.getName();
+      const access = accessible.find((d) => d.id === device.getData().id);
+      if (!access) {
+        result.noAccess.push(name);
+      } else if (access.writeAccess === false && device.getStoreValue('writeAccess') !== false) {
+        result.readOnly.push(name);
+      } else {
+        try {
+          await device.updateApiKey(key, access.writeAccess);
+          result.changed.push(name);
+        } catch (err) {
+          this.error(`Could not change the token of ${name}:`, err.message);
+          result.failed.push(name);
+        }
+      }
+    }
+    return result;
   }
 
   /**

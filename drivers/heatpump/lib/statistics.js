@@ -11,12 +11,15 @@ const {
   shiftDate, comparableMonth, percentChange, heatingSeason,
 } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Energy and statistics: the meter, live estimates, daily / monthly / yearly figures,
  * compressor runs, heaters and mode statistics.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpStatistics {
+class HeatPumpStatistics extends Base {
 
   /**
    * Adds the estimated consumption since the previous sample (trapezoid rule) to

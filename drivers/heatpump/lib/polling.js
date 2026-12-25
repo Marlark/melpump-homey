@@ -8,12 +8,15 @@ const {
 } = require('./constants');
 const { dateTimeInZone } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Polling melpump.com: the poll loop and its schedule, the request budget, errors,
  * availability and warnings.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpPolling {
+class HeatPumpPolling extends Base {
 
   /**
    * Time between two polls, from the "poll_interval" setting (minutes). One minute unless
@@ -139,6 +142,7 @@ class HeatPumpPolling {
     }
     this.polling = true;
     // For refreshNow, which waits for a poll that is already running.
+    /** @type {(value?: unknown) => void} */
     let done;
     this.pollDone = new Promise((resolve) => { done = resolve; });
     this.homey.clearTimeout(this.pollTimer);
@@ -185,6 +189,7 @@ class HeatPumpPolling {
   async pollOnce() {
     await this.updateForcedSolar();
     await this.checkService();
+    await this.checkMorningSummary();
     if (Date.now() < this.pausedUntil) return;
     // While melpump.com can't be reached this waits, without using up its attempts.
     if (this.failedPolls === 0) await this.endTimedFunctions();

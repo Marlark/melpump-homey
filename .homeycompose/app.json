@@ -51,6 +51,10 @@
     "postRefresh": {
       "method": "POST",
       "path": "/refresh"
+    },
+    "postToken": {
+      "method": "POST",
+      "path": "/token"
     }
   }
 }

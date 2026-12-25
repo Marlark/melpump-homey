@@ -12,6 +12,8 @@ All notable changes to MelPump for Homey are documented here. The format is base
 - Energy signature: electricity for heating per degree day over the last 7 days.
 - Heating season (September to May): energy and SCOP this season and last season, and the change
   for the same months.
+- Device setting *Morning summary in the timeline* (off by default).
+- A new API token can be given to all heat pumps at once on the app settings page.
 
 ### Changed
 

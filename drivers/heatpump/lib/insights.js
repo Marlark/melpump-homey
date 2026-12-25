@@ -2,11 +2,14 @@
 
 const {
   COP_BUCKET_DEGREES, COP_MIN_SAMPLES, COP_MAX_SAMPLES, COP_MIN_HEATING_KWH, COP_MIN_PERCENT_BELOW,
-  COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN,
+  COP_LEARN_MAX_PERCENT_BELOW, UNKNOWN_COUNT, UNKNOWN_VALUE, MONTH_REPORT_DAYS, MONTH_REPORT_MIN_SEEN, MORNING_SUMMARY_HOUR,
 } = require('./constants');
 const {
-  toNumber, round, sum, ratio, median, shiftMonth, shiftDate, dateInZone, comparableMonth,
+  toNumber, round, sum, ratio, median, shiftMonth, shiftDate, dateInZone, dateTimeInZone, comparableMonth,
 } = require('./helpers');
+
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
 
 /**
  * What happens once a day, when MelPump has published yesterday's final figures: the COP
@@ -14,7 +17,7 @@ const {
  * Neither needs an API request of its own.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpInsights {
+class HeatPumpInsights extends Base {
 
   /**
    * @param {string} day yesterday, YYYY-MM-DD
@@ -85,6 +88,38 @@ class HeatPumpInsights {
     }
     if (this.getCapabilityValue(capability) === percent) return;
     await this.setCapabilityValue(capability, percent).catch(this.error);
+  }
+
+  /**
+   * The morning summary (device setting "morning_summary"): a timeline notification with
+   * yesterday's figures and alarms, once a day from MORNING_SUMMARY_HOUR, as soon as MelPump
+   * has the final figures. No request: the figures the app already has.
+   */
+  async checkMorningSummary() {
+    if (this.getSetting('morning_summary') !== true) return;
+    const now = dateTimeInZone(new Date(), this.deviceTimezone);
+    if (Number(now.slice(11, 13)) < MORNING_SUMMARY_HOUR) return;
+    const day = shiftDate(now.slice(0, 10), -1);
+    const figures = this.dayHistory[day];
+    if (!figures || this.getStoreValue('morningSummarySent') === day) return;
+    await this.setStoreValue('morningSummarySent', day).catch(this.error);
+
+    const parts = [this.homey.__('device.morning_summary', {
+      name: this.getName(),
+      kwh: round(figures.kWh, 1),
+      heat: round(figures.heat, 1),
+      cop: ratio(figures.heat, figures.kWh) ?? '-',
+    })];
+    const cost = this.dayCost(day, figures.kWh);
+    if (cost !== null) parts.push(this.homey.__('device.morning_summary_cost', { cost: round(cost, 2) }));
+    const alarms = this.alarmHistory.filter((entry) => dateInZone(new Date(entry.at), this.deviceTimezone) === day);
+    if (alarms.length) {
+      const names = [...new Set(alarms.map((entry) => entry.label))].join(', ');
+      parts.push(this.homey.__('device.morning_summary_alarms', { count: alarms.length, names }));
+    } else {
+      parts.push(this.homey.__('device.morning_summary_no_alarms'));
+    }
+    await this.homey.notifications.createNotification({ excerpt: parts.join(' ') }).catch(this.error);
   }
 
   /**

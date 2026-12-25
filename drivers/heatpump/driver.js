@@ -86,7 +86,7 @@ class HeatPumpDriver extends Homey.Driver {
       this.flowRateLowTrigger, this.deltaTOutOfRangeTrigger, this.defrostMinutesTodayTrigger,
     ]) {
       if (typeof card.on === 'function') {
-        card.on('update', () => this.getDevices().forEach((device) => { device.argsCache = {}; }));
+        card.on('update', () => this.getDevices().forEach((/** @type {import('./device')} */ device) => { device.argsCache = {}; }));
       }
     }
 
@@ -94,7 +94,7 @@ class HeatPumpDriver extends Homey.Driver {
 
     this.registerConditions();
     this.registerActions();
-    if (this.homey.app.debugMode) this.logTriggers();
+    if (/** @type {import('../../app')} */ (this.homey.app).debugMode) this.logTriggers();
 
     this.log('HeatPump driver has been initialized');
   }
@@ -184,7 +184,7 @@ class HeatPumpDriver extends Homey.Driver {
     for (const [cardId, run] of Object.entries(actions)) {
       this.homey.flow.getActionCard(cardId)
         .registerRunListener(async (args) => {
-          if (this.homey.app.debugMode) {
+          if (/** @type {import('../../app')} */ (this.homey.app).debugMode) {
             const { device, ...rest } = args;
             this.log('[debug]', `${device.getName()}: Flow action ${cardId}`, JSON.stringify(rest));
           }
@@ -201,7 +201,7 @@ class HeatPumpDriver extends Homey.Driver {
    * @param {string} cardId the action card that made the change; its title is the token
    */
   async triggerChangeAccepted(device, cardId) {
-    const { title } = this.homey.manifest.flow.actions.find((card) => card.id === cardId);
+    const { title } = /** @type {any} */ (this.homey.manifest).flow.actions.find((card) => card.id === cardId);
     await this.changeAcceptedTrigger
       .trigger(device, { change: title[this.homey.i18n.getLanguage()] || title.en })
       .catch(this.error);
@@ -301,7 +301,7 @@ class HeatPumpDriver extends Homey.Driver {
       await device.updateApiKey(key, match.writeAccess);
 
       if (oldKey === key) return true;
-      for (const other of this.getDevices()) {
+      for (const other of /** @type {import('./device')[]} */ (this.getDevices())) {
         const access = devices.find((d) => d.id === other.getData().id);
         if (other === device || !access || other.getStoreValue('apiKey') !== oldKey) continue;
         await other.updateApiKey(key, access.writeAccess).catch(this.error);
@@ -322,7 +322,7 @@ class HeatPumpDriver extends Homey.Driver {
     const api = new MelPumpApi({
       apiKey: key,
       log: (...args) => this.log('[pair]', ...args),
-      debug: this.homey.app.debugMode ? (...args) => this.log('[debug] [pair]', ...args) : null,
+      debug: /** @type {import('../../app')} */ (this.homey.app).debugMode ? (...args) => this.log('[debug] [pair]', ...args) : null,
     });
     try {
       return await api.getDevices();
@@ -336,13 +336,13 @@ class HeatPumpDriver extends Homey.Driver {
   }
 
   log(...args) {
-    const app = this.homey && this.homey.app;
+    const app = this.homey && /** @type {import('../../app')} */ (this.homey.app);
     if (app && typeof app.recordLog === 'function') app.recordLog('log', 'driver', args);
     super.log(...args);
   }
 
   error(...args) {
-    const app = this.homey && this.homey.app;
+    const app = this.homey && /** @type {import('../../app')} */ (this.homey.app);
     if (app && typeof app.recordLog === 'function') app.recordLog('error', 'driver', args);
     super.error(...args);
   }

@@ -164,7 +164,7 @@ function shiftMonth(isoMonth, months) {
  */
 function comparableMonth(figures, month) {
   if (!figures || !(figures.kWh > 0)) return null;
-  const length = new Date(`${shiftMonth(month, 1)}-01T00:00:00Z`) - new Date(`${month}-01T00:00:00Z`);
+  const length = Date.parse(`${shiftMonth(month, 1)}-01T00:00:00Z`) - Date.parse(`${month}-01T00:00:00Z`);
   return figures.days >= 0.8 * (length / 86400000) ? figures : null;
 }
 

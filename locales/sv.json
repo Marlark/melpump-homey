@@ -93,7 +93,11 @@
     "month_report_compare": "Månaden innan: __kwh__ kWh, COP __cop__.",
     "month_report_modes": "Sparläge __saving__ %, solläge __solar__ % av energin.",
     "month_report_last_year": "Samma månad förra året: __kwh__ kWh, COP __cop__.",
-    "statistics_not_ready": "Gårdagens siffror är inte klara ännu."
+    "statistics_not_ready": "Gårdagens siffror är inte klara ännu.",
+    "morning_summary": "__name__, igår: __kwh__ kWh el, __heat__ kWh värme, COP __cop__.",
+    "morning_summary_cost": "Kostnad __cost__.",
+    "morning_summary_alarms": "Larm (__count__): __names__.",
+    "morning_summary_no_alarms": "Inga larm."
   },
   "widget": {
     "cop": "COP",
@@ -257,6 +261,15 @@
     "temperature_until": "Zon __zone__ på __temperature__ °C till __time__",
     "changes": "Ändringar (skickade av appen och styrsätt från MelPump)",
     "fetch_now": "Hämta nu",
-    "fetching": "Hämtar…"
+    "fetching": "Hämtar…",
+    "new_token_title": "Ny token för alla värmepumpar",
+    "new_token_text": "Byter token för varje värmepump som den nya token har åtkomst till, utan att du behöver reparera dem en och en.",
+    "new_token_label": "Ny API-token från MelPump",
+    "new_token_button": "Byt token",
+    "new_token_working": "Byter…",
+    "new_token_changed": "Bytt: __names__.",
+    "new_token_read_only": "Inte bytt, den nya token kan bara läsa: __names__.",
+    "new_token_no_access": "Inte bytt, den nya token har ingen åtkomst: __names__.",
+    "new_token_failed": "Misslyckades, försök igen eller använd Reparera: __names__."
   }
 }

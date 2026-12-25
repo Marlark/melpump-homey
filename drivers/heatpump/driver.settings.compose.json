@@ -213,6 +213,27 @@
         }
       },
       {
+        "id": "morning_summary",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Morning summary in the timeline",
+          "nl": "Ochtendoverzicht in de tijdlijn",
+          "sv": "Morgonsammanfattning i tidslinjen",
+          "de": "Morgenübersicht in der Timeline",
+          "da": "Morgenoversigt i tidslinjen",
+          "no": "Morgenoversikt i tidslinjen"
+        },
+        "hint": {
+          "en": "Every morning from 07:00: a notification with yesterday's energy, heat, COP and alarms.",
+          "nl": "Elke ochtend vanaf 07:00: een melding met de energie, warmte, COP en alarmen van gisteren.",
+          "sv": "Varje morgon från 07:00: en notis med gårdagens energi, värme, COP och larm.",
+          "de": "Jeden Morgen ab 07:00: eine Benachrichtigung mit Energie, Wärme, COP und Alarmen von gestern.",
+          "da": "Hver morgen fra 07:00: en notifikation med gårsdagens energi, varme, COP og alarmer.",
+          "no": "Hver morgen fra 07:00: et varsel med gårsdagens energi, varme, COP og alarmer."
+        }
+      },
+      {
         "id": "month_report",
         "type": "checkbox",
         "value": false,

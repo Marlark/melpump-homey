@@ -11,11 +11,14 @@ const {
 // Alarms shown when the widget's alarm row is opened.
 const WIDGET_ALARMS = 5;
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * The dashboard widget: its status and its buttons.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpWidget {
+class HeatPumpWidget extends Base {
 
   /**
    * Energy and heat per day for the last DAY_HISTORY_DAYS days, oldest first, for the bar

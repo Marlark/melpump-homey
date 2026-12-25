@@ -6,3 +6,5 @@ test
 .github
 docs
 eslint.config.js
+jsconfig.json
+*.d.ts

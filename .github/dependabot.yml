@@ -5,6 +5,11 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Follows the Node version Homey runs (.nvmrc), so no new major versions.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
     # One pull request for minor and patch versions; a new major version gets its own.
     groups:
       npm-minor-and-patch:

@@ -1,0 +1,40 @@
+# Uploads a new version to Athom when a version tag (v1.2.3) is pushed. The upload is not
+# released to anyone: that is done by hand in the Homey Developer Tools.
+# Needs the repository secret HOMEY_PAT (a personal access token from
+# https://tools.developer.homey.app/me).
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Upload to Athom
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Tag and version match
+        run: node scripts/check-release.js "$GITHUB_REF_NAME"
+      - run: npm ci --ignore-scripts
+      - name: Tests, lint, type check and translations
+        run: npm test
+      - name: Homey app validation
+        uses: athombv/github-action-homey-app-validate@0f3b42c15d26aab79d7c48cde4d2805524da910e # master, 2024-08-15
+        with:
+          level: publish
+      # The Homey CLI version is fixed, since it gets the token.
+      - name: Upload
+        env:
+          HOMEY_PAT: ${{ secrets.HOMEY_PAT }}
+          HOMEY_HEADLESS: '1'
+        run: |
+          npx --yes homey@4.6.4 app publish
+          echo "Uploaded $GITHUB_REF_NAME. Release it at https://tools.developer.homey.app/apps/app/io.github.marlark.melpump" >> "$GITHUB_STEP_SUMMARY"

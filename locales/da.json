@@ -93,7 +93,11 @@
     "month_report_compare": "Måneden før: __kwh__ kWh, COP __cop__.",
     "month_report_modes": "Sparetilstand __saving__ %, soltilstand __solar__ % af energien.",
     "month_report_last_year": "Året før: __kwh__ kWh, COP __cop__.",
-    "statistics_not_ready": "Gårsdagens tal er ikke klar endnu."
+    "statistics_not_ready": "Gårsdagens tal er ikke klar endnu.",
+    "morning_summary": "__name__, i går: __kwh__ kWh el, __heat__ kWh varme, COP __cop__.",
+    "morning_summary_cost": "Omkostning __cost__.",
+    "morning_summary_alarms": "Alarmer (__count__): __names__.",
+    "morning_summary_no_alarms": "Ingen alarmer."
   },
   "widget": {
     "cop": "COP",
@@ -257,6 +261,15 @@
     "temperature_until": "Zone __zone__ på __temperature__ °C indtil __time__",
     "changes": "Ændringer (sendt af appen og zonetilstande fra MelPump)",
     "fetch_now": "Hent nu",
-    "fetching": "Henter…"
+    "fetching": "Henter…",
+    "new_token_title": "Nyt token til alle varmepumper",
+    "new_token_text": "Skifter token på hver varmepumpe, som det nye token har adgang til, uden at reparere dem enkeltvis.",
+    "new_token_label": "Nyt MelPump API-token",
+    "new_token_button": "Skift token",
+    "new_token_working": "Skifter…",
+    "new_token_changed": "Skiftet: __names__.",
+    "new_token_read_only": "Ikke skiftet, det nye token kan kun læse: __names__.",
+    "new_token_no_access": "Ikke skiftet, det nye token har ingen adgang: __names__.",
+    "new_token_failed": "Mislykkedes, prøv igen eller brug Reparer: __names__."
   }
 }

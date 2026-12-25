@@ -2,6 +2,9 @@
 
 const { CHANGE_HISTORY_MAX } = require('./constants');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * The app's change history: every change it sends to MelPump, and every new zone mode
  * MelPump reports. Together they show whether the app sent something just before the
@@ -9,7 +12,7 @@ const { CHANGE_HISTORY_MAX } = require('./constants');
  * and shown on the app settings page (in English, like the rest of the diagnostics).
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpChanges {
+class HeatPumpChanges extends Base {
 
   /**
    * @param {string} message

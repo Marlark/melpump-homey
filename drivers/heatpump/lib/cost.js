@@ -3,6 +3,9 @@
 const { COST_CAPABILITIES } = require('./constants');
 const { toNumber, round, dateInZone, shiftDate } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Electricity cost. A Flow gives the app the price per kWh. Each day keeps the energy of
  * the live readings and what it cost at the price at that moment, which gives the day's
@@ -10,7 +13,7 @@ const { toNumber, round, dateInZone, shiftDate } = require('./helpers');
  * MelPump's final one, or else the app's estimate (which also covers gaps).
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpCost {
+class HeatPumpCost extends Base {
 
   /**
    * Used by the "Set the electricity price" Flow action. Needs no API request.

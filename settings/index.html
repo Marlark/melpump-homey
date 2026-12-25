@@ -219,6 +219,15 @@
     <p id="message" class="mp-note hidden"></p>
     <div id="pumps"></div>
 
+    <section id="newToken" class="hidden">
+      <h2 class="homey-subtitle" data-i18n="settings.new_token_title"></h2>
+      <p class="mp-note" data-i18n="settings.new_token_text"></p>
+      <label class="homey-form-label" for="tokenInput" data-i18n="settings.new_token_label"></label>
+      <input id="tokenInput" class="homey-form-input" type="password" autocomplete="off" spellcheck="false" />
+      <button id="changeToken" class="homey-button-primary-full" type="button" data-i18n="settings.new_token_button"></button>
+      <p id="tokenResult" class="mp-note" aria-live="polite"></p>
+    </section>
+
     <section id="diagnostics" class="hidden">
       <h2 class="homey-subtitle" data-i18n="settings.diagnostics_title"></h2>
       <p class="mp-note" data-i18n="settings.diagnostics_text"></p>
@@ -351,6 +360,8 @@
         showMessage(overview.heatPumps.length ? '' : t('settings.no_devices'));
         for (const hp of overview.heatPumps) pumps.appendChild(card(hp));
 
+        document.getElementById('newToken').classList.toggle('hidden', !overview.heatPumps.length);
+
         // Also without heat pumps: the log then shows why adding one failed.
         document.getElementById('diagnostics').classList.remove('hidden');
         const text = document.getElementById('diagnosticsText');
@@ -393,6 +404,35 @@
           button.textContent = t('settings.fetch_now');
           if (err) showMessage(t('settings.error', { message: err.message || String(err) }));
           else render(overview);
+        });
+      }
+
+      // Gives the new token to every heat pump it has access to.
+      function changeToken() {
+        const input = document.getElementById('tokenInput');
+        const button = document.getElementById('changeToken');
+        const result = document.getElementById('tokenResult');
+        if (!input.value.trim()) return;
+        button.disabled = true;
+        button.textContent = t('settings.new_token_working');
+        result.textContent = '';
+        H.api('POST', '/token', { key: input.value }, (err, outcome) => {
+          button.disabled = false;
+          button.textContent = t('settings.new_token_button');
+          if (err) {
+            result.textContent = t('settings.error', { message: err.message || String(err) });
+            return;
+          }
+          input.value = '';
+          const lines = [
+            [outcome.changed, 'settings.new_token_changed'],
+            [outcome.readOnly, 'settings.new_token_read_only'],
+            [outcome.noAccess, 'settings.new_token_no_access'],
+            [outcome.failed, 'settings.new_token_failed'],
+          ];
+          result.textContent = lines.filter(([names]) => names.length)
+            .map(([names, key]) => t(key, { names: names.join(', ') })).join(' ');
+          load();
         });
       }
 
@@ -441,6 +481,7 @@
         }
         document.getElementById('refresh').addEventListener('click', () => load().finally(schedule));
         document.getElementById('fetch').addEventListener('click', fetchNow);
+        document.getElementById('changeToken').addEventListener('click', changeToken);
         document.getElementById('copy').addEventListener('click', copy);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') load().finally(schedule);

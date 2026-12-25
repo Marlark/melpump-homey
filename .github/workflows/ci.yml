@@ -18,6 +18,8 @@ jobs:
         run: npm run test:translations
       - name: Lint
         run: npm run lint
+      - name: Type check
+        run: npm run typecheck
       # The unit tests, failing when coverage drops below the limits in package.json.
       - name: Unit tests with coverage
         run: npm run test:coverage

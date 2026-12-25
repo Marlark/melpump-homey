@@ -3,6 +3,9 @@
 const { SERVICE_KINDS } = require('./constants');
 const { dateInZone, addMonths, isValidDate } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Service reminders: the date of the last service and of the last filter cleaning (device
  * settings, or the "Service done" Flow action) with an interval in months. When the
@@ -10,7 +13,7 @@ const { dateInZone, addMonths, isValidDate } = require('./helpers');
  * notification is shown. Makes no requests to MelPump.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpService {
+class HeatPumpService extends Base {
 
   /**
    * The day a kind of service is due, or null when it is off or has no valid date.

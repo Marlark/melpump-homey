@@ -32,11 +32,14 @@ function heldReached(history, minutes, beyond) {
   return holdsAt(last) && !(last > 0 && holdsAt(last - 1));
 }
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Flow triggers that need history or the Flows' own arguments, and Flow conditions.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpFlows {
+class HeatPumpFlows extends Base {
 
   /**
    * Run listener of "Heater on for a long time": true at the reading where the Flow's
@@ -76,7 +79,7 @@ class HeatPumpFlows {
    * of the Flows using it matches, so Homey isn't asked to run them all every minute.
    * When the Flows can't be read, it fires and the run listeners decide, as before.
    * @param {string} name trigger property on the driver
-   * @param {Function} matches (args) => boolean
+   * @param {(args: any) => boolean} matches
    */
   async anyFlowMatches(name, matches) {
     const flows = await this.flowArgs(name);

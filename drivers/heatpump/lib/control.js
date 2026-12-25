@@ -8,12 +8,15 @@ const {
 } = require('./constants');
 const { toNumber, clockTime, dateInZone, zonedTime, dateTimeInZone, shiftDate } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Changing the heat pump: mode, functions, zones, presets, solar mode, and the timed
  * functions the app switches off itself (hot water boost, holiday mode).
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpControl {
+class HeatPumpControl extends Base {
 
   async write(action) {
     if (this.getStoreValue('writeAccess') === false) {
@@ -59,7 +62,7 @@ class HeatPumpControl {
   }
 
   /**
-   * @param {string} mode one of VALID_MODES
+   * @param {string} requested one of VALID_MODES
    */
   async setMode(requested) {
     this.assertCanCool('mode', requested);

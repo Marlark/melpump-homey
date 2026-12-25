@@ -93,7 +93,11 @@
     "month_report_compare": "Im Monat davor: __kwh__ kWh, COP __cop__.",
     "month_report_modes": "Sparmodus __saving__ %, Solarmodus __solar__ % der Energie.",
     "month_report_last_year": "Im Vorjahr: __kwh__ kWh, COP __cop__.",
-    "statistics_not_ready": "Die Zahlen von gestern sind noch nicht fertig."
+    "statistics_not_ready": "Die Zahlen von gestern sind noch nicht fertig.",
+    "morning_summary": "__name__, gestern: __kwh__ kWh Strom, __heat__ kWh Wärme, COP __cop__.",
+    "morning_summary_cost": "Kosten __cost__.",
+    "morning_summary_alarms": "Alarme (__count__): __names__.",
+    "morning_summary_no_alarms": "Keine Alarme."
   },
   "widget": {
     "cop": "COP",
@@ -257,6 +261,15 @@
     "temperature_until": "Zone __zone__ auf __temperature__ °C bis __time__",
     "changes": "Änderungen (von der App gesendet und Zonenmodi von MelPump)",
     "fetch_now": "Jetzt abrufen",
-    "fetching": "Wird abgerufen…"
+    "fetching": "Wird abgerufen…",
+    "new_token_title": "Neues Token für alle Wärmepumpen",
+    "new_token_text": "Ändert das Token jeder Wärmepumpe, auf die das neue Token Zugriff hat, ohne jede einzeln zu reparieren.",
+    "new_token_label": "Neues MelPump-API-Token",
+    "new_token_button": "Token ändern",
+    "new_token_working": "Wird geändert…",
+    "new_token_changed": "Geändert: __names__.",
+    "new_token_read_only": "Nicht geändert, das neue Token kann nur lesen: __names__.",
+    "new_token_no_access": "Nicht geändert, das neue Token hat keinen Zugriff: __names__.",
+    "new_token_failed": "Fehlgeschlagen, erneut versuchen oder Reparieren nutzen: __names__."
   }
 }

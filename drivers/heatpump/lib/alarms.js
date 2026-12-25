@@ -5,11 +5,14 @@ const { toNumber, dateTimeInZone } = require('./helpers');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Alarms: the daily alarm history, its triggers and notifications, and acknowledging.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpAlarms {
+class HeatPumpAlarms extends Base {
 
   /**
    * The alarm type in the user's language; MelPump's own label for a type the app doesn't know.

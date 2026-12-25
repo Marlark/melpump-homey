@@ -6,12 +6,15 @@ const {
 } = require('./constants');
 const { difference, toNumber, toBoolean, toWatt, round, clockTime, dateTimeInZone } = require('./helpers');
 
+// Only for the type check: the base class declares every member of the device (see types.d.ts).
+const Base = /** @type {typeof import('../types').HeatPumpBase} */ (/** @type {unknown} */ (Object));
+
 /**
  * Applying what MelPump reports: the live state, the device details and its settings,
  * features and zone 2.
  * Part of HeatPumpDevice (drivers/heatpump/device.js), which adds these methods to itself.
  */
-class HeatPumpState {
+class HeatPumpState extends Base {
 
   /**
    * @param {{ state: object|null, dataQuality: number|null }} current

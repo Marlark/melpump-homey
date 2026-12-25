@@ -93,7 +93,11 @@
     "month_report_compare": "De maand ervoor: __kwh__ kWh, COP __cop__.",
     "month_report_modes": "Spaarmodus __saving__ %, zonnemodus __solar__ % van de energie.",
     "month_report_last_year": "Een jaar eerder: __kwh__ kWh, COP __cop__.",
-    "statistics_not_ready": "De cijfers van gisteren zijn nog niet klaar."
+    "statistics_not_ready": "De cijfers van gisteren zijn nog niet klaar.",
+    "morning_summary": "__name__, gisteren: __kwh__ kWh stroom, __heat__ kWh warmte, COP __cop__.",
+    "morning_summary_cost": "Kosten __cost__.",
+    "morning_summary_alarms": "Alarmen (__count__): __names__.",
+    "morning_summary_no_alarms": "Geen alarmen."
   },
   "widget": {
     "cop": "COP",
@@ -257,6 +261,15 @@
     "temperature_until": "Zone __zone__ op __temperature__ °C tot __time__",
     "changes": "Wijzigingen (verzonden door de app en zonemodi van MelPump)",
     "fetch_now": "Nu ophalen",
-    "fetching": "Ophalen…"
+    "fetching": "Ophalen…",
+    "new_token_title": "Nieuw token voor alle warmtepompen",
+    "new_token_text": "Wijzigt het token van elke warmtepomp waartoe het nieuwe token toegang heeft, zonder Herstellen per apparaat.",
+    "new_token_label": "Nieuw MelPump API-token",
+    "new_token_button": "Token wijzigen",
+    "new_token_working": "Wijzigen…",
+    "new_token_changed": "Gewijzigd: __names__.",
+    "new_token_read_only": "Niet gewijzigd, het nieuwe token kan alleen lezen: __names__.",
+    "new_token_no_access": "Niet gewijzigd, het nieuwe token heeft geen toegang: __names__.",
+    "new_token_failed": "Mislukt, probeer opnieuw of gebruik Herstellen: __names__."
   }
 }

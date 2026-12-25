@@ -13,4 +13,8 @@ module.exports = {
   async postRefresh({ homey }) {
     return homey.app.refreshNow();
   },
+
+  async postToken({ homey, body }) {
+    return homey.app.changeToken(body && body.key);
+  },
 };
